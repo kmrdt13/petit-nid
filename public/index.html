@@ -51,6 +51,33 @@ nav a[aria-current=page]{background:#fff;color:var(--brand)}
 .field{display:flex;align-items:center;gap:8px;background:#fff;color:#1b1a33;border-radius:14px;padding:4px 6px 4px 14px;min-height:48px}
 .field label{font-size:13px;font-weight:600;color:#5d5b7a}
 .field select{border:0;background:transparent;font-weight:700;padding:8px 6px;min-height:40px;color:#1b1a33}
+.field.addr{flex:1 1 340px;max-width:520px;padding-right:6px}
+.ac{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px}
+.ac input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:700;color:inherit;padding:8px 6px;min-height:40px;outline:none}
+.field.addr:focus-within{box-shadow:0 0 0 3px #ff6a4d66}
+.ac input::placeholder{color:#8a88a6;font-weight:500}
+.loc{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:#f0effa;color:var(--brand);display:grid;place-items:center;transition:background .2s var(--ease),transform .16s var(--ease)}
+.loc:active{transform:scale(.96)}.loc svg{width:20px;height:20px}
+.loc[aria-busy=true] svg{animation:pnspin 1s linear infinite}
+@keyframes pnspin{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine){.loc:hover{background:#e3e1f7}}
+.sug{position:absolute;left:-14px;right:-6px;top:calc(100% + 10px);z-index:30;list-style:none;margin:0;padding:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #1b1a3330;transform-origin:top center;opacity:1;transform:none;transition:opacity .15s var(--ease),transform .15s var(--ease);max-height:min(360px,60vh);overflow:auto}
+.sug[hidden]{display:block;opacity:0;transform:translateY(-4px) scale(.98);pointer-events:none;visibility:hidden}
+.sug li{display:flex;gap:10px;align-items:center;padding:10px 10px;border-radius:10px;cursor:pointer;font-size:15px;line-height:1.25}
+.sug li[aria-selected=true]{background:var(--brand2)}
+@media (hover:hover) and (pointer:fine){.sug li:hover{background:var(--brand2)}}
+.sug li svg{flex:none;width:18px;height:18px;color:var(--mute)}
+.sug li b{display:block;font-weight:700}
+.sug li small{display:block;color:var(--mute);font-size:13px}
+.sug .msg{cursor:default;color:var(--mute);font-size:14px}
+.f .ac{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:0 4px 0 6px;min-height:46px}
+.f .ac input{border:0;min-height:42px;font-weight:600}
+.f .ac:focus-within{border-color:var(--brand)}
+.f .ac .sug{left:-1px;right:-1px;top:calc(100% + 6px)}
+.f .loc{width:36px;height:36px}
+.field.rad{padding-right:14px;gap:12px;flex:1 1 240px;max-width:340px}
+.rad input{flex:1;min-width:110px;accent-color:var(--acc);height:28px;cursor:pointer}
+.rad output{font-weight:800;min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
 .seg{display:flex;background:#ffffff1f;border-radius:14px;padding:4px}
 .seg button{border:0;background:transparent;color:#fff;font-weight:700;padding:8px 12px;border-radius:10px;min-height:40px;transition:background .2s var(--ease),color .2s var(--ease),transform .16s var(--ease)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--brand)}
@@ -238,8 +265,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <h1>Une nounou vérifiée près de chez vous, au prix affiché.</h1>
    <p class="sub">Assistantes maternelles et gardes à domicile de l'Oise. Chaque profil indique son tarif horaire, ses horaires et ses places libres, mis à jour par la nounou elle-même.</p>
    <div class="ctrl">
-    <div class="field"><label for="home">J'habite à</label><select id="home"></select></div>
-    <div class="seg" role="group" aria-label="Rayon de recherche" id="rad"></div>
+    <div class="field addr"><label for="home">J'habite</label><div class="ac"><input id="home" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="homeL" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Votre adresse, ville ou code postal"><button type="button" class="loc" id="homeLoc" aria-label="Me localiser" title="Me localiser"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="sug" id="homeL" role="listbox" aria-label="Adresses proposées" hidden></ul></div></div>
+    <div class="field rad"><label for="radR">Rayon</label><input type="range" id="radR" min="1" max="50" step="1" aria-valuetext=""><output id="radO" for="radR"></output></div>
     <div class="field"><label for="typ">Type</label><select id="typ"><option value="">Tous</option><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option></select></div>
    </div>
    <div class="chips" id="chips"></div>
@@ -337,20 +364,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <form class="f" id="pf" style="margin-top:16px">
      <div class="two">
       <label>Prénom et initiale<input id="pPrenom" required maxlength="30"></label>
-      <label>Commune<select id="pCommune"></select></label>
+      <label>Je suis<select id="pType"><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option></select></label>
+     </div>
+     <div style="display:grid;gap:4px">
+      <label for="pAddr">Mon adresse d'accueil</label>
+      <div class="ac"><input id="pAddr" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pAddrL" aria-describedby="pAddrN" autocomplete="off" spellcheck="false" placeholder="Adresse, ville ou code postal"><button type="button" class="loc" id="pAddrLoc" aria-label="Utiliser ma position" title="Utiliser ma position"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="sug" id="pAddrL" role="listbox" aria-label="Adresses proposées" hidden></ul></div>
+      <span class="note" id="pAddrN">Votre adresse n'est jamais affichée. Les parents voient votre commune et une position approximative, à quelques centaines de mètres près.</span>
      </div>
      <div class="two">
-      <label>Je suis<select id="pType"><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option></select></label>
       <label>Tarif horaire net (€)<input id="pTarif" type="number" step="0.05" min="2" max="30" required inputmode="decimal"></label>
+      <label>Disponible à partir de<input id="pDispo" maxlength="30" placeholder="maintenant, janvier 2027…"></label>
      </div>
      <div class="two">
       <label><span id="pPlacesL">Places agréées</span><select id="pPlaces"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Places libres</div><div class="stepper"><button type="button" id="lMinus" aria-label="Une place libre de moins">−</button><output id="pLibres">0</output><button type="button" id="lPlus" aria-label="Une place libre de plus">+</button></div></div>
      </div>
-     <div class="two">
-      <label>Disponible à partir de<input id="pDispo" maxlength="30" placeholder="maintenant, janvier 2027…"></label>
-      <label style="display:flex;flex-direction:row;align-items:center;gap:10px;margin-top:22px"><input type="checkbox" id="pBebe"> J'accueille les bébés de moins d'un an</label>
-     </div>
+     <label style="display:flex;flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="pBebe"> J'accueille les bébés de moins d'un an</label>
      <div>
       <div style="font-size:14px;font-weight:600;margin-bottom:6px">Mes horaires d'accueil</div>
       <div class="days" id="days"></div>
@@ -442,7 +471,7 @@ const DEMO=RAW.map((r,i)=>{const [la,lo]=TOWNS[r[2]];return{id:'p'+String(i+1).p
 let db=null,live=false;
 let profiles=DEMO.map(p=>structuredClone(p));
 let demandes=[];
-const st={home:'Beauvais',rad:10,typ:'',f:new Set(),sort:'dist',zoom:1,sel:null,me:'p01'};
+const st={home:'Beauvais',pt:null,rad:10,typ:'',f:new Set(),sort:'dist',zoom:1,sel:null,me:'p01'};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('pn_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('pn_'+k,JSON.stringify(v))}catch(e){}}};
 Object.assign(st,LS.get('st',{}));st.f=new Set(LS.get('f',[]));
 let myReq=LS.get('req',[]);
@@ -450,12 +479,13 @@ let myReq=LS.get('req',[]);
 const denied=e=>e&&['invalid_argument','not_granted','revoked','capability_disabled'].includes(e.code);
 function goLocal(){db=null;live=false;mode('demo');keep()}
 const keep=()=>{if(!db){LS.set('profiles',profiles);LS.set('demandes',demandes)}};
-const save=()=>{LS.set('st',{home:st.home,rad:st.rad,typ:st.typ,sort:st.sort,me:st.me});LS.set('f',[...st.f])};
+const save=()=>{LS.set('st',{home:st.home,pt:st.pt,rad:st.rad,typ:st.typ,sort:st.sort,me:st.me});LS.set('f',[...st.f])};
 
 const ver=p=>p.verif&&p.verif.id&&(p.type==='am'?p.verif.agr:p.verif.casier);
 const sem=p=>(p.sem||[]).map(s=>s?s.split('-').map(Number):null);
 const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return R*Math.hypot(x,y)};
-const hc=p=>{const[la,lo]=ALL[st.home];return km(la,lo,p.lat,p.lon)};
+const hc=p=>km(st.pt.lat,st.pt.lon,p.lat,p.lon);
+const onMap=p=>Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)&&p.lat!==null;
 const ini=n=>esc(String(n||'?').trim()[0]||'?');
 const col=p=>COLORS[[...String(p.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
 const unit=p=>p.type==='am'?'net / h / enfant':'net / h';
@@ -470,21 +500,91 @@ const places=p=>p.libres>0?`${p.libres} place${p.libres>1?'s':''} libre${p.libre
 const FILTERS=[['ver','Vérifiées seulement',ver],['lib','Places libres',p=>p.libres>0],['bebe','Accueille les bébés',p=>p.bebe],['tot','Avant 7h30',p=>sem(p).some(d=>d&&d[0]<=7)],['soir','Après 19h',p=>sem(p).some(d=>d&&d[1]>=19)],['mer','Le mercredi',p=>!!sem(p)[2]],['sam','Le samedi',p=>!!sem(p)[5]]];
 
 function visible(){
- return profiles.filter(p=>ALL[p.commune]&&hc(p)<=st.rad&&(!st.typ||p.type===st.typ)&&FILTERS.every(([k,,fn])=>!st.f.has(k)||fn(p)));
+ return profiles.filter(p=>onMap(p)&&hc(p)<=st.rad&&(!st.typ||p.type===st.typ)&&FILTERS.every(([k,,fn])=>!st.f.has(k)||fn(p)));
 }
 
 /* ---------- controls ---------- */
-if(!ALL[st.home])st.home='Beauvais';
-$('#home').innerHTML=`<optgroup label="Villes principales">${MAIN.map(t=>`<option>${t}</option>`).join('')}</optgroup><optgroup label="Toutes les communes de l'Oise">${OD.c.map(c=>`<option>${esc(c[0])}</option>`).join('')}</optgroup>`;
-$('#home').value=st.home;
+
+/* ---------- adresse : API Adresse de la Géoplateforme (IGN, gratuite) + repli sur les communes de l'Oise ---------- */
+const GEO='https://data.geopf.fr/geocodage';
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[-'’]/g,' ').replace(/\s+/g,' ').trim();
+const ODF=OD.c.map(c=>[fold(c[0]),c]);
+const nearestC=(lat,lon,max=6)=>{let b=null,bd=max;for(const c of OD.c){const d=km(lat,lon,c[1],c[2]);if(d<bd){bd=d;b=c[0]}}return b};
+const ptOf=(c)=>({l:c+' (Oise)',s:c,c,lat:ALL[c][0],lon:ALL[c][1],t:'municipality'});
+function localSug(q){
+ const f=fold(q);if(!f)return[];const r=[];
+ for(const[n,c]of ODF){const i=n.indexOf(f);if(i===0||(i>0&&n[i-1]===' '))r.push([i?1:0,c]);else if(i>0)r.push([2,c])}
+ return r.sort((a,b)=>a[0]-b[0]||a[1][0].length-b[1][0].length).slice(0,6).map(([,c])=>ptOf(c[0]));
+}
+function fromFeature(f){
+ const p=f.properties||{},[lon,lat]=f.geometry.coordinates;
+ const city=p.city||p.municipality||p.name||'';
+ const c=ODC[city]?city:nearestC(lat,lon,p.type==='municipality'?2:4);
+ const muni=p.type==='municipality';
+ return{l:p.label||city,s:muni?city:`${p.name}, ${city}`,c,cp:p.postcode||'',lat:+lat,lon:+lon,t:p.type||'',sub:muni?`${p.postcode||''} · commune`:`${p.postcode||''} ${city}`.trim()};
+}
+async function remoteSug(q,signal){
+ const r=await fetch(`${GEO}/search?q=${encodeURIComponent(q)}&autocomplete=1&limit=6&lat=49.41&lon=2.42`,{signal});
+ if(!r.ok)throw new Error('geo '+r.status);
+ const j=await r.json();return(j.features||[]).filter(f=>f.geometry&&f.geometry.coordinates).map(fromFeature);
+}
+async function reverse(lat,lon){
+ try{const r=await fetch(`${GEO}/reverse?lat=${lat}&lon=${lon}&limit=1`);if(r.ok){const j=await r.json();if(j.features&&j.features[0]){const x=fromFeature(j.features[0]);x.lat=lat;x.lon=lon;return x}}}catch(e){}
+ const c=nearestC(lat,lon,15);return{l:c?'Ma position, '+c:'Ma position',s:'ma position',c,lat,lon,t:'gps'};
+}
+const SVG_PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>';
+const SVG_CITY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l5-3v14M9 21V4l7 3v14M16 21v-8l4 2v6M3 21h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+/* combobox accessible : flèches, Entrée, Échap, clic ; suggestions locales immédiates puis précises dès 3 caractères */
+function addrBox(inp,list,locBtn,onPick){
+ let items=[],act=-1,ctl=null,seq=0,pending=null,picked=inp.value;
+ const open=v=>{list.hidden=!v;inp.setAttribute('aria-expanded',v)};
+ const draw=(msg)=>{
+  list.innerHTML=items.length?items.map((x,i)=>`<li role="option" id="${list.id}${i}" data-i="${i}" aria-selected="${i===act}">${x.t==='municipality'?SVG_CITY:SVG_PIN}<span><b>${esc(x.t==='municipality'?x.s:x.l.replace(/,?\s*\d{5}.*$/,''))}</b><small>${esc(x.sub||(x.t==='municipality'?'Commune de l\'Oise':''))}</small></span></li>`).join(''):`<li class="msg" role="presentation">${esc(msg||'Aucune adresse trouvée')}</li>`;
+  inp.setAttribute('aria-activedescendant',act>=0?list.id+act:'');open(true);
+ };
+ const search=q=>{
+  const my=++seq;if(ctl)ctl.abort();
+  items=localSug(q);act=items.length?0:-1;
+  if(q.trim().length<3||!/[0-9a-zà-ÿ]/i.test(q.trim()[0])){pending=null;items.length?draw():open(false);return}
+  if(items.length)draw();
+  ctl=new AbortController();
+  pending=new Promise(res=>setTimeout(res,180)).then(()=>my===seq?remoteSug(q,ctl.signal):null).then(r=>{
+   if(my!==seq||!r)return;if(r.length){items=r;act=0}draw(items.length?'':'Aucune adresse trouvée. Essayez avec le code postal.');
+  }).catch(e=>{if(my===seq&&!items.length)draw('Recherche d\'adresse indisponible. Tapez le nom de votre commune.')});
+ };
+ const pick=x=>{if(!x)return;picked=inp.value=x.l;open(false);items=[];act=-1;onPick(x)};
+ inp.addEventListener('input',()=>search(inp.value));
+ inp.addEventListener('focus',()=>{inp.select()});
+ inp.addEventListener('keydown',async e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!items.length)return;e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;draw();list.querySelector(`[data-i="${act}"]`)?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();if(pending)await pending;pick(items[Math.max(act,0)])}
+  else if(e.key==='Escape'){open(false);inp.value=picked}
+ });
+ inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp){open(false);if(inp.value.trim()!==picked)inp.value=picked}},120));
+ list.addEventListener('pointerdown',e=>e.preventDefault());
+ list.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)pick(items[+li.dataset.i])});
+ if(locBtn)locBtn.onclick=()=>{
+  if(!navigator.geolocation)return toast('La localisation n\'est pas disponible sur cet appareil.');
+  locBtn.setAttribute('aria-busy','true');
+  navigator.geolocation.getCurrentPosition(async pos=>{const x=await reverse(+pos.coords.latitude.toFixed(5),+pos.coords.longitude.toFixed(5));locBtn.removeAttribute('aria-busy');pick(x)},
+   ()=>{locBtn.removeAttribute('aria-busy');toast('Position refusée. Tapez votre adresse à la place.')},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+ };
+ return{set(v){picked=inp.value=v||''}};
+}
+
+if(!st.pt||!Number.isFinite(+st.pt.lat)||!Number.isFinite(+st.pt.lon)){if(!ALL[st.home])st.home='Beauvais';st.pt=ptOf(st.home)}
+st.home=st.pt.c||'';
+const homeBox=addrBox($('#home'),$('#homeL'),$('#homeLoc'),x=>{st.pt=x;st.home=x.c||'';st.zoom=1;save();refresh(true)});
+homeBox.set(st.pt.l);
 $('#typ').value=st.typ;
-const RADS=[3,5,10,20];
-function drawRad(){$('#rad').innerHTML=RADS.map(r=>`<button type="button" data-r="${r}" aria-pressed="${st.rad===r}">${r} km</button>`).join('')}
+st.rad=Math.min(50,Math.max(1,Math.round(+st.rad)||10));
+function drawRad(){$('#radR').value=st.rad;$('#radO').textContent=st.rad+' km';$('#radR').setAttribute('aria-valuetext',st.rad+' kilomètres')}
 function drawChips(){$('#chips').innerHTML=FILTERS.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.f.has(k)}">${l}</button>`).join('')}
 drawRad();drawChips();
-$('#home').addEventListener('change',e=>{st.home=e.target.value;st.zoom=1;save();refresh(true)});
 $('#typ').addEventListener('change',e=>{st.typ=e.target.value;save();refresh()});
-$('#rad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rad=+b.dataset.r;st.zoom=1;save();drawRad();refresh(true)});
+let radF=0;
+$('#radR').addEventListener('input',e=>{st.rad=+e.target.value;drawRad();cancelAnimationFrame(radF);radF=requestAnimationFrame(()=>{st.zoom=1;refresh(true)})});
+$('#radR').addEventListener('change',save);
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st.f.has(k)?st.f.delete(k):st.f.add(k);save();b.setAttribute('aria-pressed',st.f.has(k));refresh()});
 $('#zin').onclick=()=>{st.zoom=Math.min(st.zoom*1.5,6);goView()};
 $('#zout').onclick=()=>{st.zoom=Math.max(st.zoom/1.5,.25);goView()};
@@ -495,7 +595,7 @@ const pathOf=pts=>pts.map((q,i)=>(i?'L':'M')+P(q[0],q[1]).map(v=>v.toFixed(1)).j
 $('#dep').setAttribute('d',pathOf(OUT)+'Z');
 $('#riv').innerHTML=RIV.map((r,i)=>`<path d="${pathOf(r)}" stroke-width="${i?5:9}"/>`).join('');
 let cur=null,anim=0;
-function target(){const[x,y]=P(...ALL[st.home]);return{x,y,span:st.rad*2.5/st.zoom*U}}
+function target(){const[x,y]=P(st.pt.lat,st.pt.lon);return{x,y,span:st.rad*2.5/st.zoom*U}}
 function apply(v){
  const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;
  const s=Math.min(w,h)/v.span,vx=v.x-w/2/s,vy=v.y-h/2/s;
@@ -515,11 +615,11 @@ const mapRO=new ResizeObserver(()=>cur&&apply(cur));mapRO.observe(map);
 
 function drawLabels(){
  $('#lbl').innerHTML=Object.entries(TOWNS).map(([n,[la,lo]])=>n===st.home?'':`<span class="tl" data-lat="${la}" data-lon="${lo}">${n}</span>`).join('')+
- (()=>{const[la,lo]=ALL[st.home];return`<span class="home" data-lat="${la}" data-lon="${lo}" title="Chez moi : ${st.home}"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#fff"/></svg></span>`})();
+ (()=>{const la=st.pt.lat,lo=st.pt.lon;return`<span class="home" data-lat="${la}" data-lon="${lo}" title="Chez moi : ${esc(st.pt.l)}"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#fff"/></svg></span>`})();
 }
 function drawPins(vis){
  const ids=new Set(vis.map(p=>p.id));
- $('#pins').innerHTML=profiles.filter(p=>ALL[p.commune]).sort((a,b)=>b.lat-a.lat).map(p=>`<button class="pin ${ver(p)?'v':''} ${ids.has(p.id)?'':'off'} ${p.libres>0?'':'full'} ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}" data-lat="${+p.lat}" data-lon="${+p.lon}" aria-label="${esc(p.prenom)}, ${eur(p.tarif)} de l'heure">${eur(p.tarif).replace(' €','€')}</button>`).join('');
+ $('#pins').innerHTML=profiles.filter(onMap).sort((a,b)=>b.lat-a.lat).map(p=>`<button class="pin ${ver(p)?'v':''} ${ids.has(p.id)?'':'off'} ${p.libres>0?'':'full'} ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}" data-lat="${+p.lat}" data-lon="${+p.lon}" aria-label="${esc(p.prenom)}, ${eur(p.tarif)} de l'heure">${eur(p.tarif).replace(' €','€')}</button>`).join('');
 }
 $('#pins').addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)openP(b.dataset.id)});
 
@@ -532,15 +632,15 @@ function secteur(){
 }
 function drawList(vis){
  const s=[...vis].sort((a,b)=>st.sort==='prix'?a.tarif-b.tarif:st.sort==='places'?b.libres-a.libres:hc(a)-hc(b));
- const near=profiles.filter(p=>ALL[p.commune]&&hc(p)<=st.rad);
+ const near=profiles.filter(p=>onMap(p)&&hc(p)<=st.rad);
  const am=avgOf(near,'am'),gd=avgOf(near,'gd'),free=near.reduce((a,p)=>a+(p.libres>0?Number(p.libres):0),0);
- $('#list').innerHTML=`<div class="lhead"><b>${s.length} profil${s.length>1?'s':''} à moins de ${st.rad} km de ${esc(st.home)}</b>
+ $('#list').innerHTML=`<div class="lhead"><b>${s.length} profil${s.length>1?'s':''} à moins de ${st.rad} km de ${st.pt.t==='municipality'?esc(st.pt.s):'chez vous'}</b>
  <label class="note">Trier <select id="sort"><option value="dist">par distance</option><option value="prix">par prix</option><option value="places">par places libres</option></select></label></div>
  <div class="avg"><div><strong>${am?eur(am):'–'}</strong><span>moyenne assistante maternelle</span></div><div><strong>${gd?eur(gd):'–'}</strong><span>moyenne garde à domicile</span></div><div><strong>${free}</strong><span>places libres dans le rayon</span></div></div>`+secteur()+
  (s.length?s.map(p=>`<button class="card ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}">
   <span class="av" style="background:${col(p)}">${ini(p.prenom)}</span>
   <span><span class="nm">${esc(p.prenom)} ${badge(p)}</span>
-   <span class="meta">${tlabel(p)} · ${esc(p.commune)} · ${hc(p).toFixed(1).replace('.',',')} km</span>
+   <span class="meta">${tlabel(p)} · ${esc(p.commune)} · à ${hc(p)<1?Math.max(100,Math.round(hc(p)*10)*100)+' m':hc(p).toFixed(1).replace('.',',')+' km'}</span>
    <span class="row2"><span>${dots(p)} ${places(p)}</span>${wk(p)}</span>
    <span class="meta" style="display:block;margin-top:6px;font-size:13px">Disponibilités mises à jour ${majT(p)}</span></span>
   <span class="price"><b>${eur(p.tarif)}</b><span>${unit(p)}</span></span></button>`).join('')
@@ -631,7 +731,9 @@ function drawReqs(){
 const HOURS=[];for(let h=6;h<=21;h+=.5)HOURS.push(h);
 const hopt=HOURS.map(h=>`<option value="${h}">${fh(h)}</option>`).join('');
 $('#days').innerHTML=DAYS.map((d,i)=>`<div class="dr"><label><input type="checkbox" id="dOn${i}"> ${d}</label><select id="dS${i}" aria-label="${d} début">${hopt}</select><select id="dE${i}" aria-label="${d} fin">${hopt}</select></div>`).join('');
-$('#pCommune').innerHTML=OD.c.map(c=>`<option>${esc(c[0])}</option>`).join('');
+/* l'adresse exacte n'est jamais enregistrée : seulement la commune et un point décalé de quelques centaines de mètres */
+const fuzz=(lat,lon)=>({lat:+(lat+(Math.random()-.5)*.005).toFixed(4),lon:+(lon+(Math.random()-.5)*.0075).toFixed(4)});
+const pBox=addrBox($('#pAddr'),$('#pAddrL'),$('#pAddrLoc'),x=>{if(!draft)return;const c=x.c||(x.t==='municipality'?x.s:'')||nearestC(x.lat,x.lon,30)||'';Object.assign(draft,fuzz(x.lat,x.lon),{commune:c});preview()});
 let draft=null;
 function drawMe(){
  const opts=profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.prenom)} · ${esc(p.commune)}</option>`).join('');
@@ -641,14 +743,14 @@ function drawMe(){
 function loadForm(p){
  draft=structuredClone(p);
  $('#fTitle').textContent=p.isNew?'Nouveau profil':'Mon profil';
- $('#pPrenom').value=p.prenom;$('#pCommune').value=p.commune;$('#pType').value=p.type;$('#pTarif').value=p.tarif;
+ $('#pPrenom').value=p.prenom;pBox.set(p.commune);$('#pType').value=p.type;$('#pTarif').value=p.tarif;
  $('#pPlaces').value=String(p.places);$('#pLibres').value=p.libres;$('#pDispo').value=p.dispo;$('#pBebe').checked=!!p.bebe;$('#pBio').value=p.bio;
  sem(p).forEach((d,i)=>{$('#dOn'+i).checked=!!d;$('#dS'+i).value=String(d?d[0]:7);$('#dE'+i).value=String(d?d[1]:18);$('#dS'+i).disabled=$('#dE'+i).disabled=!d});
  $('#del').hidden=!!p.isNew||!db;
  typeUI();preview();drawVer();drawInbox();
 }
 function readForm(){
- const d=draft;d.prenom=$('#pPrenom').value.trim()||'Prénom';d.commune=$('#pCommune').value;d.type=$('#pType').value;d.tarif=Math.round(Number($('#pTarif').value||0)*100)/100;
+ const d=draft;d.prenom=$('#pPrenom').value.trim()||'Prénom';d.type=$('#pType').value;d.tarif=Math.round(Number($('#pTarif').value||0)*100)/100;
  d.places=+$('#pPlaces').value;d.libres=Math.min(+$('#pLibres').value,d.places);d.dispo=$('#pDispo').value.trim()||'maintenant';d.bebe=$('#pBebe').checked;d.bio=$('#pBio').value.trim();
  d.sem=DAYS.map((_,i)=>$('#dOn'+i).checked?`${$('#dS'+i).value}-${$('#dE'+i).value}`:'');
  return d;
@@ -667,19 +769,18 @@ $('#lMinus').onclick=()=>{$('#pLibres').value=Math.max(0,+$('#pLibres').value-1)
 $('#lPlus').onclick=()=>{$('#pLibres').value=Math.min(+$('#pPlaces').value,+$('#pLibres').value+1);preview()};
 $('#me').addEventListener('change',e=>{if(e.target.value==='__new')return;st.me=e.target.value;save();const p=profiles.find(x=>x.id===st.me);if(p){draft=null;drawMe();loadForm(p)}});
 $('#newMe').onclick=()=>{
- const c=ALL[st.home]?st.home:'Beauvais',[la,lo]=ALL[c];
- loadForm({id:'p'+Date.now().toString(36),isNew:true,prenom:'',type:'am',commune:c,lat:+(la+(Math.random()-.5)*.02).toFixed(4),lon:+(lo+(Math.random()-.5)*.03).toFixed(4),tarif:4,places:3,libres:1,sem:['7.5-18.5','7.5-18.5','','7.5-18.5','7.5-18.5',''],verif:{id:false,agr:false,casier:false,psc1:false,envoye:false},exp:0,bebe:true,dispo:'maintenant',bio:'',maj:0});
+ const c=ALL[st.home]?st.home:'',[la,lo]=c?ALL[c]:[st.pt.lat,st.pt.lon];
+ loadForm({id:'p'+Date.now().toString(36),isNew:true,prenom:'',type:'am',commune:c,...fuzz(la,lo),tarif:4,places:3,libres:1,sem:['7.5-18.5','7.5-18.5','','7.5-18.5','7.5-18.5',''],verif:{id:false,agr:false,casier:false,psc1:false,envoye:false},exp:0,bebe:true,dispo:'maintenant',bio:'',maj:0});
  drawMe();$('#pPrenom').focus();
 };
 async function putProfile(p){
  const body={...p};delete body.isNew;delete body.id;body.maj=0;body.majLe=Date.now();
- if(ALL[body.commune]&&(p.isNew||p._moved)){const[la,lo]=ALL[body.commune];body.lat=+(la+(Math.random()-.5)*.02).toFixed(4);body.lon=+(lo+(Math.random()-.5)*.03).toFixed(4)}
  delete body._moved;
  if(db)await db.doc('profils/'+p.id).set(body);
  else{const i=profiles.findIndex(x=>x.id===p.id);const full={id:p.id,...body};if(i<0)profiles.push(full);else profiles[i]=full;keep()}
 }
 $('#pf').addEventListener('submit',async e=>{
- e.preventDefault();const p=readForm();const old=profiles.find(x=>x.id===p.id);if(old&&old.commune!==p.commune)p._moved=true;
+ e.preventDefault();const p=readForm();if(!p.commune){$('#pAddr').focus();return toast('Indiquez votre adresse ou votre commune.')}
  const b=$('#save');b.disabled=true;
  try{await putProfile(p);st.me=p.id;save();draft.isNew=false;toast('Profil publié. Les parents le voient sur la carte.');if(!db){refresh();drawMe();loadForm(profiles.find(x=>x.id===p.id))}}
  catch(err){if(denied(err)){goLocal();b.disabled=false;return $('#pf').requestSubmit()}toast(err&&err.code==='quota_exceeded'?'Stockage plein, profil non enregistré.':'Enregistrement impossible, réessayez.')}
@@ -758,7 +859,7 @@ async function seed(){
  if(!db)return;const b=$('#seed');if(b)b.disabled=true;
  try{for(const p of DEMO){const body={...p};delete body.id;await db.doc('profils/'+p.id).set(body)}toast('Profils de démonstration chargés.')}catch(e){toast('Chargement impossible.');if(b)b.disabled=false}
 }
-const norm=s=>{const d=s.data()||{};const p={id:s.id,...d};p.prenom=String(p.prenom||'');p.commune=ALL[p.commune]?p.commune:'Beauvais';p.tarif=Number(p.tarif)||0;p.places=Math.max(1,Math.min(6,Number(p.places)||1));p.libres=Math.max(0,Math.min(p.places,Number(p.libres)||0));p.sem=Array.isArray(p.sem)?p.sem.slice(0,6).map(String):['','','','','',''];while(p.sem.length<6)p.sem.push('');p.verif=p.verif||{};p.lat=Number(p.lat)||ALL[p.commune][0];p.lon=Number(p.lon)||ALL[p.commune][1];p.exp=Number(p.exp)||0;if(p.majLe)p.maj=Math.max(0,Math.floor((Date.now()-p.majLe)/864e5));else p.maj=Number(p.maj)||0;return p};
+const norm=s=>{const d=s.data()||{};const p={id:s.id,...d};p.prenom=String(p.prenom||'');p.commune=String(p.commune||'');p.tarif=Number(p.tarif)||0;p.places=Math.max(1,Math.min(6,Number(p.places)||1));p.libres=Math.max(0,Math.min(p.places,Number(p.libres)||0));p.sem=Array.isArray(p.sem)?p.sem.slice(0,6).map(String):['','','','','',''];while(p.sem.length<6)p.sem.push('');p.verif=p.verif||{};p.lat=Number(p.lat)||(ALL[p.commune]||[null])[0];p.lon=Number(p.lon)||(ALL[p.commune]||[0,null])[1];p.exp=Number(p.exp)||0;if(p.majLe)p.maj=Math.max(0,Math.floor((Date.now()-p.majLe)/864e5));else p.maj=Number(p.maj)||0;return p};
 
 mode('demo');
 route();refresh(true);
