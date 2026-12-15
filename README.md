@@ -15,3 +15,7 @@ Les chiffres de secteur et de tarifs (page Tarifs, encadré « Votre secteur »)
 - `public/fonts/` : police Figtree (licence SIL OFL, voir `OFL.txt`), hébergée sur le site pour ne rien charger depuis Google.
 - `public/og.png`, `public/apple-touch-icon.png` : images générées en code avec Remotion, source dans `design/images/`.
 - `public/robots.txt`, `public/sitemap.xml`, `public/404.html` : toute adresse inconnue renvoie une vraie page 404 (`not_found_handling: "404-page"`).
+
+## Pages légales
+
+`public/mentions-legales.html`, `public/confidentialite.html`, `public/cgu.html`, `public/cookies.html` (style commun `public/legal.css`), liées depuis le pied de page. Les champs à remplir une fois la société créée sont surlignés en jaune et marqués `[À COMPLÉTER`. Pour les retrouver : `grep -n "À COMPLÉTER\|À RETIRER" public/*.html`.

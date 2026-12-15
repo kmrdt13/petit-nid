@@ -1,0 +1,33 @@
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/figtree-latin.woff2) format('woff2')}
+/* Styles communs des pages légales (mentions, confidentialité, CGU, cookies) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13122b);--ink:light-dark(#1b1a33,#f2f1ff);--mute:light-dark(#5d5b7a,#b3b0d6);
+--brand:#2a2470;--brand2:light-dark(#ecebff,#221f4d);--line:light-dark(#e3e1f2,#2e2b5c);--acc:#ff6a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+header{background:var(--brand);color:#fff;padding:12px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.back{color:#dcdaff;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px}
+.back:hover{background:#ffffff1a;color:#fff}
+main{max-width:780px;margin:0 auto;padding:40px max(5vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;line-height:1.2;margin:40px 0 10px;font-weight:800}
+h3{font-size:17px;margin:24px 0 6px}
+p,ul,ol,table{margin:0 0 14px}
+li{margin-bottom:6px}
+.maj{color:var(--mute);font-size:14px;margin-bottom:28px}
+.box{background:var(--brand2);border-radius:14px;padding:16px 18px;margin:20px 0}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+mark.todo{background:#ffe08a;color:#3a2a00;border-radius:4px;padding:0 4px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.toc{border-left:3px solid var(--acc);padding-left:16px}
+footer{background:var(--brand);color:#c9c6ff;font-size:14px;padding:24px max(5vw,16px)}
+footer .wrap{max-width:1240px;margin:0 auto;display:flex;gap:8px 20px;flex-wrap:wrap}
+footer a{color:#fff}
+@media (max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-bottom:1px solid var(--line);padding:10px 0}td:first-child{font-weight:700}}
