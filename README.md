@@ -5,3 +5,7 @@ Prototype d'une plateforme de garde d'enfants dans l'Oise (nom provisoire).
 - Une seule page : `public/index.html`, sans étape de build.
 - Hors de claude.ai, les données (profils, demandes) sont gardées dans le navigateur de chaque testeur (localStorage). Chaque personne voit donc ses propres données.
 - Hébergement : Cloudflare Workers (assets statiques), config dans `wrangler.jsonc`, déploiement avec `npx wrangler deploy`.
+
+## Données officielles
+
+Les chiffres de secteur et de tarifs (page Tarifs, encadré « Votre secteur ») viennent des données ouvertes de la CAF (data.caf.fr, places au 31/12/2024), de l'Urssaf-Pajemploi (open.urssaf.fr, 2018-2025) et de geo.api.gouv.fr (communes). Licence Ouverte 2.0.
