@@ -9,3 +9,7 @@ Prototype d'une plateforme de garde d'enfants dans l'Oise (nom provisoire).
 ## Données officielles
 
 Les chiffres de secteur et de tarifs (page Tarifs, encadré « Votre secteur ») viennent des données ouvertes de la CAF (data.caf.fr, places au 31/12/2024), de l'Urssaf-Pajemploi (open.urssaf.fr, 2018-2025) et de geo.api.gouv.fr (communes). Licence Ouverte 2.0.
+
+## Pages légales
+
+`public/mentions-legales.html`, `public/confidentialite.html`, `public/cgu.html`, `public/cookies.html` (style commun `public/legal.css`), liées depuis le pied de page. Les champs à remplir une fois la société créée sont surlignés en jaune et marqués `[À COMPLÉTER`. Pour les retrouver : `grep -n "À COMPLÉTER\|À RETIRER" public/*.html`.
