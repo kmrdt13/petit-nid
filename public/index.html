@@ -3,16 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Petit Nid prototype</title>
+<title>Petit Nid · Assistantes maternelles vérifiées dans l'Oise, prix affichés</title>
+<meta name="description" content="Trouvez une assistante maternelle ou une garde à domicile vérifiée près de chez vous dans l'Oise : tarif horaire affiché, places libres et horaires à jour. Version de test autour de Compiègne et Venette.">
+<link rel="canonical" href="https://petit-nid.kevin-merandet.workers.dev/">
+<meta name="theme-color" content="#2a2470">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Petit Nid">
+<meta property="og:title" content="Petit Nid · Une nounou vérifiée près de chez vous, au prix affiché">
+<meta property="og:description" content="Assistantes maternelles de l'Oise : tarif horaire, places libres et horaires à jour, profils vérifiés.">
+<meta property="og:url" content="https://petit-nid.kevin-merandet.workers.dev/">
+<meta property="og:image" content="https://petit-nid.kevin-merandet.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Petit Nid : une nounou vérifiée près de chez vous, au prix affiché">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Prototype cliquable d'un site de mise en relation entre parents et assistantes maternelles ou gardes à domicile dans l'Oise. On cherche autour de chez soi sur une carte avec les tarifs affichés, on filtre par places libres, horaires et profils vérifiés, on envoie une demande, et la nounou gère son profil et répond depuis son espace. Style annuaire de garde d'enfants façon place de marché, carte schématique avec étiquettes de prix.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Figtree (SIL OFL 1.1) hébergée sur le site : aucune requête vers Google */
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#13122b);--ink:light-dark(#1b1a33,#f2f1ff);--mute:light-dark(#5d5b7a,#b3b0d6);
 --brand:#2a2470;--brand2:light-dark(#ecebff,#221f4d);--line:light-dark(#e3e1f2,#2e2b5c);
---card:light-dark(#ffffff,#1a1838);--acc:#ff6a4d;--ok:#2f6bff;--okbg:light-dark(#e6eeff,#1c2a5c);
+--card:light-dark(#ffffff,#1a1838);--acc:#ff6a4d;--accb:#cf3d1d;--ok:light-dark(#1d4ed8,#8fb0ff);--okbg:light-dark(#e6eeff,#1c2a5c);
 --land:light-dark(#f6f5ff,#1d1b40);--land2:light-dark(#e9e7fb,#26234f);--water:light-dark(#9fc3ff,#3d5fa8);
 --ease:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,12 +51,14 @@ header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
 .logo svg{width:34px;height:34px}
 nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a svg,nav a .sm{display:none}
 nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:#dcdaff;transition:background .2s var(--ease),color .2s var(--ease)}
 nav a:hover{color:#fff;background:#ffffff1a}
 nav a[aria-current=page]{background:#fff;color:var(--brand)}
 .mode{font-size:13px;color:#c9c6ff;display:flex;align-items:center;gap:8px}
 .mode i{width:8px;height:8px;border-radius:50%;background:#ffb020;display:inline-block}
 .mode.live i{background:#4ade80}
+.mode .mt{display:none}
 
 .view{display:none}.view.on{display:block}
 
@@ -83,7 +101,7 @@ nav a[aria-current=page]{background:#fff;color:var(--brand)}
 .seg button[aria-pressed=true]{background:#fff;color:var(--brand)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:1.5px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;transition:background .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--accb);border-color:var(--accb)}
 button:active{transform:scale(.97)}
 
 /* app */
@@ -91,14 +109,23 @@ button:active{transform:scale(.97)}
 .mapbox{position:relative;background:var(--water);height:clamp(420px,72vh,720px);overflow:hidden;touch-action:none}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .layer{position:absolute;inset:0;pointer-events:none}
-.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:2px solid var(--brand);background:#fff;color:var(--brand);font-weight:800;font-size:13px;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px #1b1a3340;transition:opacity .25s var(--ease),transform .2s var(--ease),background .2s var(--ease),color .2s var(--ease);min-height:28px}
+.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:2px solid var(--brand);background:#fff;color:var(--brand);font-weight:800;font-size:14px;line-height:1;padding:7px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px #1b1a3340;transition:opacity .25s var(--ease),transform .2s var(--ease),background .2s var(--ease),color .2s var(--ease);min-height:32px}
+.pin::before{content:"";position:absolute;inset:-7px -4px}
+.pin[data-more]::after{content:"+" attr(data-more);position:absolute;top:-13px;right:-18px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:var(--accb);color:#fff;font-size:12px;line-height:22px;text-align:center;border:2px solid #fff;text-decoration:none}
+.pin[hidden]{display:none}
 .pin.v{background:var(--brand);color:#fff;border-color:#fff}
 .pin.off{opacity:.28}
-.pin.hot,.pin:hover{transform:translate(-50%,-100%) scale(1.15);z-index:5;background:var(--acc);color:#fff;border-color:#fff}
+.pin.hot{transform:translate(-50%,-100%) scale(1.12);z-index:5;background:var(--accb);color:#fff;border-color:#fff}
+@media (hover:hover) and (pointer:fine){.pin:hover{transform:translate(-50%,-100%) scale(1.12);z-index:5;background:var(--accb);color:#fff;border-color:#fff}}
 .pin.full{text-decoration:line-through}
 .home{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--acc);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 2px 10px #0004;z-index:4}
 .home svg{position:static;width:18px;height:18px}
 .tl{position:absolute;transform:translate(-50%,8px);font-size:13px;font-weight:700;color:light-dark(#3b3870,#d8d5ff);text-shadow:0 0 3px var(--land),0 0 3px var(--land);white-space:nowrap}
+.mleg{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;background:var(--card);color:var(--ink);padding:8px 10px;border-radius:12px;font-size:13px;box-shadow:0 2px 8px #0002}
+.mleg span{display:flex;align-items:center;gap:8px}
+.mleg i{font-style:normal;font-weight:800;font-size:12px;line-height:1;padding:3px 6px;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--brand)}
+.mleg i.v{background:var(--brand);color:#fff;border-color:#fff;box-shadow:0 0 0 1px var(--brand)}
+.mleg i.full{text-decoration:line-through}
 .mapnote{position:absolute;left:12px;bottom:10px;font-size:13px;background:var(--card);color:var(--mute);padding:4px 10px;border-radius:8px}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 2px 8px #0003}
@@ -131,7 +158,7 @@ button:active{transform:scale(.97)}
 .wk i{font-style:normal;font-size:12px;font-weight:700;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--line);color:var(--mute)}
 .wk i.y{background:var(--brand);color:#fff}
 .empty{padding:28px 10px;text-align:center;color:var(--mute)}
-.btn{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:12px;padding:12px 18px;min-height:46px;transition:transform .16s var(--ease),filter .2s var(--ease)}
+.btn{border:0;background:var(--accb);color:#fff;font-weight:700;border-radius:12px;padding:12px 18px;min-height:46px;transition:transform .16s var(--ease),filter .2s var(--ease)}
 .btn:hover{filter:brightness(1.05)}
 .btn.sec{background:var(--brand2);color:var(--ink)}
 .btn.dark{background:var(--brand);color:#fff}
@@ -164,7 +191,9 @@ button:active{transform:scale(.97)}
 .st{height:16px;background:var(--line);border-radius:6px;position:relative}
 .st i{position:absolute;top:0;bottom:0;background:var(--brand);border-radius:6px}
 .axis{display:grid;grid-template-columns:34px minmax(0,1fr) 96px;gap:8px;font-size:12px;color:var(--mute)}
-.axis span{display:flex;justify-content:space-between}
+.axis>span:nth-child(2){position:relative;height:16px}
+.axis b{position:absolute;top:0;font-weight:400;transform:translateX(-50%)}
+.axis b:last-child{transform:translateX(-100%)}
 .checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .checks li{display:flex;gap:10px;align-items:center;font-size:15px}
 .checks .ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--okbg);color:var(--ok)}
@@ -235,7 +264,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .card{grid-template-columns:44px minmax(0,1fr)}.card .price{grid-column:2;text-align:left}
  .av{width:44px;height:44px}
  .dr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dr label{grid-column:1/-1}
- .mode span{display:none}
+ .mode #modeT{display:none}.mode .mt{display:inline}
+ .hero p.sub{font-size:15px;margin-top:8px}
+}
+@media(max-width:700px){
+ header .wrap{flex-wrap:nowrap;justify-content:space-between}
+ html{scroll-padding-top:64px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--brand);gap:0;flex-wrap:nowrap;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #0d0b2a40}
+ nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:12px;min-height:52px;justify-content:center}
+ nav a svg{display:block;width:22px;height:22px}
+ nav a .lg{display:none}nav a .sm{display:inline}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:none}
+ .mleg{font-size:12px;padding:6px 8px;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -248,12 +292,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    Petit Nid
   </a>
   <nav aria-label="Navigation principale">
-   <a href="#trouver" data-v="trouver">Trouver une nounou</a>
-   <a href="#tarifs" data-v="tarifs">Tarifs par commune</a>
-   <a href="#demandes" data-v="demandes">Mes demandes</a>
-   <a href="#nounou" data-v="nounou">Espace nounou</a>
+   <a href="#trouver" data-v="trouver"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lg">Trouver une nounou</span><span class="sm">Trouver</span></a>
+   <a href="#tarifs" data-v="tarifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="lg">Tarifs par commune</span><span class="sm">Tarifs</span></a>
+   <a href="#demandes" data-v="demandes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lg">Mes demandes</span><span class="sm">Demandes</span></a>
+   <a href="#nounou" data-v="nounou"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lg">Espace nounou</span><span class="sm">Nounou</span></a>
   </nav>
-  <div class="mode" id="mode"><i></i><span id="modeT">Chargement…</span></div>
+  <div class="mode" id="mode"><i></i><span id="modeT">Chargement…</span><span class="mt">Version de test</span></div>
  </div>
 </header>
 
@@ -281,6 +325,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    </svg>
    <div class="layer" id="lbl"></div>
    <div class="layer" id="pins"></div>
+   <div class="mleg" aria-hidden="true"><span><i class="v">4,20€</i>Profil vérifié</span><span><i>4,20€</i>Non vérifié</span><span><i class="full">4,20€</i>Complet</span></div>
    <div class="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button></div>
    <div class="mapnote">Carte schématique de l'Oise · profils fictifs, chiffres de secteur officiels</div>
   </div>
@@ -421,13 +466,13 @@ const fh=h=>{h=Number(h);return Math.floor(h)+'h'+(h%1?'30':'')};
 const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 
-const TOWNS={'Beauvais':[49.430,2.081],'Allonne':[49.400,2.115],'Goincourt':[49.428,2.040],'Compiègne':[49.418,2.826],'Margny-lès-Compiègne':[49.428,2.815],'Venette':[49.415,2.797],'Lacroix-Saint-Ouen':[49.355,2.790],'Creil':[49.260,2.474],'Nogent-sur-Oise':[49.272,2.468],'Montataire':[49.258,2.438],'Senlis':[49.207,2.586],'Chamant':[49.222,2.615],'Chantilly':[49.194,2.471],'Clermont':[49.379,2.413],'Noyon':[49.581,3.000],'Méru':[49.236,2.134],'Crépy-en-Valois':[49.234,2.889]};
+const TOWNS={'Beauvais':[49.430,2.081],'Allonne':[49.400,2.115],'Goincourt':[49.428,2.040],'Compiègne':[49.418,2.826],'Margny-lès-Compiègne':[49.428,2.815],'Venette':[49.4207,2.7839],'Jaux':[49.3948,2.7703],'Clairoix':[49.4411,2.8438],'Choisy-au-Bac':[49.4422,2.8956],'Le Meux':[49.3661,2.7452],'Jonquières':[49.3997,2.7332],'Lacroix-Saint-Ouen':[49.355,2.790],'Creil':[49.260,2.474],'Nogent-sur-Oise':[49.272,2.468],'Montataire':[49.258,2.438],'Senlis':[49.207,2.586],'Chamant':[49.222,2.615],'Chantilly':[49.194,2.471],'Clermont':[49.379,2.413],'Noyon':[49.581,3.000],'Méru':[49.236,2.134],'Crépy-en-Valois':[49.234,2.889]};
 /* Données ouvertes : CAF (places 2024, data.caf.fr), Urssaf-Pajemploi (2018-2025, open.urssaf.fr), communes geo.api.gouv.fr */
 const OD={"c":[["Abancourt",49.6956,1.7702,15,10],["Abbecourt",49.3597,2.1561,2,10],["Abbeville-Saint-Lucien",49.5201,2.167,4,5],["Achy",49.5624,1.9701,15,5],["Acy-en-Multien",49.1101,2.9537,17,25],["Agnetz",49.3944,2.3784,7,40],["Airion",49.4181,2.4218,8,5],["Allonne",49.3952,2.1157,3,15],["Amblainville",49.2062,2.1249,9,35],["Amy",49.6401,2.831,16,10],["Andeville",49.2584,2.1669,9,55],["Angicourt",49.3148,2.5024,20,20],["Angivillers",49.4893,2.5001,8,0],["Angy",49.3349,2.3296,2,10],["Ansacq",49.3513,2.3631,2,5],["Ansauvillers",49.567,2.3865,4,10],["Antheuil-Portes",49.5002,2.7333,16,10],["Antilly",49.1555,2.9887,17,5],["Appilly",49.583,3.1225,12,10],["Apremont",49.2332,2.5104,13,5],["Armancourt",49.37,2.7656,1,20],["Arsy",49.4028,2.6964,18,15],["Attichy",49.425,3.0441,11,15],["Auchy-la-Montagne",49.5742,2.121,3,5],["Auger-Saint-Vincent",49.2104,2.8145,17,10],["Aumont-en-Halatte",49.2316,2.5515,0,5],["Auneuil",49.3709,1.991,3,30],["Auteuil",49.3458,2.0914,3,5],["Autheuil-en-Valois",49.1781,3.0615,17,0],["Autrêches",49.4501,3.1295,11,15],["Aux Marais",49.4065,2.0414,3,20],["Avilly-Saint-Léonard",49.1826,2.5279,13,10],["Avrechy",49.4446,2.419,8,15],["Avricourt",49.6497,2.8654,16,5],["Avrigny",49.3873,2.5764,18,10],["Babœuf",49.5853,3.0915,12,5],["Bacouël",49.6231,2.3805,4,0],["Bailleul-le-Soc",49.4219,2.5828,18,10],["Bailleul-sur-Thérain",49.3846,2.229,3,35],["Bailleval",49.3485,2.4692,6,15],["Bailly",49.4987,2.9836,14,10],["Balagny-sur-Thérain",49.2954,2.3173,2,20],["Barbery",49.2208,2.6749,0,5],["Bargny",49.1755,2.951,17,5],["Baron",49.1739,2.734,17,5],["Baugy",49.453,2.7535,16,5],["Bazancourt",49.5505,1.7386,15,0],["Bazicourt",49.3435,2.6273,20,5],["Beaudéduit",49.6799,2.0629,15,0],["Beaugies-sous-Bois",49.6369,3.0993,12,0],["Beaulieu-les-Fontaines",49.6674,2.913,16,10],["Beaumont-les-Nonains",49.3234,2.0051,9,15],["Beaurains-lès-Noyon",49.607,2.9739,12,0],["Beaurepaire",49.2904,2.5668,20,0],["Beauvais",49.4425,2.0877,3,190],["Beauvoir",49.6079,2.3291,4,0],["Belle-Église",49.1886,2.2136,2,5],["Belloy",49.5335,2.6539,16,0],["Berlancourt",49.6799,3.0833,12,0],["Berneuil-en-Bray",49.3584,2.0558,3,10],["Berneuil-sur-Aisne",49.4263,2.9934,11,15],["Berthecourt",49.3433,2.2234,2,20],["Betz",49.1552,2.9426,17,20],["Bienville",49.4474,2.8245,1,5],["Biermont",49.5774,2.7404,16,0],["Bitry",49.4184,3.0794,11,0],["Blacourt",49.4579,1.8598,19,10],["Blaincourt-lès-Précy",49.2271,2.3455,2,20],["Blancfossé",49.6621,2.1915,4,0],["Blargies",49.6716,1.7586,15,5],["Blicourt",49.5596,2.0595,15,5],["Blincourt",49.3851,2.6201,18,0],["Boissy-Fresnoy",49.166,2.8885,17,20],["Bonlier",49.4735,2.1489,3,5],["Bonneuil-en-Valois",49.2796,2.9851,17,15],["Bonneuil-les-Eaux",49.6818,2.2395,4,10],["Bonnières",49.51,1.9539,15,5],["Bonvillers",49.5871,2.3528,4,0],["Boran-sur-Oise",49.1728,2.3471,2,25],["Borest",49.1879,2.6744,0,5],["Bornel",49.2089,2.1915,9,80],["Boubiers",49.2159,1.8707,10,10],["Bouconvillers",49.174,1.9053,10,5],["Bouillancy",49.1197,2.9091,17,10],["Boullarre",49.1295,3.0141,17,0],["Boulogne-la-Grasse",49.6072,2.6981,16,10],["Boursonne",49.1973,3.0487,17,5],["Boury-en-Vexin",49.2391,1.7448,10,0],["Boutencourt",49.3189,1.8753,10,0],["Bouvresse",49.651,1.7587,15,5],["Braisnes-sur-Aronde",49.4772,2.7773,16,5],["Brasseuse",49.2507,2.6809,0,5],["Brenouille",49.3073,2.5506,20,45],["Bresles",49.4124,2.2463,3,35],["Breteuil",49.636,2.2874,4,25],["Breuil-le-Sec",49.379,2.4567,7,25],["Breuil-le-Vert",49.3629,2.419,7,45],["Briot",49.6414,1.9187,15,5],["Brombos",49.6462,1.8876,15,5],["Broquiers",49.6632,1.8379,15,5],["Broyes",49.6291,2.4553,4,0],["Brunvillers-la-Motte",49.5561,2.4595,8,5],["Brégy",49.0889,2.8751,17,15],["Brétigny",49.5575,3.1123,12,5],["Bucamps",49.5234,2.3132,4,5],["Buicourt",49.5367,1.8157,15,0],["Bulles",49.4541,2.3358,8,15],["Bury",49.3127,2.3613,7,30],["Bussy",49.6323,2.9818,12,5],["Béhéricourt",49.5948,3.0617,12,5],["Béthancourt-en-Valois",49.2789,2.8767,17,5],["Béthisy-Saint-Martin",49.2895,2.8083,1,15],["Béthisy-Saint-Pierre",49.3053,2.8027,1,50],["Caisnes",49.5198,3.0671,12,5],["Cambronne-lès-Clermont",49.3249,2.4019,7,15],["Cambronne-lès-Ribécourt",49.5069,2.9035,14,25],["Campagne",49.6487,2.9598,12,5],["Campeaux",49.614,1.7557,15,10],["Campremy",49.5664,2.329,4,10],["Candor",49.6321,2.8862,16,5],["Canly",49.3911,2.6956,18,10],["Cannectancourt",49.548,2.8926,16,10],["Canny-sur-Matz",49.6004,2.8009,16,5],["Canny-sur-Thérain",49.61,1.7143,15,5],["Carlepont",49.5218,3.0238,12,15],["Catenoy",49.3824,2.5157,7,15],["Catheux",49.6507,2.1034,4,0],["Catigny",49.635,2.9426,12,5],["Catillon-Fumechon",49.5312,2.3735,8,5],["Cauffry",49.3138,2.428,6,35],["Cauvigny",49.3015,2.2394,2,40],["Cempuis",49.6562,1.9891,15,10],["Cernoy",49.4443,2.5413,8,5],["Chamant",49.2276,2.6228,0,5],["Chambly",49.1743,2.2462,2,85],["Chambors",49.2596,1.8133,10,5],["Chantilly",49.18,2.4876,13,75],["Chaumont-en-Vexin",49.2733,1.8828,10,35],["Chavençon",49.1858,1.9917,9,0],["Chelles",49.3455,3.0407,11,5],["Chepoix",49.6028,2.3899,4,0],["Chevincourt",49.5165,2.8498,14,15],["Chevrières",49.3484,2.6785,18,35],["Chiry-Ourscamp",49.5282,2.9661,14,10],["Choisy-au-Bac",49.4422,2.8956,1,40],["Choisy-la-Victoire",49.3774,2.5985,18,5],["Choqueuse-les-Bénards",49.6483,2.0738,4,0],["Chèvreville",49.1162,2.8615,17,5],["Cinqueux",49.3247,2.5338,20,20],["Cires-lès-Mello",49.2644,2.3348,2,60],["Clairoix",49.4411,2.8438,1,20],["Clermont",49.3782,2.4099,7,90],["Coivrel",49.5542,2.5514,8,5],["Compiègne",49.4006,2.8547,1,170],["Conchy-les-Pots",49.6071,2.7371,16,15],["Conteville",49.6546,2.0549,4,0],["Corbeil-Cerf",49.2767,2.1118,9,10],["Cormeilles",49.643,2.1984,4,5],["Coudun",49.4584,2.8068,16,15],["Couloisy",49.3993,3.0281,11,10],["Courcelles-Epayelles",49.5706,2.6283,8,5],["Courcelles-lès-Gisors",49.2607,1.7349,10,5],["Courteuil",49.2081,2.5449,0,5],["Courtieux",49.3862,3.0837,11,0],["Coye-la-Forêt",49.1453,2.4678,13,45],["Cramoisy",49.2489,2.395,5,10],["Crapeaumesnil",49.6397,2.8167,16,5],["Creil",49.2557,2.4841,5,110],["Cressonsacq",49.4468,2.5705,8,15],["Crillon",49.5254,1.9226,15,15],["Crisolles",49.6217,3.0263,12,5],["Croissy-sur-Celle",49.6863,2.1697,4,0],["Croutoy",49.3782,3.036,11,0],["Crouy-en-Thelle",49.2075,2.3213,2,15],["Crèvecœur-le-Grand",49.6103,2.0861,3,30],["Crèvecœur-le-Petit",49.5732,2.5016,8,0],["Crépy-en-Valois",49.2366,2.8998,17,105],["Cuignières",49.4497,2.473,8,5],["Cuigy-en-Bray",49.4319,1.837,19,15],["Cuise-la-Motte",49.3886,3.0019,11,10],["Cuts",49.5352,3.0994,12,10],["Cuvergnon",49.1734,3.0005,17,5],["Cuvilly",49.5459,2.6984,16,15],["Cuy",49.5861,2.9094,16,5],["Daméraucourt",49.7029,1.9216,15,0],["Dargies",49.7006,1.9831,15,0],["Delincourt",49.241,1.832,10,5],["Dieudonné",49.2384,2.2373,2,10],["Dives",49.5922,2.8784,16,0],["Domfront",49.5983,2.5563,8,0],["Dompierre",49.5915,2.5337,8,5],["Doméliers",49.6296,2.1626,4,5],["Duvy",49.2298,2.8485,17,5],["Ercuis",49.2376,2.3107,2,35],["Ermenonville",49.1247,2.6987,17,15],["Ernemont-Boutavent",49.5906,1.7923,15,5],["Erquery",49.4112,2.4512,7,10],["Erquinvillers",49.4585,2.49,8,0],["Escames",49.5608,1.8006,15,0],["Esches",49.232,2.1739,9,20],["Escles-Saint-Pierre",49.7447,1.8029,15,0],["Espaubourg",49.4251,1.8651,19,5],["Esquennoy",49.6542,2.2676,4,5],["Essuiles",49.483,2.2772,8,5],["Estrées-Saint-Denis",49.426,2.6305,18,45],["Fay-les-Étangs",49.2509,1.9418,10,10],["Feigneux",49.2618,2.9137,17,10],["Ferrières",49.5883,2.5134,8,10],["Feuquières",49.6511,1.8455,15,10],["Fitz-James",49.3991,2.4293,7,25],["Flavacourt",49.3477,1.8293,19,5],["Flavy-le-Meldeux",49.6854,3.0465,12,5],["Fleurines",49.2628,2.5905,0,20],["Fleury",49.2497,1.9699,10,15],["Fléchy",49.6596,2.2319,4,0],["Fontaine-Bonneleau",49.6605,2.1419,4,5],["Fontaine-Chaalis",49.1584,2.6602,0,0],["Fontaine-Lavaganne",49.5963,1.9549,15,0],["Fontaine-Saint-Lucien",49.5046,2.1502,3,5],["Fontenay-Torcy",49.5677,1.7665,15,0],["Formerie",49.6478,1.7372,15,15],["Fouilleuse",49.4261,2.5423,7,0],["Fouilloy",49.7311,1.8188,15,0],["Foulangues",49.2756,2.3156,2,5],["Fouquenies",49.4651,2.0329,3,5],["Fouquerolles",49.4583,2.2105,3,5],["Fournival",49.4629,2.3796,8,10],["Francastel",49.591,2.1449,3,10],["Francières",49.446,2.6691,18,10],["Fresne-Léguillon",49.2492,1.9903,10,15],["Fresnières",49.6243,2.8104,16,5],["Fresnoy-en-Thelle",49.1983,2.2594,2,10],["Fresnoy-la-Rivière",49.2789,2.9235,17,10],["Fresnoy-le-Luat",49.2109,2.7576,17,15],["Frocourt",49.3796,2.0827,3,10],["Froissy",49.5652,2.2122,4,15],["Fréniches",49.6768,3.0062,12,5],["Frétoy-le-Château",49.661,2.9725,12,5],["Gannes",49.5749,2.4164,8,5],["Gaudechart",49.619,1.9596,15,5],["Genvry",49.6127,2.996,12,5],["Gerberoy",49.539,1.8431,15,0],["Gilocourt",49.3035,2.8903,17,10],["Giraumont",49.4741,2.8237,16,15],["Glaignes",49.273,2.8399,17,5],["Glatigny",49.4944,1.9013,15,0],["Godenvillers",49.5828,2.5471,8,0],["Goincourt",49.4254,2.0354,3,20],["Golancourt",49.7022,3.0686,12,5],["Gondreville",49.2205,2.9479,17,5],["Gourchelles",49.7248,1.7809,15,0],["Gournay-sur-Aronde",49.5018,2.6934,16,15],["Gouvieux",49.19,2.4161,13,130],["Gouy-les-Groseillers",49.6949,2.2136,4,0],["Grandfresnoy",49.3798,2.66,18,35],["Grandrû",49.6109,3.0717,12,5],["Grandvillers-aux-Bois",49.4634,2.6079,8,5],["Grandvilliers",49.6676,1.9265,15,20],["Grez",49.6325,1.9773,15,5],["Grémévillers",49.5602,1.9091,15,10],["Guignecourt",49.4872,2.1308,3,5],["Guiscard",49.6613,3.0582,12,5],["Gury",49.5718,2.8005,16,5],["Hadancourt-le-Haut-Clocher",49.1895,1.8502,10,5],["Hainvillers",49.59,2.6849,16,0],["Halloy",49.6499,1.9361,15,5],["Hannaches",49.5085,1.8105,15,0],["Hanvoile",49.5081,1.8813,15,10],["Hardivillers",49.6187,2.2273,4,10],["Haucourt",49.5051,1.9313,15,0],["Haudivillers",49.4866,2.2406,3,10],["Hautbos",49.6274,1.8696,15,0],["Haute-Épine",49.5829,2.0119,15,0],["Hautefontaine",49.3622,3.0589,11,5],["Heilles",49.3313,2.2714,2,15],["Herchies",49.4836,2.0039,3,5],["Hermes",49.3592,2.2563,3,30],["Hodenc-en-Bray",49.4706,1.9116,19,5],["Hodenc-l'Évêque",49.336,2.1402,2,0],["Hondainville",49.3466,2.308,2,15],["Houdancourt",49.3406,2.6502,18,10],["Hécourt",49.5225,1.7796,15,5],["Hémévillers",49.4713,2.675,18,15],["Hénonville",49.2084,2.0589,9,15],["Héricourt-sur-Thérain",49.5893,1.764,15,0],["Hétomesnil",49.6307,2.0436,15,5],["Ivors",49.2,3.0157,17,5],["Ivry-le-Temple",49.231,2.0291,9,20],["Jaméricourt",49.3026,1.8739,10,5],["Janville",49.4539,2.8576,1,10],["Jaulzy",49.3886,3.0589,11,10],["Jaux",49.3948,2.7703,1,15],["Jonquières",49.3997,2.7332,1,10],["Jouy-sous-Thelle",49.3229,1.9633,10,20],["Juvignies",49.5222,2.0912,3,0],["La Chapelle-en-Serval",49.1226,2.5261,13,20],["La Corne-en-Vexin",49.2959,1.929,10,5],["La Drenne",49.303,2.0989,9,20],["La Houssoye",49.3535,1.9522,10,10],["La Hérelle",49.5998,2.4196,4,5],["La Neuville-Roy",49.4791,2.582,8,15],["La Neuville-Saint-Pierre",49.533,2.198,4,0],["La Neuville-Vault",49.49,1.964,15,5],["La Neuville-en-Hez",49.3875,2.3286,3,10],["La Neuville-sur-Oudeuil",49.5685,2.0103,15,5],["La Neuville-sur-Ressons",49.5512,2.7448,16,0],["La Rue-Saint-Pierre",49.4129,2.2945,3,15],["La Villeneuve-sous-Thury",49.1618,3.064,17,0],["Laberlière",49.5751,2.7616,16,0],["Laboissière-en-Thelle",49.2869,2.1511,9,10],["Labosse",49.3505,1.8984,19,5],["Labruyère",49.3521,2.5071,6,10],["Lachapelle-Saint-Pierre",49.267,2.2396,2,10],["Lachapelle-aux-Pots",49.4469,1.921,19,10],["Lachapelle-sous-Gerberoy",49.5403,1.878,15,5],["Lachaussée-du-Bois-d'Écu",49.5616,2.1751,3,0],["Lachelle",49.4334,2.7483,1,10],["Lacroix-Saint-Ouen",49.3575,2.7961,1,50],["Lafraye",49.4944,2.2129,3,10],["Lagny",49.6109,2.915,16,10],["Lagny-le-Sec",49.0809,2.7556,17,20],["Laigneville",49.2974,2.4328,6,60],["Lalande-en-Son",49.3895,1.7845,19,10],["Lalandelle",49.3879,1.869,19,5],["Lamorlaye",49.1604,2.4262,13,60],["Lamécourt",49.4304,2.4621,7,5],["Lannoy-Cuillère",49.71,1.7308,15,0],["Larbroye",49.5713,2.9591,12,5],["Lassigny",49.5997,2.8423,16,30],["Lataule",49.5352,2.6759,16,0],["Lattainville",49.2404,1.8079,10,0],["Lavacquerie",49.6793,2.1002,15,5],["Laverrière",49.6854,2.0093,15,0],["Laversines",49.4255,2.193,3,10],["Lavilletertre",49.1914,1.9321,10,10],["Le Coudray-Saint-Germer",49.3991,1.8342,19,10],["Le Coudray-sur-Thelle",49.3103,2.1239,2,5],["Le Crocq",49.6239,2.189,4,0],["Le Fay-Saint-Quentin",49.4517,2.251,3,5],["Le Fayel",49.3729,2.6964,18,5],["Le Frestoy-Vaux",49.595,2.6073,8,0],["Le Gallet",49.6251,2.1109,4,5],["Le Hamel",49.6428,2.0098,15,0],["Le Mesnil-Conteville",49.6684,2.0616,15,0],["Le Mesnil-Saint-Firmin",49.6246,2.4092,4,5],["Le Mesnil-Théribus",49.3058,1.9908,10,15],["Le Mesnil-en-Thelle",49.1732,2.2819,2,40],["Le Mesnil-sur-Bulles",49.4837,2.3555,8,5],["Le Meux",49.3661,2.7452,1,45],["Le Mont-Saint-Adrien",49.449,2.014,3,5],["Le Plessier-sur-Bulles",49.4916,2.3216,8,5],["Le Plessier-sur-Saint-Just",49.5075,2.4591,8,0],["Le Plessis-Belleville",49.0996,2.7613,17,45],["Le Plessis-Brion",49.4618,2.907,14,20],["Le Plessis-Patte-d'Oie",49.683,3.0677,12,0],["Le Ployron",49.586,2.5815,8,0],["Le Quesnel-Aubry",49.5135,2.3164,4,5],["Le Saulchoy",49.6316,2.1346,3,0],["Le Vaumain",49.3442,1.8665,19,5],["Le Vauroux",49.3799,1.9162,19,5],["Les Ageux",49.3191,2.587,20,20],["Les Hauts-Talican",49.3386,2.0365,9,0],["Lhéraule",49.4884,1.9282,19,0],["Liancourt",49.3296,2.4656,6,55],["Liancourt-Saint-Pierre",49.2347,1.9054,10,5],["Libermont",49.6862,2.9789,12,0],["Lierville",49.1954,1.8922,10,5],["Lieuvillers",49.4777,2.4927,8,15],["Lihus",49.605,2.0369,15,5],["Litz",49.4278,2.3284,3,0],["Loconville",49.2571,1.9185,10,10],["Longueil-Annel",49.4665,2.8537,14,30],["Longueil-Sainte-Marie",49.3451,2.7042,18,15],["Lormaison",49.2541,2.1055,9,10],["Loueuse",49.5927,1.8312,15,5],["Luchy",49.5511,2.1166,3,10],["Léglantiers",49.498,2.5308,8,5],["Lévignen",49.1976,2.9131,17,15],["Machemont",49.5108,2.8754,14,15],["Maignelay-Montigny",49.5502,2.5129,8,25],["Maimbeville",49.4162,2.5217,7,5],["Maisoncelle-Saint-Pierre",49.5144,2.1194,3,5],["Maisoncelle-Tuilerie",49.5885,2.2222,4,10],["Marest-sur-Matz",49.503,2.8247,14,5],["Mareuil-la-Motte",49.55,2.8037,16,15],["Mareuil-sur-Ourcq",49.1393,3.0719,17,25],["Margny-aux-Cerises",49.6723,2.8685,16,10],["Margny-lès-Compiègne",49.4315,2.8046,1,45],["Margny-sur-Matz",49.5316,2.7802,16,10],["Marolles",49.1648,3.1153,17,10],["Marquéglise",49.516,2.7488,16,15],["Marseille-en-Beauvaisis",49.5774,1.9532,15,15],["Martincourt",49.5321,1.9032,15,0],["Maucourt",49.6327,3.0809,12,0],["Maulers",49.5428,2.1649,3,10],["Maysel",49.2529,2.3683,5,0],["Mello",49.2762,2.3766,2,10],["Milly-sur-Thérain",49.507,2.0116,3,15],["Mogneville",49.3135,2.4738,6,15],["Moliens",49.671,1.8225,15,20],["Monceaux",49.3258,2.5732,20,15],["Monceaux-l'Abbaye",49.6534,1.7926,15,0],["Monchy-Humières",49.4785,2.7359,16,15],["Monchy-Saint-Éloi",49.2979,2.4689,6,25],["Mondescourt",49.6018,3.1113,12,5],["Monneville",49.2152,1.9711,10,15],["Mont-l'Évêque",49.1891,2.6341,0,5],["Montagny-Sainte-Félicité",49.1293,2.7471,17,5],["Montagny-en-Vexin",49.194,1.7983,10,10],["Montataire",49.2629,2.4302,5,60],["Montchevreuil",49.2904,1.9929,9,25],["Montgérain",49.538,2.5822,8,0],["Montiers",49.504,2.5741,8,0],["Montjavoult",49.2152,1.7987,10,10],["Montlognon",49.1522,2.7074,0,0],["Montmacq",49.4826,2.9132,14,10],["Montmartin",49.4661,2.6982,18,5],["Montreuil-sur-Brêche",49.5138,2.2745,4,10],["Montreuil-sur-Thérain",49.381,2.1945,2,5],["Monts",49.2195,2.0006,9,5],["Montépilloy",49.2147,2.7088,0,0],["Morangles",49.1957,2.3065,2,10],["Morienval",49.3112,2.9301,17,15],["Morlincourt",49.5675,3.0443,12,5],["Mortefontaine",49.1186,2.6056,13,5],["Mortefontaine-en-Thelle",49.2677,2.19,2,20],["Mortemer",49.5698,2.6725,16,5],["Morvillers",49.5842,1.8686,15,5],["Mory-Montcrux",49.5943,2.3993,4,0],["Mouchy-le-Châtel",49.3254,2.248,2,0],["Moulin-sous-Touvent",49.4683,3.0645,11,0],["Mouy",49.3193,2.3003,7,65],["Moyenneville",49.4898,2.6345,8,10],["Moyvillers",49.4045,2.6435,18,10],["Muidorge",49.5329,2.1329,3,5],["Muirancourt",49.6478,3.0042,12,5],["Mureaumont",49.6236,1.7839,15,0],["Mélicocq",49.4904,2.8522,14,5],["Ménévillers",49.5224,2.6042,8,0],["Méru",49.2459,2.1298,9,100],["Méry-la-Bataille",49.5417,2.6302,8,5],["Nampcel",49.4929,3.0903,11,0],["Nanteuil-le-Haudouin",49.1393,2.813,17,60],["Neufchelles",49.1156,3.0528,17,10],["Neufvy-sur-Aronde",49.5107,2.6541,16,5],["Neuilly-en-Thelle",49.2281,2.2769,2,70],["Neuilly-sous-Clermont",49.3529,2.4054,7,15],["Neuville-Bosc",49.2034,2.0107,9,5],["Nivillers",49.4515,2.1664,3,5],["Noailles",49.3219,2.1924,2,35],["Nogent-sur-Oise",49.2764,2.4644,5,90],["Nointel",49.3816,2.4905,7,25],["Noirémont",49.5471,2.2172,4,5],["Noroy",49.4427,2.5106,8,5],["Nourard-le-Franc",49.5009,2.3647,8,5],["Novillers",49.2704,2.2206,2,15],["Noyers-Saint-Martin",49.5492,2.2661,4,15],["Noyon",49.578,3.0074,12,75],["Néry",49.2734,2.7714,1,15],["Offoy",49.6985,2.0433,15,5],["Ognes",49.1001,2.8288,17,5],["Ognolles",49.6899,2.9152,16,5],["Omécourt",49.6163,1.8359,15,5],["Ons-en-Bray",49.417,1.9212,19,10],["Ormoy-Villers",49.1991,2.8482,17,10],["Ormoy-le-Davien",49.1986,2.9568,17,5],["Oroër",49.4977,2.1796,4,10],["Orrouy",49.3014,2.8609,17,5],["Orry-la-Ville",49.1414,2.5087,13,40],["Orvillers-Sorel",49.5736,2.7064,16,10],["Oudeuil",49.5493,2.0266,15,5],["Oursel-Maison",49.6013,2.1772,4,0],["Paillart",49.6669,2.3245,4,5],["Parnes",49.1991,1.7459,10,5],["Passel",49.557,2.9647,12,5],["Pierrefitte-en-Beauvaisis",49.4722,1.9733,3,5],["Pierrefonds",49.3455,2.9681,11,15],["Pimprez",49.5113,2.9519,14,15],["Pisseleu",49.537,2.0578,15,5],["Plailly",49.1107,2.5741,13,10],["Plainval",49.5349,2.4589,8,10],["Plainville",49.6128,2.4506,4,0],["Plessis-de-Roye",49.5718,2.8312,16,5],["Ponchon",49.3484,2.1872,2,20],["Pont-Sainte-Maxence",49.308,2.6151,20,75],["Pont-l'Évêque",49.5628,2.9875,12,5],["Pontarmé",49.164,2.5645,0,15],["Pontoise-lès-Noyon",49.5442,3.0461,12,5],["Pontpoint",49.3006,2.65,20,35],["Porcheux",49.3363,1.9259,10,10],["Porquéricourt",49.5979,2.9553,12,5],["Pouilly",49.2765,2.0299,9,5],["Pronleroy",49.4688,2.5358,8,10],["Précy-sur-Oise",49.2024,2.3616,2,45],["Prévillers",49.6161,1.9989,15,0],["Puiseux-en-Bray",49.4126,1.7759,19,5],["Puiseux-le-Hauberger",49.22,2.2319,2,25],["Puits-la-Vallée",49.585,2.1912,4,0],["Péroy-les-Gombries",49.165,2.841,17,25],["Quesmy",49.6329,3.0538,12,0],["Quincampoix-Fleuzy",49.7455,1.7687,15,5],["Quinquempoix",49.5467,2.4168,8,5],["Rainvillers",49.4066,1.9976,3,15],["Rantigny",49.3346,2.4357,6,25],["Raray",49.2621,2.7214,0,0],["Ravenel",49.5139,2.5027,8,20],["Reilly",49.2398,1.8606,10,0],["Remy",49.4415,2.6992,18,35],["Ressons-sur-Matz",49.534,2.7318,16,25],["Rethondes",49.4347,2.9472,11,5],["Reuil-sur-Brêche",49.5234,2.2228,4,5],["Rhuis",49.3034,2.6981,20,0],["Ribécourt-Dreslincourt",49.5178,2.9126,14,40],["Ricquebourg",49.5591,2.7565,16,5],["Rieux",49.2987,2.5108,20,25],["Rivecourt",49.3449,2.74,18,5],["Roberval",49.2925,2.6834,20,5],["Rochy-Condé",49.4063,2.191,3,10],["Rocquemont",49.2598,2.8194,17,5],["Rocquencourt",49.6475,2.4115,4,5],["Romescamps",49.7119,1.8056,15,10],["Rosières",49.1848,2.7791,17,0],["Rosoy",49.3389,2.5083,6,10],["Rosoy-en-Multien",49.094,2.9904,17,20],["Rotangy",49.5836,2.0899,3,5],["Rothois",49.5988,1.99,15,5],["Rousseloy",49.2968,2.3944,5,5],["Rouville",49.2105,2.8813,17,5],["Rouvillers",49.4557,2.6301,8,5],["Rouvres-en-Multien",49.1088,3.0216,17,10],["Rouvroy-les-Merles",49.6523,2.3558,4,0],["Roy-Boissy",49.5819,1.9158,15,5],["Royaucourt",49.6141,2.5296,8,5],["Roye-sur-Matz",49.5926,2.7684,16,10],["Rully",49.2417,2.7144,0,10],["Russy-Bémont",49.2512,2.9547,17,5],["Réez-Fosse-Martin",49.0938,2.9215,17,0],["Rémécourt",49.4302,2.4928,7,0],["Rémérangles",49.447,2.2911,3,0],["Sacy-le-Grand",49.3592,2.5585,20,20],["Sacy-le-Petit",49.3727,2.6265,20,15],["Sains-Morainvillers",49.5806,2.4632,8,5],["Saint-André-Farivillers",49.5835,2.3047,4,10],["Saint-Arnoult",49.6365,1.8057,15,0],["Saint-Aubin-en-Bray",49.4247,1.8913,19,10],["Saint-Aubin-sous-Erquery",49.4125,2.4909,7,5],["Saint-Crépin-Ibouvillers",49.2682,2.0603,9,25],["Saint-Crépin-aux-Bois",49.444,2.9866,11,5],["Saint-Deniscourt",49.6077,1.8639,15,0],["Saint-Félix",49.3558,2.285,2,10],["Saint-Germain-la-Poterie",49.4406,1.9752,3,5],["Saint-Germer-de-Fly",49.4383,1.7809,19,20],["Saint-Jean-aux-Bois",49.3473,2.8905,1,5],["Saint-Just-en-Chaussée",49.5132,2.4145,8,45],["Saint-Leu-d'Esserent",49.2247,2.4061,5,60],["Saint-Léger-aux-Bois",49.4763,2.9537,14,15],["Saint-Léger-en-Bray",49.3875,2.0253,3,5],["Saint-Martin-Longueau",49.3461,2.6008,20,15],["Saint-Martin-aux-Bois",49.5278,2.5603,8,5],["Saint-Martin-le-Nœud",49.3972,2.0574,3,20],["Saint-Maur",49.6158,1.9188,15,0],["Saint-Maximin",49.2262,2.4552,5,20],["Saint-Omer-en-Chaussée",49.5368,2.0016,15,5],["Saint-Paul",49.4287,1.9839,3,20],["Saint-Pierre-es-Champs",49.4262,1.747,19,10],["Saint-Pierre-lès-Bitry",49.4304,3.0854,11,0],["Saint-Quentin-des-Prés",49.5192,1.7456,15,0],["Saint-Remy-en-l'Eau",49.4721,2.4245,8,5],["Saint-Samson-la-Poterie",49.5935,1.7413,15,5],["Saint-Sauveur",49.3284,2.7999,1,30],["Saint-Sulpice",49.3521,2.1247,2,10],["Saint-Thibault",49.6952,1.8254,15,0],["Saint-Vaast-de-Longmont",49.2934,2.743,1,10],["Saint-Vaast-lès-Mello",49.2773,2.4037,5,10],["Saint-Valery",49.7251,1.7303,15,0],["Saint-Étienne-Roilaye",49.3585,3.0079,11,5],["Sainte-Eusoye",49.5747,2.2524,4,5],["Sainte-Geneviève",49.2871,2.2008,2,60],["Saintines",49.3006,2.7707,1,15],["Salency",49.5873,3.046,12,10],["Sarcus",49.6824,1.8686,15,0],["Sarnois",49.6801,1.9264,15,5],["Savignies",49.4626,1.9589,3,10],["Sempigny",49.5525,3.0022,12,5],["Senantes",49.4818,1.8336,15,15],["Senlis",49.2156,2.5912,0,95],["Senots",49.2625,2.0131,10,5],["Serans",49.1921,1.8237,10,5],["Sermaize",49.6148,2.9575,12,0],["Silly-Tillard",49.3156,2.153,2,5],["Silly-le-Long",49.1068,2.7872,17,15],["Solente",49.6981,2.8824,16,0],["Sommereux",49.6745,2.0026,15,5],["Songeons",49.5623,1.8506,15,5],["Sully",49.5602,1.7773,15,5],["Suzoy",49.5845,2.941,12,5],["Sérifontaine",49.3597,1.7965,19,30],["Séry-Magneval",49.258,2.8597,17,5],["Sérévillers",49.6322,2.4364,4,0],["Talmontiers",49.3887,1.75,19,5],["Tartigny",49.633,2.3664,4,0],["Therdonne",49.4238,2.1544,3,20],["Thibivillers",49.3109,1.9004,10,0],["Thiers-sur-Thève",49.1539,2.5795,0,15],["Thiescourt",49.5581,2.8642,16,15],["Thieuloy-Saint-Antoine",49.6347,1.9457,15,5],["Thieux",49.5443,2.3119,4,10],["Thiverny",49.2451,2.4295,5,5],["Thourotte",49.4789,2.8803,14,30],["Thury-en-Valois",49.1505,3.0275,17,5],["Thury-sous-Clermont",49.3593,2.3276,2,5],["Thérines",49.6033,1.896,15,5],["Tillé",49.4669,2.1204,3,10],["Tourly",49.2201,1.9438,10,0],["Tracy-le-Mont",49.4701,2.9977,11,20],["Tracy-le-Val",49.4903,3.0142,14,20],["Tricot",49.5628,2.583,8,25],["Trie-Château",49.2949,1.8133,10,15],["Trie-la-Ville",49.2863,1.8445,10,5],["Troissereux",49.4849,2.0556,3,15],["Trosly-Breuil",49.3982,2.9655,11,25],["Troussencourt",49.6041,2.2488,4,5],["Trumilly",49.2406,2.7893,17,5],["Ully-Saint-Georges",49.2782,2.2714,2,40],["Valdampierre",49.3046,2.0549,9,15],["Valescourt",49.4847,2.4254,8,0],["Vandélicourt",49.5068,2.7956,14,5],["Varesnes",49.5553,3.0772,12,0],["Varinfroy",49.0949,3.0502,17,0],["Vauchelles",49.5856,2.9678,12,5],["Vauciennes",49.2274,3.0151,17,10],["Vaudancourt",49.2297,1.7617,10,0],["Vaumoise",49.2425,2.9815,17,20],["Velennes",49.4724,2.1887,3,0],["Vendeuil-Caply",49.6083,2.2955,4,10],["Venette",49.4207,2.7839,1,25],["Ver-sur-Launette",49.1039,2.6721,17,15],["Verberie",49.3074,2.7386,1,35],["Verderel-lès-Sauqueuse",49.5124,2.0769,3,5],["Verderonne",49.3292,2.4946,6,5],["Verneuil-en-Halatte",49.2723,2.5347,20,65],["Versigny",49.16,2.7851,17,0],["Vez",49.2576,3.0067,17,0],["Viefvillers",49.6107,2.1289,4,5],["Vieux-Moulin",49.3905,2.9279,1,5],["Vignemont",49.4944,2.7772,16,10],["Ville",49.5571,2.9342,12,10],["Villembray",49.4828,1.8729,19,5],["Villeneuve-les-Sablons",49.2334,2.074,9,15],["Villeneuve-sur-Verberie",49.2758,2.6784,20,5],["Villers-Saint-Barthélemy",49.4045,1.953,19,10],["Villers-Saint-Frambourg-Ognon",49.2522,2.6367,0,5],["Villers-Saint-Genest",49.1408,2.8972,17,10],["Villers-Saint-Paul",49.2889,2.492,5,40],["Villers-Saint-Sépulcre",49.37,2.21,2,20],["Villers-Vermont",49.5731,1.7222,15,5],["Villers-Vicomte",49.6419,2.2304,4,0],["Villers-sous-Saint-Leu",49.2184,2.3828,2,35],["Villers-sur-Auchy",49.4752,1.7901,19,5],["Villers-sur-Bonnières",49.5336,1.961,15,0],["Villers-sur-Coudun",49.4867,2.8042,16,10],["Villeselve",49.6834,3.1103,12,5],["Vineuil-Saint-Firmin",49.2053,2.4982,13,5],["Vrocourt",49.5358,1.8919,15,0],["Wacquemoulin",49.5082,2.6217,8,0],["Wambez",49.5217,1.8437,15,5],["Warluis",49.3872,2.1584,3,15],["Wavignies",49.5483,2.3569,8,15],["Welles-Pérennes",49.6132,2.4789,8,0],["Ève",49.087,2.7079,17,5],["Écuvilly",49.6467,2.9201,16,5],["Élencourt",49.6921,1.8943,15,0],["Élincourt-Sainte-Marguerite",49.5295,2.8394,16,5],["Éméville",49.2808,3.0239,17,5],["Énencourt-Léage",49.3055,1.8456,10,0],["Épineuse",49.4014,2.5507,18,5],["Éragny-sur-Epte",49.31,1.7877,10,5],["Étavigny",49.1287,2.9804,17,0],["Étouy",49.4281,2.3699,7,10],["Évricourt",49.5706,2.9159,16,0]],"e":[["CC Senlis Sud Oise",251,34.9,63.0,195],["CA de la Région de Compiègne et de la Basse Automne",741,31.3,67.2,645],["CC Thelloise",931,48.0,57.2,900],["CA du Beauvaisis",928,30.5,56.8,750],["CC de l'Oise Picarde",290,45.0,53.0,240],["CA Creil Sud Oise",568,14.8,33.1,410],["CC du Liancourtois",306,42.0,52.1,255],["CC du Clermontois",513,48.6,74.0,425],["CC du Plateau Picard",440,48.8,59.2,370],["CC des Sablons",521,40.3,55.7,485],["CC du Vexin-Thelle",290,46.3,52.6,280],["CC des Lisières de l'Oise",187,50.1,60.1,160],["CC du Pays Noyonnais",304,31.7,49.2,265],["CC de l'Aire Cantilienne",436,38.7,71.5,405],["CC des Deux Vallées",281,45.4,58.5,270],["CC de la Picardie Verte",393,42.0,56.6,365],["CC du Pays des Sources",382,56.8,62.0,390],["CC du Pays de Valois",823,47.1,59.9,730],["CC de la Plaine d'Estrées",349,63.7,72.8,280],["CC du Pays de Bray",225,41.9,51.4,200],["CC des Pays d'Oise et d'Halatte",457,41.9,66.6,385]],"y":[[2018,4898,3.54],[2019,4613,3.61],[2020,4276,3.66],[2021,4022,3.7],[2022,3821,3.77],[2023,3635,3.91],[2024,3469,4.06],[2025,3258,4.21]],"n":[["Val-d'Oise",4.54],["Oise",4.21],["Nord",4.06],["Pas-de-Calais",3.87],["Somme",3.83],["Aisne",3.8],["France",4.18]],"tx":37.3,"pl":9617};
 const ALL={};for(const c of OD.c)ALL[c[0]]=[c[1],c[2]];Object.assign(ALL,TOWNS);
 const ODC=Object.fromEntries(OD.c.map(c=>[c[0],c]));
 const MAIN=['Beauvais','Compiègne','Creil','Senlis','Chantilly','Clermont','Noyon','Méru','Nogent-sur-Oise','Crépy-en-Valois'];
-const BUCKET={'Allonne':'Beauvais','Goincourt':'Beauvais','Margny-lès-Compiègne':'Compiègne','Venette':'Compiègne','Lacroix-Saint-Ouen':'Compiègne','Nogent-sur-Oise':'Creil','Montataire':'Creil','Chamant':'Senlis','Chantilly':'Senlis'};
+const BUCKET={'Allonne':'Beauvais','Goincourt':'Beauvais','Margny-lès-Compiègne':'Compiègne','Venette':'Compiègne','Lacroix-Saint-Ouen':'Compiègne','Jaux':'Compiègne','Clairoix':'Compiègne','Choisy-au-Bac':'Compiègne','Le Meux':'Compiègne','Jonquières':'Compiègne','Nogent-sur-Oise':'Creil','Montataire':'Creil','Chamant':'Senlis','Chantilly':'Senlis'};
 const COLORS=['#6c5ce7','#e17055','#00a3a3','#d63384','#2f6bff','#b8860b','#8e44ad','#16a085'];
 
 /* projection: equal-area-ish, 1 km ≈ 9.01 units */
@@ -462,20 +507,40 @@ const RAW=[
 ['Caroline J.','am','Senlis',4.60,4,1,'A','iapf',16,1,'maintenant','Centre historique, sorties à la bibliothèque et au parc.'],
 ['Agnès L.','am','Chamant',4.40,4,2,'B','iap',8,1,'janvier 2027','Maison de village, grand jardin, potager avec les enfants.'],
 ['Marion T.','gd','Senlis',13.20,2,1,'D','icf',9,1,'maintenant','Garde à domicile bilingue anglais.'],
-['Stéphanie B.','am','Chantilly',4.75,3,1,'C','ia',6,1,'février 2027','Accueil tôt pour les parents qui prennent le train vers Paris.']
+['Stéphanie B.','am','Chantilly',4.75,3,1,'C','ia',6,1,'février 2027','Accueil tôt pour les parents qui prennent le train vers Paris.'],
+['Nathalie R.','am','Venette',4.10,4,2,'A','iapf',14,1,'maintenant','Maison avec jardin à deux pas de l\'école de Venette. Sorties au relais petite enfance le jeudi.'],
+['Elodie M.','am','Venette',4.25,3,1,'B','iap',6,1,'janvier 2027','Accueil au calme, sieste dans une chambre dédiée. Pas d\'accueil le mercredi.'],
+['Cindy L.','am','Venette',3.95,4,1,'C','i',3,1,'maintenant','Horaires larges pour les parents qui travaillent en zone industrielle.'],
+['Marie-Laure D.','am','Jaux',4.05,4,1,'E','iapf',19,1,'maintenant','Grande expérience des tout-petits, jardin clos et potager.'],
+['Coralie B.','am','Margny-lès-Compiègne',4.30,4,2,'A','iapf',10,1,'maintenant','Proche de la gare de Compiègne, pratique pour les parents qui prennent le train.'],
+['Yasmina K.','am','Margny-lès-Compiègne',3.90,3,0,'C','iap',8,0,'mars 2027','Accueil dès 6h30. Complet jusqu\'au printemps.'],
+['Pauline G.','gd','Compiègne',12.40,2,1,'D','icf',5,1,'maintenant','Garde à domicile, garde partagée possible entre deux familles du même quartier.'],
+['Sabrina T.','am','Clairoix',4.15,4,1,'B','ia',7,1,'février 2027','Maison au pied du mont Ganelon, promenades quotidiennes.'],
+['Véronique H.','am','Choisy-au-Bac',4.00,4,1,'A','iapf',22,1,'maintenant','Vingt-deux ans de métier, accueil en maison avec grand jardin.'],
+['Justine F.','am','Le Meux',3.85,3,2,'E','i',2,1,'maintenant','Nouvelle assistante maternelle, agrément obtenu cette année.'],
+['Manon P.','gd','Venette',11.90,1,1,'F','ic',3,0,'maintenant','Sortie d\'école et mercredis, aide aux devoirs. Étudiante à l\'UTC.'],
+['Sylvie C.','am','Jonquières',3.80,4,1,'A','iapf',16,1,'janvier 2027','Village calme à 10 minutes de Compiègne, repas faits maison.']
 ];
 const today=new Date();
-const DEMO=RAW.map((r,i)=>{const [la,lo]=TOWNS[r[2]];return{id:'p'+String(i+1).padStart(2,'0'),prenom:r[0],type:r[1],commune:r[2],lat:+(la+((i*37)%11-5)*.0022).toFixed(4),lon:+(lo+((i*53)%13-6)*.0033).toFixed(4),tarif:r[3],places:r[4],libres:r[5],sem:S[r[6]].split('|'),verif:{id:r[7].includes('i'),agr:r[7].includes('a'),casier:r[7].includes('c'),psc1:r[7].includes('p')||r[7].includes('f'),envoye:false},exp:r[8],bebe:!!r[9],dispo:r[10],bio:r[11],maj:(i*3)%9}});
+const DEMO=RAW.map((r,i)=>{const [la,lo]=ALL[r[2]];return{id:'p'+String(i+1).padStart(2,'0'),prenom:r[0],type:r[1],commune:r[2],lat:+(la+((i*37)%11-5)*.0022).toFixed(4),lon:+(lo+((i*53)%13-6)*.0033).toFixed(4),tarif:r[3],places:r[4],libres:r[5],sem:S[r[6]].split('|'),verif:{id:r[7].includes('i'),agr:r[7].includes('a'),casier:r[7].includes('c'),psc1:r[7].includes('p')||r[7].includes('f'),envoye:false},exp:r[8],bebe:!!r[9],dispo:r[10],bio:r[11],maj:(i*3)%9}});
 
 /* state */
 let db=null,live=false;
 let profiles=DEMO.map(p=>structuredClone(p));
 let demandes=[];
-const st={home:'Beauvais',pt:null,rad:10,typ:'',f:new Set(),sort:'dist',zoom:1,sel:null,me:'p01'};
+const st={home:'Venette',pt:null,rad:10,typ:'',f:new Set(),sort:'dist',zoom:1,sel:null,me:'p01'};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('pn_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('pn_'+k,JSON.stringify(v))}catch(e){}}};
 Object.assign(st,LS.get('st',{}));st.f=new Set(LS.get('f',[]));
 let myReq=LS.get('req',[]);
 {const lp=LS.get('profiles',null);if(Array.isArray(lp)&&lp.length)profiles=lp;demandes=LS.get('demandes',[])}
+/* nouvelle version des profils de démo : on la charge en gardant les profils créés par le testeur */
+const DEMO_V=2;
+if(LS.get('dv',1)<DEMO_V){
+ const ids=new Set(DEMO.map(p=>p.id)),mine=profiles.filter(p=>!ids.has(p.id)&&!/^p\d\d$/.test(p.id));
+ profiles=[...DEMO.map(p=>structuredClone(p)),...mine];LS.set('profiles',profiles);
+ if(st.home==='Beauvais'&&(!st.pt||st.pt.t==='municipality'))st.pt=null;
+ LS.set('dv',DEMO_V);
+}
 const denied=e=>e&&['invalid_argument','not_granted','revoked','capability_disabled'].includes(e.code);
 function goLocal(){db=null;live=false;mode('demo');keep()}
 const keep=()=>{if(!db){LS.set('profiles',profiles);LS.set('demandes',demandes)}};
@@ -572,9 +637,9 @@ function addrBox(inp,list,locBtn,onPick){
  return{set(v){picked=inp.value=v||''}};
 }
 
-if(!st.pt||!Number.isFinite(+st.pt.lat)||!Number.isFinite(+st.pt.lon)){if(!ALL[st.home])st.home='Beauvais';st.pt=ptOf(st.home)}
+if(!st.pt||!Number.isFinite(+st.pt.lat)||!Number.isFinite(+st.pt.lon)){if(!ALL[st.home]||st.home==='Beauvais'&&!st.pt)st.home='Venette';st.pt=ptOf(st.home)}
 st.home=st.pt.c||'';
-const homeBox=addrBox($('#home'),$('#homeL'),$('#homeLoc'),x=>{st.pt=x;st.home=x.c||'';st.zoom=1;save();refresh(true)});
+const homeBox=addrBox($('#home'),$('#homeL'),$('#homeLoc'),x=>{st.pt=x;st.home=x.c||'';st.zoom=1;st.c=null;save();refresh(true)});
 homeBox.set(st.pt.l);
 $('#typ').value=st.typ;
 st.rad=Math.min(50,Math.max(1,Math.round(+st.rad)||10));
@@ -583,11 +648,11 @@ function drawChips(){$('#chips').innerHTML=FILTERS.map(([k,l])=>`<button type="b
 drawRad();drawChips();
 $('#typ').addEventListener('change',e=>{st.typ=e.target.value;save();refresh()});
 let radF=0;
-$('#radR').addEventListener('input',e=>{st.rad=+e.target.value;drawRad();cancelAnimationFrame(radF);radF=requestAnimationFrame(()=>{st.zoom=1;refresh(true)})});
+$('#radR').addEventListener('input',e=>{st.rad=+e.target.value;drawRad();cancelAnimationFrame(radF);radF=requestAnimationFrame(()=>{st.zoom=1;st.c=null;refresh(true)})});
 $('#radR').addEventListener('change',save);
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st.f.has(k)?st.f.delete(k):st.f.add(k);save();b.setAttribute('aria-pressed',st.f.has(k));refresh()});
 $('#zin').onclick=()=>{st.zoom=Math.min(st.zoom*1.5,6);goView()};
-$('#zout').onclick=()=>{st.zoom=Math.max(st.zoom/1.5,.25);goView()};
+$('#zout').onclick=()=>{st.zoom=Math.max(st.zoom/1.5,.25);if(st.zoom<=1)st.c=null;goView()};
 
 /* ---------- map ---------- */
 const map=$('#map'),svg=$('#svg');
@@ -595,16 +660,30 @@ const pathOf=pts=>pts.map((q,i)=>(i?'L':'M')+P(q[0],q[1]).map(v=>v.toFixed(1)).j
 $('#dep').setAttribute('d',pathOf(OUT)+'Z');
 $('#riv').innerHTML=RIV.map((r,i)=>`<path d="${pathOf(r)}" stroke-width="${i?5:9}"/>`).join('');
 let cur=null,anim=0;
-function target(){const[x,y]=P(st.pt.lat,st.pt.lon);return{x,y,span:st.rad*2.5/st.zoom*U}}
+function target(){const c=st.c||st.pt,[x,y]=P(c.lat,c.lon);return{x,y,span:st.rad*2.5/st.zoom*U}}
 function apply(v){
  const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;
  const s=Math.min(w,h)/v.span,vx=v.x-w/2/s,vy=v.y-h/2/s;
  svg.setAttribute('viewBox',`${vx} ${vy} ${w/s} ${h/s}`);
  const pos=(lat,lon)=>{const[x,y]=P(lat,lon);return`left:${((x-vx)*s).toFixed(1)}px;top:${((y-vy)*s).toFixed(1)}px`};
  for(const el of map.querySelectorAll('[data-lat]'))el.style.cssText=pos(+el.dataset.lat,+el.dataset.lon);
+ declutter();
+}
+/* une étiquette qui en chevauche une autre est cachée, et la première affiche « +n » ; un toucher sur « +n » zoome sur le groupe */
+function declutter(){
+ const pins=[...document.querySelectorAll('#pins .pin')];
+ const rank=el=>(el.classList.contains('hot')?0:el.classList.contains('off')?2:1);
+ pins.sort((a,b)=>rank(a)-rank(b));
+ const shown=[];
+ for(const el of pins){
+  const x=parseFloat(el.style.left),y=parseFloat(el.style.top);
+  const o=shown.find(s=>Math.abs(s.x-x)<58&&Math.abs(s.y-y)<34);
+  if(o){el.hidden=true;if(!el.classList.contains('off'))o.n++}else{el.hidden=false;shown.push({el,x,y,n:0})}
+ }
+ for(const s of shown){if(s.n)s.el.dataset.more=s.n;else delete s.el.dataset.more}
 }
 function goView(){
- const t=target();const ring=$('#ring');ring.setAttribute('cx',t.x);ring.setAttribute('cy',t.y);ring.setAttribute('r',st.rad*U);
+ const t=target(),[hx,hy]=P(st.pt.lat,st.pt.lon);const ring=$('#ring');ring.setAttribute('cx',hx);ring.setAttribute('cy',hy);ring.setAttribute('r',st.rad*U);
  cancelAnimationFrame(anim);
  if(!cur||RM.matches){cur=t;apply(cur);return}
  const a={...cur},t0=performance.now(),D=420;
@@ -619,9 +698,9 @@ function drawLabels(){
 }
 function drawPins(vis){
  const ids=new Set(vis.map(p=>p.id));
- $('#pins').innerHTML=profiles.filter(onMap).sort((a,b)=>b.lat-a.lat).map(p=>`<button class="pin ${ver(p)?'v':''} ${ids.has(p.id)?'':'off'} ${p.libres>0?'':'full'} ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}" data-lat="${+p.lat}" data-lon="${+p.lon}" aria-label="${esc(p.prenom)}, ${eur(p.tarif)} de l'heure">${eur(p.tarif).replace(' €','€')}</button>`).join('');
+ $('#pins').innerHTML=profiles.filter(onMap).sort((a,b)=>b.lat-a.lat).map(p=>`<button class="pin ${ver(p)?'v':''} ${ids.has(p.id)?'':'off'} ${p.libres>0?'':'full'} ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}" data-lat="${+p.lat}" data-lon="${+p.lon}" aria-label="${esc(p.prenom)}, ${eur(p.tarif)} de l'heure${ver(p)?', vérifiée':''}${p.libres>0?'':', complet'}">${eur(p.tarif).replace(' €','€')}</button>`).join('');
 }
-$('#pins').addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)openP(b.dataset.id)});
+$('#pins').addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;if(b.dataset.more&&st.zoom<6){st.c={lat:+b.dataset.lat,lon:+b.dataset.lon};st.zoom=Math.min(st.zoom*2.5,6);goView()}else openP(b.dataset.id)});
 
 /* ---------- list ---------- */
 function avgOf(list,type){const l=list.filter(p=>p.type===type);return l.length?l.reduce((a,p)=>a+Number(p.tarif),0)/l.length:null}
@@ -673,7 +752,7 @@ const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
 function schedHTML(p){
  const s=sem(p),L=6,H=21;
  return `<div class="sched">${s.map((d,i)=>`<div class="sr"><b>${DAYS[i]}</b><span class="st">${d?`<i style="left:${(d[0]-L)/(H-L)*100}%;width:${(d[1]-d[0])/(H-L)*100}%"></i>`:''}</span><span>${d?fh(d[0])+' – '+fh(d[1]):'Fermé'}</span></div>`).join('')}
- <div class="axis"><span></span><span><span>6h</span><span>12h</span><span>18h</span><span>21h</span></span><span></span></div></div>`;
+ <div class="axis" aria-hidden="true"><span></span><span>${[6,9,12,15,18,21].map(h=>`<b style="left:${(h-L)/(H-L)*100}%">${h}h</b>`).join('')}</span><span></span></div></div>`;
 }
 function vItems(p){
  const v=p.verif||{};

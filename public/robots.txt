@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://petit-nid.kevin-merandet.workers.dev/sitemap.xml
