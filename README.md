@@ -10,6 +10,14 @@ Prototype d'une plateforme de garde d'enfants dans l'Oise (nom provisoire).
 
 Les chiffres de secteur et de tarifs (page Tarifs, encadré « Votre secteur ») viennent des données ouvertes de la CAF (data.caf.fr, places au 31/12/2024), de l'Urssaf-Pajemploi (open.urssaf.fr, 2018-2025) et de geo.api.gouv.fr (communes). Licence Ouverte 2.0.
 
+## Crèches et MAM réelles
+
+`public/structures.json` liste des structures réelles de l'Oise, chargées par la page à part des profils de nounous (fictifs pour l'instant). Elles s'affichent sur la carte (pastilles « C » et « M »), dans une liste « Données officielles » et dans le filtre Type. Chaque fiche cite sa source.
+
+- MAM : répertoire national des associations (RNA), associations actives de l'Oise dont l'objet est une maison d'assistants maternels. Position : centre de la commune, sauf adresse publiée.
+- Crèches : base Sirene de l'Insee, établissements actifs de l'Oise, activité 88.91A « accueil de jeunes enfants », diffusibles (à venir).
+- Licence Ouverte 2.0. Aucune donnée de particulier : seulement des structures.
+
 ## Fichiers du site
 
 - `public/fonts/` : police Figtree (licence SIL OFL, voir `OFL.txt`), hébergée sur le site pour ne rien charger depuis Google.
