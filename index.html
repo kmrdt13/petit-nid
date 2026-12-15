@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petit Nid prototype</title>
+<meta name="claude:search" content="Prototype cliquable d'un site de mise en relation entre parents et assistantes maternelles ou gardes à domicile dans l'Oise. On cherche autour de chez soi sur une carte avec les tarifs affichés, on filtre par places libres, horaires et profils vérifiés, on envoie une demande, et la nounou gère son profil et répond depuis son espace. Style annuaire de garde d'enfants façon place de marché, carte schématique avec étiquettes de prix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#13122b);--ink:light-dark(#1b1a33,#f2f1ff);--mute:light-dark(#5d5b7a,#b3b0d6);
+--brand:#2a2470;--brand2:light-dark(#ecebff,#221f4d);--line:light-dark(#e3e1f2,#2e2b5c);
+--card:light-dark(#ffffff,#1a1838);--acc:#ff6a4d;--ok:#2f6bff;--okbg:light-dark(#e6eeff,#1c2a5c);
+--land:light-dark(#f6f5ff,#1d1b40);--land2:light-dark(#e9e7fb,#26234f);--water:light-dark(#9fc3ff,#3d5fa8);
+--ease:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:19px}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:#dcdaff;transition:background .2s var(--ease),color .2s var(--ease)}
+nav a:hover{color:#fff;background:#ffffff1a}
+nav a[aria-current=page]{background:#fff;color:var(--brand)}
+.mode{font-size:13px;color:#c9c6ff;display:flex;align-items:center;gap:8px}
+.mode i{width:8px;height:8px;border-radius:50%;background:#ffb020;display:inline-block}
+.mode.live i{background:#4ade80}
+
+.view{display:none}.view.on{display:block}
+
+/* hero */
+.hero{background:var(--brand);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero p.sub{color:#d6d3ff;max-width:62ch;margin-top:12px;font-size:17px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.field{display:flex;align-items:center;gap:8px;background:#fff;color:#1b1a33;border-radius:14px;padding:4px 6px 4px 14px;min-height:48px}
+.field label{font-size:13px;font-weight:600;color:#5d5b7a}
+.field select{border:0;background:transparent;font-weight:700;padding:8px 6px;min-height:40px;color:#1b1a33}
+.seg{display:flex;background:#ffffff1f;border-radius:14px;padding:4px}
+.seg button{border:0;background:transparent;color:#fff;font-weight:700;padding:8px 12px;border-radius:10px;min-height:40px;transition:background .2s var(--ease),color .2s var(--ease),transform .16s var(--ease)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;transition:background .2s var(--ease),border-color .2s var(--ease),transform .16s var(--ease)}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+button:active{transform:scale(.97)}
+
+/* app */
+.app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;border-top:1px solid #ffffff22}
+.mapbox{position:relative;background:var(--water);height:clamp(420px,72vh,720px);overflow:hidden;touch-action:none}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.layer{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:2px solid var(--brand);background:#fff;color:var(--brand);font-weight:800;font-size:13px;padding:3px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px #1b1a3340;transition:opacity .25s var(--ease),transform .2s var(--ease),background .2s var(--ease),color .2s var(--ease);min-height:28px}
+.pin.v{background:var(--brand);color:#fff;border-color:#fff}
+.pin.off{opacity:.28}
+.pin.hot,.pin:hover{transform:translate(-50%,-100%) scale(1.15);z-index:5;background:var(--acc);color:#fff;border-color:#fff}
+.pin.full{text-decoration:line-through}
+.home{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--acc);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 2px 10px #0004;z-index:4}
+.home svg{position:static;width:18px;height:18px}
+.tl{position:absolute;transform:translate(-50%,8px);font-size:13px;font-weight:700;color:light-dark(#3b3870,#d8d5ff);text-shadow:0 0 3px var(--land),0 0 3px var(--land);white-space:nowrap}
+.mapnote{position:absolute;left:12px;bottom:10px;font-size:13px;background:var(--card);color:var(--mute);padding:4px 10px;border-radius:8px}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 2px 8px #0003}
+.list{background:var(--bg);height:clamp(420px,72vh,720px);overflow:auto;padding:16px}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lhead b{font-size:18px}
+.lhead select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px;min-height:44px}
+.avg{background:var(--brand2);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:flex;gap:18px;flex-wrap:wrap}
+.avg div{display:flex;flex-direction:column}
+.avg strong{font-size:24px;line-height:1.1}
+.avg span{font-size:13px;color:var(--mute)}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .16s var(--ease)}
+.card:hover,.card.hot{border-color:var(--brand);box-shadow:0 6px 20px #2a247018}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.nm{font-weight:800;font-size:17px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.meta{font-size:14px;color:var(--mute)}
+.price{text-align:right}
+.price b{font-size:22px;display:block;line-height:1.1}
+.price span{font-size:13px;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--okbg);color:var(--ok);font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px}
+.badge svg{width:14px;height:14px}
+.badge.wait{background:light-dark(#fff3e0,#3a2a12);color:light-dark(#a15c00,#ffc061)}
+.row2{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:inline-block}
+.dots i.f{background:var(--acc)}
+.wk{display:inline-flex;gap:2px}
+.wk i{font-style:normal;font-size:12px;font-weight:700;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--line);color:var(--mute)}
+.wk i.y{background:var(--brand);color:#fff}
+.empty{padding:28px 10px;text-align:center;color:var(--mute)}
+.btn{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:12px;padding:12px 18px;min-height:46px;transition:transform .16s var(--ease),filter .2s var(--ease)}
+.btn:hover{filter:brightness(1.05)}
+.btn.sec{background:var(--brand2);color:var(--ink)}
+.btn.dark{background:var(--brand);color:#fff}
+
+/* how */
+.how{background:var(--brand2)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.step{background:var(--card);border-radius:18px;padding:18px}
+.step b{display:block;font-size:17px;margin:10px 0 4px}
+.step p{font-size:15px;color:var(--mute)}
+.step .ic{width:40px;height:40px;border-radius:12px;background:var(--brand);display:grid;place-items:center}
+.step .ic svg{width:22px;height:22px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:#0d0b2a80;opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .45s var(--drawer);overflow:auto;box-shadow:-10px 0 40px #0003}
+.drawer.on{transform:none}
+.dh{background:var(--brand);color:#fff;padding:20px;display:flex;gap:14px;align-items:center;position:sticky;top:0;z-index:2}
+.dh .av{width:60px;height:60px;border:3px solid #fff}
+.dh .meta{color:#d6d3ff}
+.x{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:12px;border:0;background:#ffffff22;color:#fff;font-size:22px;flex:none}
+.db{padding:20px;display:grid;gap:22px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--brand2);border-radius:14px;padding:12px 14px}
+.kpi strong{font-size:26px;display:block;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.sched{display:grid;gap:6px}
+.sr{display:grid;grid-template-columns:34px minmax(0,1fr) 96px;gap:8px;align-items:center;font-size:14px}
+.st{height:16px;background:var(--line);border-radius:6px;position:relative}
+.st i{position:absolute;top:0;bottom:0;background:var(--brand);border-radius:6px}
+.axis{display:grid;grid-template-columns:34px minmax(0,1fr) 96px;gap:8px;font-size:12px;color:var(--mute)}
+.axis span{display:flex;justify-content:space-between}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;align-items:center;font-size:15px}
+.checks .ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--okbg);color:var(--ok)}
+.checks .no .ck{background:var(--line);color:var(--mute)}
+.checks .no{color:var(--mute)}
+.sec-t{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
+form.f{display:grid;gap:12px}
+.f label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.f .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.note{font-size:13px;color:var(--mute)}
+
+/* tarifs */
+.tb{background:var(--brand);color:#fff}
+.tb p{color:#d6d3ff;max-width:62ch;margin-top:12px}
+.bars{display:grid;gap:14px;margin-top:8px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+.bar .nm{font-size:16px}
+.bt{display:grid;gap:4px}
+.bt div{display:flex;align-items:center;gap:8px;font-size:14px}
+.bt i{display:block;height:22px;border-radius:6px;background:var(--brand);min-width:4px}
+.bt div.g i{background:var(--acc)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--brand);display:inline-block}
+.legend i.g{background:var(--acc)}
+.two-col{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.sim{background:var(--brand2);border-radius:20px;padding:20px}
+.big{font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1.05;color:var(--brand)}
+:root[data-theme=dark] .big{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#fff}}
+
+/* nounou */
+.nb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.who select{background:#fff;color:#1b1a33;border:0;border-radius:12px;padding:10px;min-height:46px;font-weight:700}
+.days{display:grid;gap:8px}
+.dr{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.dr label{display:flex;flex-direction:row;align-items:center;gap:8px}
+.dr input[type=checkbox],.f input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--brand)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:46px;height:46px;border-radius:12px;border:0;background:var(--brand2);font-size:22px;font-weight:800}
+.stepper output{font-size:26px;font-weight:800;min-width:2ch;text-align:center}
+.req{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;margin-bottom:10px;background:var(--card)}
+.req .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line)}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.ko{background:light-dark(#ffe6e1,#4a1f19);color:light-dark(#b3321a,#ff9a85)}
+.pill.wait{background:light-dark(#fff3e0,#3a2a12);color:light-dark(#a15c00,#ffc061)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+
+footer{background:var(--brand);color:#c9c6ff;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:60;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .mapbox{height:380px}.list{height:auto;overflow:visible}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two-col,.nb{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .bar{grid-template-columns:minmax(0,1fr)}
+ .card{grid-template-columns:44px minmax(0,1fr)}.card .price{grid-column:2;text-align:left}
+ .av{width:44px;height:44px}
+ .dr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dr label{grid-column:1/-1}
+ .mode span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#trouver" aria-label="Petit Nid, accueil">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22c4 9 28 9 32 0" fill="none" stroke="#ff6a4d" stroke-width="4" stroke-linecap="round"/><path d="M7 22c5-3 21-3 26 0" fill="none" stroke="#ffb59f" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="17" r="5" fill="#fff"/><circle cx="25" cy="16" r="6" fill="#fff"/></svg>
+   Petit Nid
+  </a>
+  <nav aria-label="Navigation principale">
+   <a href="#trouver" data-v="trouver">Trouver une nounou</a>
+   <a href="#tarifs" data-v="tarifs">Tarifs par commune</a>
+   <a href="#demandes" data-v="demandes">Mes demandes</a>
+   <a href="#nounou" data-v="nounou">Espace nounou</a>
+  </nav>
+  <div class="mode" id="mode"><i></i><span id="modeT">Chargement…</span></div>
+ </div>
+</header>
+
+<main>
+<!-- TROUVER -->
+<section class="view" id="v-trouver">
+ <div class="hero band" style="padding-bottom:20px">
+  <div class="wrap">
+   <h1>Une nounou vérifiée près de chez vous, au prix affiché.</h1>
+   <p class="sub">Assistantes maternelles et gardes à domicile de l'Oise. Chaque profil indique son tarif horaire, ses horaires et ses places libres, mis à jour par la nounou elle-même.</p>
+   <div class="ctrl">
+    <div class="field"><label for="home">J'habite à</label><select id="home"></select></div>
+    <div class="seg" role="group" aria-label="Rayon de recherche" id="rad"></div>
+    <div class="field"><label for="typ">Type</label><select id="typ"><option value="">Tous</option><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option></select></div>
+   </div>
+   <div class="chips" id="chips"></div>
+  </div>
+ </div>
+ <div class="app">
+  <div class="mapbox" id="map">
+   <svg id="svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path id="dep" fill="var(--land)" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <g id="riv" fill="none" stroke="var(--water)" stroke-linecap="round"></g>
+    <circle id="ring" fill="#ff6a4d18" stroke="#ff6a4d" stroke-width="2" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"/>
+   </svg>
+   <div class="layer" id="lbl"></div>
+   <div class="layer" id="pins"></div>
+   <div class="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button></div>
+   <div class="mapnote">Carte schématique de l'Oise · profils fictifs</div>
+  </div>
+  <div class="list" id="list" aria-live="polite"></div>
+ </div>
+ <div class="how band">
+  <div class="wrap">
+   <h2>Ce que « vérifié » veut dire ici</h2>
+   <div class="steps" id="steps"></div>
+  </div>
+ </div>
+</section>
+
+<!-- TARIFS -->
+<section class="view" id="v-tarifs">
+ <div class="tb band">
+  <div class="wrap">
+   <h1 id="tTitle">Tarifs moyens par commune</h1>
+   <p id="tSub"></p>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap two-col">
+   <div>
+    <h2>Taux horaire moyen affiché</h2>
+    <div class="legend"><span><i></i>Assistante maternelle (€ net / h / enfant)</span><span><i class="g"></i>Garde à domicile (€ net / h)</span></div>
+    <div class="bars" id="bars" style="margin-top:18px"></div>
+    <p class="note" style="margin-top:14px">Moyennes calculées sur les profils de ce prototype (données fictives). En production, calcul sur les tarifs réellement affichés par les nounous inscrites.</p>
+   </div>
+   <div class="sim">
+    <h3>Combien ça me coûterait ?</h3>
+    <form class="f" id="simf" style="margin-top:14px">
+     <label>Commune<select id="sC"></select></label>
+     <label>Mode de garde<select id="sT"><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option></select></label>
+     <label>Heures de garde par semaine<input id="sH" type="number" min="1" max="60" value="40" inputmode="numeric"></label>
+    </form>
+    <div style="margin-top:18px"><div class="big" id="sOut">–</div><p class="note" id="sNote"></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- DEMANDES -->
+<section class="view" id="v-demandes">
+ <div class="tb band"><div class="wrap"><h1>Mes demandes</h1><p>Les demandes envoyées depuis ce navigateur, avec la réponse de la nounou dès qu'elle arrive.</p></div></div>
+ <div class="band"><div class="wrap" id="myReq"></div></div>
+</section>
+
+<!-- NOUNOU -->
+<section class="view" id="v-nounou">
+ <div class="tb band">
+  <div class="wrap">
+   <h1>Espace nounou</h1>
+   <p>Renseignez vos horaires, vos places libres et votre tarif. Les parents voient les changements tout de suite sur la carte.</p>
+   <div class="who"><label for="me" style="font-weight:600">Je suis</label><select id="me"></select><button class="btn" id="newMe" type="button">Créer un nouveau profil</button></div>
+   <p class="note" style="color:#c9c6ff;margin-top:8px">Prototype : pas encore de connexion, on choisit son profil dans la liste.</p>
+  </div>
+ </div>
+ <div class="band">
+  <div class="wrap nb">
+   <div class="panel">
+    <h2 id="fTitle">Mon profil</h2>
+    <form class="f" id="pf" style="margin-top:16px">
+     <div class="two">
+      <label>Prénom et initiale<input id="pPrenom" required maxlength="30"></label>
+      <label>Commune<select id="pCommune"></select></label>
+     </div>
+     <div class="two">
+      <label>Je suis<select id="pType"><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option></select></label>
+      <label>Tarif horaire net (€)<input id="pTarif" type="number" step="0.05" min="2" max="30" required inputmode="decimal"></label>
+     </div>
+     <div class="two">
+      <label><span id="pPlacesL">Places agréées</span><select id="pPlaces"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <div><div style="font-size:14px;font-weight:600;margin-bottom:4px">Places libres</div><div class="stepper"><button type="button" id="lMinus" aria-label="Une place libre de moins">−</button><output id="pLibres">0</output><button type="button" id="lPlus" aria-label="Une place libre de plus">+</button></div></div>
+     </div>
+     <div class="two">
+      <label>Disponible à partir de<input id="pDispo" maxlength="30" placeholder="maintenant, janvier 2027…"></label>
+      <label style="display:flex;flex-direction:row;align-items:center;gap:10px;margin-top:22px"><input type="checkbox" id="pBebe"> J'accueille les bébés de moins d'un an</label>
+     </div>
+     <div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:6px">Mes horaires d'accueil</div>
+      <div class="days" id="days"></div>
+     </div>
+     <label>Présentation<textarea id="pBio" maxlength="400"></textarea></label>
+     <div class="acts"><button class="btn dark" type="submit" id="save">Enregistrer et publier</button><button class="btn sec" type="button" id="del" hidden>Supprimer ce profil</button></div>
+    </form>
+   </div>
+   <div style="display:grid;gap:20px">
+    <div><div class="sec-t">Aperçu côté parents</div><div id="prev"></div></div>
+    <div class="panel">
+     <h3>Vérification du profil</h3>
+     <ul class="checks" id="vlist" style="margin-top:12px"></ul>
+     <button class="btn sec" type="button" id="sendDocs" style="margin-top:14px">Envoyer mes justificatifs</button>
+     <p class="note" style="margin-top:8px">Simulation : en production, envoi de la pièce d'identité et de l'agrément PMI, contrôlés par l'équipe sous 48 h.</p>
+    </div>
+    <div class="panel">
+     <h3>Demandes reçues</h3>
+     <div id="inbox" style="margin-top:12px"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:24px"><div class="wrap"><b style="color:#fff">Petit Nid</b><span>Prototype de test · Oise (60) · toutes les nounous et tous les chiffres sont fictifs</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dName" hidden></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const fh=h=>{h=Number(h);return Math.floor(h)+'h'+(h%1?'30':'')};
+const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam'];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+const TOWNS={'Beauvais':[49.430,2.081],'Allonne':[49.400,2.115],'Goincourt':[49.428,2.040],'Compiègne':[49.418,2.826],'Margny-lès-Compiègne':[49.428,2.815],'Venette':[49.415,2.797],'Lacroix-Saint-Ouen':[49.355,2.790],'Creil':[49.260,2.474],'Nogent-sur-Oise':[49.272,2.468],'Montataire':[49.258,2.438],'Senlis':[49.207,2.586],'Chamant':[49.222,2.615],'Chantilly':[49.194,2.471],'Clermont':[49.379,2.413],'Noyon':[49.581,3.000],'Méru':[49.236,2.134],'Crépy-en-Valois':[49.234,2.889]};
+const MAIN=['Beauvais','Compiègne','Creil','Senlis','Chantilly','Clermont','Noyon','Méru','Nogent-sur-Oise','Crépy-en-Valois'];
+const BUCKET={'Allonne':'Beauvais','Goincourt':'Beauvais','Margny-lès-Compiègne':'Compiègne','Venette':'Compiègne','Lacroix-Saint-Ouen':'Compiègne','Nogent-sur-Oise':'Creil','Montataire':'Creil','Chamant':'Senlis','Chantilly':'Senlis'};
+const COLORS=['#6c5ce7','#e17055','#00a3a3','#d63384','#2f6bff','#b8860b','#8e44ad','#16a085'];
+
+/* projection: equal-area-ish, 1 km ≈ 9.01 units */
+const U=9.01;
+const P=(lat,lon)=>[(lon-1.65)*651,(49.8-lat)*1000];
+const OUT=[[49.70,1.70],[49.76,1.78],[49.69,2.05],[49.62,2.35],[49.58,2.60],[49.71,2.80],[49.70,3.08],[49.60,3.16],[49.43,3.10],[49.33,3.05],[49.19,2.97],[49.12,2.75],[49.08,2.58],[49.15,2.45],[49.17,2.20],[49.20,1.97],[49.25,1.73],[49.40,1.72],[49.50,1.79]];
+const RIV=[[[49.62,3.12],[49.58,3.00],[49.48,2.90],[49.42,2.83],[49.36,2.72],[49.31,2.60],[49.26,2.47],[49.20,2.38],[49.12,2.28]],[[49.55,1.95],[49.43,2.08],[49.38,2.22],[49.33,2.33],[49.26,2.47]],[[49.42,2.83],[49.40,2.95],[49.36,3.10]]];
+
+/* demo data (fictional) */
+const S={A:'7-19|7-19|7-19|7-19|7-18|',B:'7.5-18.5|7.5-18.5||7.5-18.5|7.5-17|',C:'6.5-19.5|6.5-19.5|6.5-19.5|6.5-19.5|6.5-19.5|8-13',D:'8-19|8-19|12-19|8-19|8-19|',E:'7-18|7-18|8-12|7-18|7-17|',F:'16.5-20|16.5-20|8-19|16.5-20|16.5-20|9-13'};
+const RAW=[
+['Sandrine M.','am','Beauvais',4.05,4,1,'A','iapf',12,1,'maintenant','Maison avec jardin près du parc Marcel-Dassault. Sorties au RPE deux matinées par semaine.'],
+['Nadia B.','am','Beauvais',3.80,3,2,'C','iap',6,1,'maintenant','Horaires larges pour les parents en équipe. Repas faits maison.'],
+['Céline D.','am','Allonne',3.95,4,0,'B','iapf',15,0,'septembre 2027','Accueil à partir de 12 mois, beaucoup d\'activités manuelles.'],
+['Fatou K.','gd','Beauvais',12.20,2,1,'D','icf',8,1,'janvier 2027','Garde à domicile, garde partagée possible entre deux familles.'],
+['Isabelle R.','am','Goincourt',3.70,4,1,'E','ia',20,1,'maintenant','Vingt ans d\'expérience, accueil calme dans une maison de village.'],
+['Amandine P.','am','Beauvais',4.20,3,1,'A','i',3,1,'février 2027','Jeune assistante maternelle, formation premiers secours en cours.'],
+['Karima H.','am','Beauvais',3.90,4,3,'C','iapf',9,1,'maintenant','Accueil tôt le matin dès 6h30, proche gare SNCF.'],
+['Julie L.','gd','Beauvais',11.80,1,1,'F','ic',4,0,'maintenant','Sortie d\'école et mercredis, aide aux devoirs.'],
+['Valérie T.','am','Compiègne',4.35,4,1,'A','iapf',14,1,'maintenant','Quartier Saint-Lazare, à deux pas de la forêt.'],
+['Laetitia G.','am','Margny-lès-Compiègne',4.10,3,2,'B','iap',7,1,'janvier 2027','Libre le mercredi pour ma propre famille, accueil 4 jours.'],
+['Sophie C.','am','Venette',4.00,4,0,'E','iapf',11,0,'juin 2027','Accueil d\'enfants scolarisés le mercredi.'],
+['Aurélie F.','gd','Compiègne',12.90,2,1,'D','icf',10,1,'maintenant','Ancienne auxiliaire de puériculture, garde à domicile.'],
+['Mélanie V.','am','Lacroix-Saint-Ouen',4.25,4,1,'C','ia',5,1,'maintenant','Grande pièce de jeux dédiée, jardin clos.'],
+['Hélène B.','am','Compiègne',4.50,3,1,'A','i',2,1,'mars 2027','Nouvelle dans le métier, agrément en cours de transmission.'],
+['Samira A.','am','Creil',3.60,4,2,'C','iapf',13,1,'maintenant','Horaires décalés possibles, parle français et arabe.'],
+['Christelle N.','am','Nogent-sur-Oise',3.75,4,1,'A','iap',9,1,'maintenant','Proche des écoles, peut faire les trajets maternelle.'],
+['Aïcha D.','am','Montataire',3.55,3,0,'B','iaf',6,1,'avril 2027','Accueil en appartement avec espace jeux, sorties au parc.'],
+['Laura S.','gd','Creil',11.60,2,2,'F','ic',3,0,'maintenant','Étudiante en éducation de jeunes enfants, sortie d\'école.'],
+['Patricia M.','am','Creil',3.85,4,1,'E','iapf',18,1,'janvier 2027','Expérimentée avec les bébés et les fratries.'],
+['Émilie R.','am','Nogent-sur-Oise',3.70,3,1,'A','i',4,1,'maintenant','Maison avec jardin, animaux absents.'],
+['Caroline J.','am','Senlis',4.60,4,1,'A','iapf',16,1,'maintenant','Centre historique, sorties à la bibliothèque et au parc.'],
+['Agnès L.','am','Chamant',4.40,4,2,'B','iap',8,1,'janvier 2027','Maison de village, grand jardin, potager avec les enfants.'],
+['Marion T.','gd','Senlis',13.20,2,1,'D','icf',9,1,'maintenant','Garde à domicile bilingue anglais.'],
+['Stéphanie B.','am','Chantilly',4.75,3,1,'C','ia',6,1,'février 2027','Accueil tôt pour les parents qui prennent le train vers Paris.']
+];
+const today=new Date();
+const DEMO=RAW.map((r,i)=>{const [la,lo]=TOWNS[r[2]];return{id:'p'+String(i+1).padStart(2,'0'),prenom:r[0],type:r[1],commune:r[2],lat:+(la+((i*37)%11-5)*.0022).toFixed(4),lon:+(lo+((i*53)%13-6)*.0033).toFixed(4),tarif:r[3],places:r[4],libres:r[5],sem:S[r[6]].split('|'),verif:{id:r[7].includes('i'),agr:r[7].includes('a'),casier:r[7].includes('c'),psc1:r[7].includes('p')||r[7].includes('f'),envoye:false},exp:r[8],bebe:!!r[9],dispo:r[10],bio:r[11],maj:(i*3)%9}});
+
+/* state */
+let db=null,live=false;
+let profiles=DEMO.map(p=>structuredClone(p));
+let demandes=[];
+const st={home:'Beauvais',rad:10,typ:'',f:new Set(),sort:'dist',zoom:1,sel:null,me:'p01'};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('pn_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('pn_'+k,JSON.stringify(v))}catch(e){}}};
+Object.assign(st,LS.get('st',{}));st.f=new Set(LS.get('f',[]));
+let myReq=LS.get('req',[]);
+{const lp=LS.get('profiles',null);if(Array.isArray(lp)&&lp.length)profiles=lp;demandes=LS.get('demandes',[])}
+const denied=e=>e&&['invalid_argument','not_granted','revoked','capability_disabled'].includes(e.code);
+function goLocal(){db=null;live=false;mode('demo');keep()}
+const keep=()=>{if(!db){LS.set('profiles',profiles);LS.set('demandes',demandes)}};
+const save=()=>{LS.set('st',{home:st.home,rad:st.rad,typ:st.typ,sort:st.sort,me:st.me});LS.set('f',[...st.f])};
+
+const ver=p=>p.verif&&p.verif.id&&(p.type==='am'?p.verif.agr:p.verif.casier);
+const sem=p=>(p.sem||[]).map(s=>s?s.split('-').map(Number):null);
+const km=(a,b,c,d)=>{const R=6371,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return R*Math.hypot(x,y)};
+const hc=p=>{const[la,lo]=TOWNS[st.home];return km(la,lo,p.lat,p.lon)};
+const ini=n=>esc(String(n||'?').trim()[0]||'?');
+const col=p=>COLORS[[...String(p.id)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const unit=p=>p.type==='am'?'net / h / enfant':'net / h';
+const tlabel=p=>p.type==='am'?'Assistante maternelle':'Garde à domicile';
+const majT=p=>p.maj===0?"aujourd'hui":p.maj===1?'hier':'il y a '+p.maj+' j';
+const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2 1.6 2.5-.2.6 2.5 2 1.6-1 2.4.4 2.5-2.4.9-1.3 2.2L8 13.8 5.2 14.5 4 12.3l-2.4-.9.4-2.5-1-2.4 2-1.6.6-2.5 2.5.2z" fill="currentColor"/><path d="M5 8.2l2 2 4-4.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const badge=p=>ver(p)?`<span class="badge">${CHECK}Vérifiée</span>`:`<span class="badge wait">${p.verif&&p.verif.envoye?'Vérification en cours':'Non vérifiée'}</span>`;
+const dots=p=>{let s='';for(let i=0;i<(p.places||0);i++)s+=`<i class="${i<p.libres?'f':''}"></i>`;return `<span class="dots" aria-hidden="true">${s}</span>`};
+const wk=p=>`<span class="wk" aria-label="Jours d'accueil">${sem(p).map((d,i)=>`<i class="${d?'y':''}">${DAYS[i][0]}</i>`).join('')}</span>`;
+const places=p=>p.libres>0?`${p.libres} place${p.libres>1?'s':''} libre${p.libres>1?'s':''}`:'Complet, libre en '+esc(p.dispo);
+
+const FILTERS=[['ver','Vérifiées seulement',ver],['lib','Places libres',p=>p.libres>0],['bebe','Accueille les bébés',p=>p.bebe],['tot','Avant 7h30',p=>sem(p).some(d=>d&&d[0]<=7)],['soir','Après 19h',p=>sem(p).some(d=>d&&d[1]>=19)],['mer','Le mercredi',p=>!!sem(p)[2]],['sam','Le samedi',p=>!!sem(p)[5]]];
+
+function visible(){
+ return profiles.filter(p=>TOWNS[p.commune]&&hc(p)<=st.rad&&(!st.typ||p.type===st.typ)&&FILTERS.every(([k,,fn])=>!st.f.has(k)||fn(p)));
+}
+
+/* ---------- controls ---------- */
+$('#home').innerHTML=MAIN.map(t=>`<option>${t}</option>`).join('');
+$('#home').value=st.home;
+$('#typ').value=st.typ;
+const RADS=[3,5,10,20];
+function drawRad(){$('#rad').innerHTML=RADS.map(r=>`<button type="button" data-r="${r}" aria-pressed="${st.rad===r}">${r} km</button>`).join('')}
+function drawChips(){$('#chips').innerHTML=FILTERS.map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.f.has(k)}">${l}</button>`).join('')}
+drawRad();drawChips();
+$('#home').addEventListener('change',e=>{st.home=e.target.value;st.zoom=1;save();refresh(true)});
+$('#typ').addEventListener('change',e=>{st.typ=e.target.value;save();refresh()});
+$('#rad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.rad=+b.dataset.r;st.zoom=1;save();drawRad();refresh(true)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st.f.has(k)?st.f.delete(k):st.f.add(k);save();b.setAttribute('aria-pressed',st.f.has(k));refresh()});
+$('#zin').onclick=()=>{st.zoom=Math.min(st.zoom*1.5,6);goView()};
+$('#zout').onclick=()=>{st.zoom=Math.max(st.zoom/1.5,.25);goView()};
+
+/* ---------- map ---------- */
+const map=$('#map'),svg=$('#svg');
+const pathOf=pts=>pts.map((q,i)=>(i?'L':'M')+P(q[0],q[1]).map(v=>v.toFixed(1)).join(' ')).join('');
+$('#dep').setAttribute('d',pathOf(OUT)+'Z');
+$('#riv').innerHTML=RIV.map((r,i)=>`<path d="${pathOf(r)}" stroke-width="${i?5:9}"/>`).join('');
+let cur=null,anim=0;
+function target(){const[x,y]=P(...TOWNS[st.home]);return{x,y,span:st.rad*2.5/st.zoom*U}}
+function apply(v){
+ const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;
+ const s=Math.min(w,h)/v.span,vx=v.x-w/2/s,vy=v.y-h/2/s;
+ svg.setAttribute('viewBox',`${vx} ${vy} ${w/s} ${h/s}`);
+ const pos=(lat,lon)=>{const[x,y]=P(lat,lon);return`left:${((x-vx)*s).toFixed(1)}px;top:${((y-vy)*s).toFixed(1)}px`};
+ for(const el of map.querySelectorAll('[data-lat]'))el.style.cssText=pos(+el.dataset.lat,+el.dataset.lon);
+}
+function goView(){
+ const t=target();const ring=$('#ring');ring.setAttribute('cx',t.x);ring.setAttribute('cy',t.y);ring.setAttribute('r',st.rad*U);
+ cancelAnimationFrame(anim);
+ if(!cur||RM.matches){cur=t;apply(cur);return}
+ const a={...cur},t0=performance.now(),D=420;
+ const step=n=>{const k=Math.min((n-t0)/D,1),e=1-Math.pow(1-k,4);cur={x:a.x+(t.x-a.x)*e,y:a.y+(t.y-a.y)*e,span:a.span*Math.pow(t.span/a.span,e)};apply(cur);if(k<1)anim=requestAnimationFrame(step)};
+ anim=requestAnimationFrame(step);
+}
+const mapRO=new ResizeObserver(()=>cur&&apply(cur));mapRO.observe(map);
+
+function drawLabels(){
+ $('#lbl').innerHTML=Object.entries(TOWNS).map(([n,[la,lo]])=>n===st.home?'':`<span class="tl" data-lat="${la}" data-lon="${lo}">${n}</span>`).join('')+
+ (()=>{const[la,lo]=TOWNS[st.home];return`<span class="home" data-lat="${la}" data-lon="${lo}" title="Chez moi : ${st.home}"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#fff"/></svg></span>`})();
+}
+function drawPins(vis){
+ const ids=new Set(vis.map(p=>p.id));
+ $('#pins').innerHTML=profiles.filter(p=>TOWNS[p.commune]).sort((a,b)=>b.lat-a.lat).map(p=>`<button class="pin ${ver(p)?'v':''} ${ids.has(p.id)?'':'off'} ${p.libres>0?'':'full'} ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}" data-lat="${+p.lat}" data-lon="${+p.lon}" aria-label="${esc(p.prenom)}, ${eur(p.tarif)} de l'heure">${eur(p.tarif).replace(' €','€')}</button>`).join('');
+}
+$('#pins').addEventListener('click',e=>{const b=e.target.closest('.pin');if(b)openP(b.dataset.id)});
+
+/* ---------- list ---------- */
+function avgOf(list,type){const l=list.filter(p=>p.type===type);return l.length?l.reduce((a,p)=>a+Number(p.tarif),0)/l.length:null}
+function drawList(vis){
+ const s=[...vis].sort((a,b)=>st.sort==='prix'?a.tarif-b.tarif:st.sort==='places'?b.libres-a.libres:hc(a)-hc(b));
+ const near=profiles.filter(p=>TOWNS[p.commune]&&hc(p)<=st.rad);
+ const am=avgOf(near,'am'),gd=avgOf(near,'gd'),free=near.reduce((a,p)=>a+(p.libres>0?Number(p.libres):0),0);
+ $('#list').innerHTML=`<div class="lhead"><b>${s.length} profil${s.length>1?'s':''} à moins de ${st.rad} km de ${esc(st.home)}</b>
+ <label class="note">Trier <select id="sort"><option value="dist">par distance</option><option value="prix">par prix</option><option value="places">par places libres</option></select></label></div>
+ <div class="avg"><div><strong>${am?eur(am):'–'}</strong><span>moyenne assistante maternelle</span></div><div><strong>${gd?eur(gd):'–'}</strong><span>moyenne garde à domicile</span></div><div><strong>${free}</strong><span>places libres dans le rayon</span></div></div>`+
+ (s.length?s.map(p=>`<button class="card ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}">
+  <span class="av" style="background:${col(p)}">${ini(p.prenom)}</span>
+  <span><span class="nm">${esc(p.prenom)} ${badge(p)}</span>
+   <span class="meta">${tlabel(p)} · ${esc(p.commune)} · ${hc(p).toFixed(1).replace('.',',')} km</span>
+   <span class="row2"><span>${dots(p)} ${places(p)}</span>${wk(p)}</span>
+   <span class="meta" style="display:block;margin-top:6px;font-size:13px">Disponibilités mises à jour ${majT(p)}</span></span>
+  <span class="price"><b>${eur(p.tarif)}</b><span>${unit(p)}</span></span></button>`).join('')
+ :`<div class="empty"><p>Aucun profil ne correspond. Élargissez le rayon ou retirez un filtre.</p><button class="btn" id="clr" style="margin-top:12px">Retirer les filtres</button></div>`)+
+ (live&&!profiles.length?`<div class="empty"><p>Aucune nounou inscrite pour l'instant.</p><button class="btn dark" id="seed" style="margin-top:12px">Charger les 24 profils de démonstration</button></div>`:'');
+ $('#sort').value=st.sort;
+}
+$('#list').addEventListener('click',e=>{
+ const c=e.target.closest('.card');if(c)return openP(c.dataset.id);
+ if(e.target.id==='clr'){st.f.clear();st.typ='';$('#typ').value='';save();drawChips();refresh()}
+ if(e.target.id==='seed')seed();
+});
+$('#list').addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;save();drawList(visible())}});
+$('#list').addEventListener('pointerover',e=>{const c=e.target.closest('.card');for(const p of document.querySelectorAll('.pin'))p.classList.toggle('hot',!!c&&p.dataset.id===c.dataset.id||p.dataset.id===st.sel)});
+
+function refresh(move){
+ const vis=visible();drawLabels();drawPins(vis);drawList(vis);
+ if(move||!cur)goView();else apply(cur);
+}
+
+/* ---------- steps ---------- */
+const IC={id:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="11" r="2" fill="#fff"/><path d="M14 10h4M14 14h4M6 16c1-2 5-2 6 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+agr:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 13l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>',
+eur:'<svg viewBox="0 0 24 24"><path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
+$('#steps').innerHTML=[['id','Identité contrôlée','Pièce d\'identité vérifiée par l\'équipe, pas seulement déclarée.'],['agr','Agrément ou casier','Agrément PMI du Conseil départemental pour les assistantes maternelles, extrait de casier judiciaire pour la garde à domicile.'],['cal','Places tenues à jour','La nounou met à jour ses places libres et ses horaires. La date de mise à jour est affichée.'],['eur','Prix affiché','Tarif horaire visible avant tout contact, et moyenne par commune pour comparer.']].map(([i,t,d])=>`<div class="step"><span class="ic">${IC[i]}</span><b>${t}</b><p>${d}</p></div>`).join('');
+
+/* ---------- drawer ---------- */
+const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
+function schedHTML(p){
+ const s=sem(p),L=6,H=21;
+ return `<div class="sched">${s.map((d,i)=>`<div class="sr"><b>${DAYS[i]}</b><span class="st">${d?`<i style="left:${(d[0]-L)/(H-L)*100}%;width:${(d[1]-d[0])/(H-L)*100}%"></i>`:''}</span><span>${d?fh(d[0])+' – '+fh(d[1]):'Fermé'}</span></div>`).join('')}
+ <div class="axis"><span></span><span><span>6h</span><span>12h</span><span>18h</span><span>21h</span></span><span></span></div></div>`;
+}
+function vItems(p){
+ const v=p.verif||{};
+ return [['Identité vérifiée',v.id],p.type==='am'?['Agrément PMI du Département vérifié',v.agr]:['Extrait de casier judiciaire vérifié',v.casier],['Formation premiers secours (PSC1)',v.psc1]];
+}
+function openP(id){
+ const p=profiles.find(x=>x.id===id);if(!p)return;
+ st.sel=id;lastFocus=document.activeElement;
+ for(const el of document.querySelectorAll('.pin,.card'))el.classList.toggle('hot',el.dataset.id===id);
+ const month=p.tarif*40*52/12;
+ drawer.innerHTML=`<div class="dh"><span class="av" style="background:${col(p)}">${ini(p.prenom)}</span><div><h2 id="dName" style="font-size:26px">${esc(p.prenom)}</h2><div class="meta">${tlabel(p)} · ${esc(p.commune)} · ${hc(p).toFixed(1).replace('.',',')} km de chez vous</div><div style="margin-top:6px">${badge(p)}</div></div><button class="x" id="dx" aria-label="Fermer">×</button></div>
+ <div class="db">
+  <div class="kpi"><div><strong>${eur(p.tarif)}</strong><span>${unit(p)}</span></div><div><strong>${p.libres>0?p.libres+' / '+p.places:'Complet'}</strong><span>${p.libres>0?'places libres, dès '+esc(p.dispo):'prochaine place : '+esc(p.dispo)}</span></div>
+  <div><strong>≈ ${Math.round(month).toLocaleString('fr-FR')} €</strong><span>par mois pour 40 h/semaine${p.type==='am'?', hors indemnités d\'entretien et repas':''}</span></div><div><strong>${p.exp} an${p.exp>1?'s':''}</strong><span>d'expérience${p.bebe?', accueille les bébés':', à partir de 12 mois'}</span></div></div>
+  <div><div class="sec-t">Horaires d'accueil · mis à jour ${majT(p)}</div>${schedHTML(p)}</div>
+  <div><div class="sec-t">Vérifications</div><ul class="checks">${vItems(p).map(([t,ok])=>`<li class="${ok?'':'no'}"><span class="ck">${ok?'✓':'–'}</span>${t}${ok?'':' · non fourni'}</li>`).join('')}</ul></div>
+  <div><div class="sec-t">Présentation</div><p>${esc(p.bio)}</p></div>
+  <div><div class="sec-t">Envoyer une demande à ${esc(p.prenom)}</div>
+   <form class="f" id="rf">
+    <div class="two"><label>Votre prénom<input id="rN" required maxlength="30" autocomplete="given-name"></label><label>Âge de l'enfant<select id="rA"><option>Moins de 6 mois</option><option>6 à 12 mois</option><option>1 à 2 ans</option><option>2 à 3 ans</option><option>Plus de 3 ans</option></select></label></div>
+    <div class="two"><label>Début souhaité<input id="rD" type="month" required></label><label>Jours souhaités<input id="rJ" maxlength="40" placeholder="lun, mar, jeu, ven"></label></div>
+    <label>Message<textarea id="rM" maxlength="500" placeholder="Horaires, besoins particuliers…"></textarea></label>
+    <button class="btn" type="submit">Envoyer la demande</button>
+    <p class="note">Vos coordonnées ne sont partagées qu'après acceptation par la nounou.</p>
+   </form></div>
+ </div>`;
+ drawer.hidden=false;requestAnimationFrame(()=>{drawer.classList.add('on');scrim.classList.add('on')});
+ $('#dx').focus({preventScroll:true});
+ $('#dx').onclick=closeP;
+ $('#rf').onsubmit=e=>{e.preventDefault();sendReq(p)};
+}
+function closeP(){drawer.classList.remove('on');scrim.classList.remove('on');setTimeout(()=>{if(!drawer.classList.contains('on'))drawer.hidden=true},460);st.sel=null;for(const el of document.querySelectorAll('.hot'))el.classList.remove('hot');lastFocus?.focus?.({preventScroll:true})}
+scrim.onclick=closeP;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('on'))closeP()});
+
+/* ---------- requests ---------- */
+async function sendReq(p){
+ const d={to:p.id,toName:p.prenom,parent:$('#rN').value.trim(),age:$('#rA').value,debut:$('#rD').value,jours:$('#rJ').value.trim(),msg:$('#rM').value.trim(),statut:'attente',reponse:'',cree:Date.now()};
+ const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ try{
+  if(db)await db.doc('demandes/'+id).set(d);else{demandes.push({id,...d});keep()}
+  myReq.push(id);LS.set('req',myReq);
+  toast('Demande envoyée à '+p.prenom+'. Suivez la réponse dans « Mes demandes ».');closeP();drawReqs();drawInbox();
+ }catch(e){if(denied(e)){goLocal();return sendReq(p)}toast(e&&e.code==='quota_exceeded'?'Stockage plein, la demande n\'a pas été enregistrée.':'Envoi impossible pour le moment, réessayez.')}
+}
+const stat=s=>s==='ok'?'<span class="pill ok">Acceptée</span>':s==='ko'?'<span class="pill ko">Refusée</span>':'<span class="pill wait">En attente</span>';
+const mfmt=m=>{if(!m)return'';const[y,mo]=m.split('-');return new Date(+y,+mo-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})};
+function drawReqs(){
+ const mine=demandes.filter(d=>myReq.includes(d.id)).sort((a,b)=>b.cree-a.cree);
+ $('#myReq').innerHTML=mine.length?mine.map(d=>`<div class="req"><div class="top"><b>Demande à ${esc(d.toName)}</b>${stat(d.statut)}</div><div class="meta">Envoyée le ${new Date(d.cree).toLocaleDateString('fr-FR')} · enfant : ${esc(d.age)} · début ${esc(mfmt(d.debut))}${d.jours?' · '+esc(d.jours):''}</div>${d.reponse?`<p><b>Réponse :</b> ${esc(d.reponse)}</p>`:''}${d.statut==='ok'?'<p class="note">Prototype : ici s\'afficheraient les coordonnées de la nounou et la prise de rendez-vous.</p>':''}</div>`).join('')
+ :`<div class="empty"><p>Vous n'avez encore envoyé aucune demande.</p><a class="btn" href="#trouver" style="display:inline-block;margin-top:12px;text-decoration:none">Trouver une nounou</a></div>`;
+}
+
+/* ---------- nounou space ---------- */
+const HOURS=[];for(let h=6;h<=21;h+=.5)HOURS.push(h);
+const hopt=HOURS.map(h=>`<option value="${h}">${fh(h)}</option>`).join('');
+$('#days').innerHTML=DAYS.map((d,i)=>`<div class="dr"><label><input type="checkbox" id="dOn${i}"> ${d}</label><select id="dS${i}" aria-label="${d} début">${hopt}</select><select id="dE${i}" aria-label="${d} fin">${hopt}</select></div>`).join('');
+$('#pCommune').innerHTML=Object.keys(TOWNS).map(t=>`<option>${t}</option>`).join('');
+let draft=null;
+function drawMe(){
+ const opts=profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.prenom)} · ${esc(p.commune)}</option>`).join('');
+ $('#me').innerHTML=(draft&&draft.isNew?'<option value="__new">Nouveau profil</option>':'')+opts;
+ $('#me').value=draft&&draft.isNew?'__new':st.me;
+}
+function loadForm(p){
+ draft=structuredClone(p);
+ $('#fTitle').textContent=p.isNew?'Nouveau profil':'Mon profil';
+ $('#pPrenom').value=p.prenom;$('#pCommune').value=p.commune;$('#pType').value=p.type;$('#pTarif').value=p.tarif;
+ $('#pPlaces').value=String(p.places);$('#pLibres').value=p.libres;$('#pDispo').value=p.dispo;$('#pBebe').checked=!!p.bebe;$('#pBio').value=p.bio;
+ sem(p).forEach((d,i)=>{$('#dOn'+i).checked=!!d;$('#dS'+i).value=String(d?d[0]:7);$('#dE'+i).value=String(d?d[1]:18);$('#dS'+i).disabled=$('#dE'+i).disabled=!d});
+ $('#del').hidden=!!p.isNew||!db;
+ typeUI();preview();drawVer();drawInbox();
+}
+function readForm(){
+ const d=draft;d.prenom=$('#pPrenom').value.trim()||'Prénom';d.commune=$('#pCommune').value;d.type=$('#pType').value;d.tarif=Math.round(Number($('#pTarif').value||0)*100)/100;
+ d.places=+$('#pPlaces').value;d.libres=Math.min(+$('#pLibres').value,d.places);d.dispo=$('#pDispo').value.trim()||'maintenant';d.bebe=$('#pBebe').checked;d.bio=$('#pBio').value.trim();
+ d.sem=DAYS.map((_,i)=>$('#dOn'+i).checked?`${$('#dS'+i).value}-${$('#dE'+i).value}`:'');
+ return d;
+}
+function typeUI(){$('#pPlacesL').textContent=$('#pType').value==='am'?'Places agréées':'Enfants gardés en même temps'}
+function preview(){
+ const p=readForm();$('#pLibres').value=p.libres;
+ $('#prev').innerHTML=`<div class="card" style="cursor:default"><span class="av" style="background:${col(p)}">${ini(p.prenom)}</span><span><span class="nm">${esc(p.prenom)} ${badge(p)}</span><span class="meta">${tlabel(p)} · ${esc(p.commune)}</span><span class="row2"><span>${dots(p)} ${places(p)}</span>${wk(p)}</span></span><span class="price"><b>${eur(p.tarif)}</b><span>${unit(p)}</span></span></div>`;
+}
+function drawVer(){
+ const p=draft;$('#vlist').innerHTML=vItems(p).map(([t,ok])=>`<li class="${ok?'':'no'}"><span class="ck">${ok?'✓':'–'}</span>${t}${ok?'':p.verif.envoye?' · en cours de contrôle':' · à fournir'}</li>`).join('');
+ $('#sendDocs').hidden=ver(p)||p.verif.envoye;
+}
+$('#pf').addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('dOn')){const i=e.target.id.slice(3);$('#dS'+i).disabled=$('#dE'+i).disabled=!e.target.checked}if(e.target.id==='pType')typeUI();preview()});
+$('#lMinus').onclick=()=>{$('#pLibres').value=Math.max(0,+$('#pLibres').value-1);preview()};
+$('#lPlus').onclick=()=>{$('#pLibres').value=Math.min(+$('#pPlaces').value,+$('#pLibres').value+1);preview()};
+$('#me').addEventListener('change',e=>{if(e.target.value==='__new')return;st.me=e.target.value;save();const p=profiles.find(x=>x.id===st.me);if(p){draft=null;drawMe();loadForm(p)}});
+$('#newMe').onclick=()=>{
+ const c=MAIN.includes(st.home)?st.home:'Beauvais',[la,lo]=TOWNS[c];
+ loadForm({id:'p'+Date.now().toString(36),isNew:true,prenom:'',type:'am',commune:c,lat:+(la+(Math.random()-.5)*.02).toFixed(4),lon:+(lo+(Math.random()-.5)*.03).toFixed(4),tarif:4,places:3,libres:1,sem:['7.5-18.5','7.5-18.5','','7.5-18.5','7.5-18.5',''],verif:{id:false,agr:false,casier:false,psc1:false,envoye:false},exp:0,bebe:true,dispo:'maintenant',bio:'',maj:0});
+ drawMe();$('#pPrenom').focus();
+};
+async function putProfile(p){
+ const body={...p};delete body.isNew;delete body.id;body.maj=0;body.majLe=Date.now();
+ if(TOWNS[body.commune]&&(p.isNew||p._moved)){const[la,lo]=TOWNS[body.commune];body.lat=+(la+(Math.random()-.5)*.02).toFixed(4);body.lon=+(lo+(Math.random()-.5)*.03).toFixed(4)}
+ delete body._moved;
+ if(db)await db.doc('profils/'+p.id).set(body);
+ else{const i=profiles.findIndex(x=>x.id===p.id);const full={id:p.id,...body};if(i<0)profiles.push(full);else profiles[i]=full;keep()}
+}
+$('#pf').addEventListener('submit',async e=>{
+ e.preventDefault();const p=readForm();const old=profiles.find(x=>x.id===p.id);if(old&&old.commune!==p.commune)p._moved=true;
+ const b=$('#save');b.disabled=true;
+ try{await putProfile(p);st.me=p.id;save();draft.isNew=false;toast('Profil publié. Les parents le voient sur la carte.');if(!db){refresh();drawMe();loadForm(profiles.find(x=>x.id===p.id))}}
+ catch(err){if(denied(err)){goLocal();b.disabled=false;return $('#pf').requestSubmit()}toast(err&&err.code==='quota_exceeded'?'Stockage plein, profil non enregistré.':'Enregistrement impossible, réessayez.')}
+ b.disabled=false;
+});
+$('#del').onclick=async()=>{if(!db||!draft||draft.isNew)return;if($('#del').dataset.c!=='1'){$('#del').dataset.c='1';$('#del').textContent='Confirmer la suppression';return}
+ $('#del').dataset.c='';$('#del').textContent='Supprimer ce profil';try{await db.doc('profils/'+draft.id).delete();toast('Profil supprimé.');st.me=profiles[0]?.id||'';save()}catch(e){toast('Suppression impossible.')}};
+$('#sendDocs').onclick=async()=>{draft.verif.envoye=true;drawVer();preview();
+ if(!draft.isNew){const p=profiles.find(x=>x.id===draft.id);try{if(db)await db.doc('profils/'+draft.id).update({verif:{...p.verif,envoye:true}});else{p.verif.envoye=true;keep()}toast('Justificatifs reçus. Vérification sous 48 h.')}catch(e){toast('Envoi impossible, réessayez.')}}
+ else toast('Justificatifs joints. Ils partiront à la publication du profil.')};
+function drawInbox(){
+ if(!draft)return;
+ const l=demandes.filter(d=>d.to===draft.id).sort((a,b)=>b.cree-a.cree);
+ $('#inbox').innerHTML=l.length?l.map(d=>`<div class="req" data-id="${esc(d.id)}"><div class="top"><b>${esc(d.parent)}</b>${stat(d.statut)}</div><div class="meta">Enfant : ${esc(d.age)} · début ${esc(mfmt(d.debut))}${d.jours?' · '+esc(d.jours):''}</div>${d.msg?`<p>${esc(d.msg)}</p>`:''}${d.statut==='attente'?`<div class="acts"><button class="btn dark" data-a="ok">Accepter</button><button class="btn sec" data-a="ko">Refuser</button></div>`:d.reponse?`<p class="note">Votre réponse : ${esc(d.reponse)}</p>`:''}</div>`).join('')
+ :'<p class="note">Aucune demande pour l\'instant. Envoyez-en une depuis la carte pour tester le parcours complet.</p>';
+}
+$('#inbox').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.req').dataset.id,a=b.dataset.a;
+ const d=demandes.find(x=>x.id===id);if(!d)return;const p=profiles.find(x=>x.id===d.to);
+ const rep=a==='ok'?`Bonjour ${d.parent}, je serais ravie de vous rencontrer. Je vous propose un premier rendez-vous cette semaine.`:`Bonjour ${d.parent}, je n'ai malheureusement pas de place pour cette date.`;
+ b.disabled=true;
+ try{
+  if(db){await db.doc('demandes/'+id).update({statut:a,reponse:rep});if(a==='ok'&&p&&p.libres>0)await db.doc('profils/'+p.id).update({libres:p.libres-1,maj:0,majLe:Date.now()})}
+  else{d.statut=a;d.reponse=rep;if(a==='ok'&&p&&p.libres>0)p.libres--;keep();refresh();if(draft&&p)loadForm(p);drawReqs()}
+  toast(a==='ok'?'Demande acceptée. Une place libre en moins sur votre profil.':'Demande refusée.');
+ }catch(err){toast('Action impossible, réessayez.');b.disabled=false}
+});
+
+/* ---------- tarifs ---------- */
+function drawTarifs(){
+ const g={};for(const p of profiles){const c=BUCKET[p.commune]||p.commune;(g[c]=g[c]||[]).push(p)}
+ const rows=Object.entries(g).map(([c,l])=>({c,am:avgOf(l,'am'),gd:avgOf(l,'gd'),n:l.length})).sort((a,b)=>(b.am||0)-(a.am||0));
+ const mxA=Math.max(...rows.map(r=>r.am||0),1),mxG=Math.max(...rows.map(r=>r.gd||0),1);
+ const am=rows.filter(r=>r.am);
+ if(am.length>1){const lo=am[am.length-1],hi=am[0];$('#tTitle').textContent=`À ${hi.c}, une assistante maternelle coûte ${eur(hi.am-lo.am).replace(' €','')} € de plus de l'heure qu'à ${lo.c}`;$('#tSub').textContent=`Moyenne des tarifs affichés : ${eur(lo.am)} à ${lo.c}, ${eur(hi.am)} à ${hi.c}. Sur 40 h par semaine, l'écart fait environ ${Math.round((hi.am-lo.am)*40*52/12)} € par mois. Données fictives de ce prototype.`}
+ $('#bars').innerHTML=rows.map(r=>`<div class="bar"><span class="nm">${esc(r.c)}<span class="note" style="font-weight:500">&nbsp;${r.n} profil${r.n>1?'s':''}</span></span><div class="bt">${r.am?`<div><i style="width:${r.am/mxA*80}%"></i><b>${eur(r.am)}</b></div>`:''}${r.gd?`<div class="g"><i style="width:${r.gd/mxG*80}%"></i><b>${eur(r.gd)}</b></div>`:''}</div></div>`).join('');
+ const keep=$('#sC').value;$('#sC').innerHTML=rows.map(r=>`<option>${esc(r.c)}</option>`).join('');if(keep)$('#sC').value=keep;
+ sim(g);
+}
+function sim(g){
+ g=g||(()=>{const o={};for(const p of profiles){const c=BUCKET[p.commune]||p.commune;(o[c]=o[c]||[]).push(p)}return o})();
+ const l=g[$('#sC').value]||[],t=$('#sT').value,a=avgOf(l,t),h=Math.max(0,Math.min(60,+$('#sH').value||0));
+ if(!a){$('#sOut').textContent='–';$('#sNote').textContent='Pas encore de profil de ce type dans cette commune.';return}
+ $('#sOut').textContent='≈ '+Math.round(a*h*52/12).toLocaleString('fr-FR')+' € / mois';
+ $('#sNote').textContent=`${eur(a)} de l'heure × ${h} h × 52 semaines ÷ 12, salaire net mensualisé${t==='am'?', hors indemnités d\'entretien et de repas':''}. Avant aides de la CAF (complément de libre choix du mode de garde) et crédit d'impôt.`;
+}
+$('#simf').addEventListener('input',()=>sim());
+
+/* ---------- routing ---------- */
+function route(){
+ const v=['trouver','tarifs','demandes','nounou'].includes(location.hash.slice(1))?location.hash.slice(1):'trouver';
+ for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='v-'+v);
+ for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v&&a.setAttribute('aria-current','page');
+ if(drawer.classList.contains('on'))closeP();
+ if(v==='trouver')requestAnimationFrame(()=>cur?apply(cur):goView());
+ if(v==='tarifs')drawTarifs();
+ if(v==='demandes')drawReqs();
+ if(v==='nounou'){if(!draft||!draft.isNew){const p=profiles.find(x=>x.id===st.me)||profiles[0];if(p){st.me=p.id;draft=null;drawMe();loadForm(p)}else $('#newMe').click()}}
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- misc ---------- */
+let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+function mode(m){const el=$('#mode');el.classList.toggle('live',m==='live');$('#modeT').textContent=m==='live'?'Données enregistrées':m==='slow'?'Connexion lente, données de démo':'Version de test, vos données restent sur cet appareil'}
+async function seed(){
+ if(!db)return;const b=$('#seed');if(b)b.disabled=true;
+ try{for(const p of DEMO){const body={...p};delete body.id;await db.doc('profils/'+p.id).set(body)}toast('Profils de démonstration chargés.')}catch(e){toast('Chargement impossible.');if(b)b.disabled=false}
+}
+const norm=s=>{const d=s.data()||{};const p={id:s.id,...d};p.prenom=String(p.prenom||'');p.commune=TOWNS[p.commune]?p.commune:'Beauvais';p.tarif=Number(p.tarif)||0;p.places=Math.max(1,Math.min(6,Number(p.places)||1));p.libres=Math.max(0,Math.min(p.places,Number(p.libres)||0));p.sem=Array.isArray(p.sem)?p.sem.slice(0,6).map(String):['','','','','',''];while(p.sem.length<6)p.sem.push('');p.verif=p.verif||{};p.lat=Number(p.lat)||TOWNS[p.commune][0];p.lon=Number(p.lon)||TOWNS[p.commune][1];p.exp=Number(p.exp)||0;if(p.majLe)p.maj=Math.max(0,Math.floor((Date.now()-p.majLe)/864e5));else p.maj=Number(p.maj)||0;return p};
+
+mode('demo');
+route();refresh(true);
+
+(async()=>{
+ const timer=setTimeout(()=>{if(!live)mode('slow')},10000);
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){clearTimeout(timer);mode('demo');return}
+ db.collection('profils').onSnapshot(snap=>{
+  if(!db)return;
+  if(snap.metadata.fromCache&&snap.empty)return;
+  clearTimeout(timer);live=true;mode('live');
+  profiles=snap.docs.map(norm);
+  refresh();
+  const v=location.hash.slice(1);
+  if(v==='tarifs')drawTarifs();
+  if(v==='nounou'&&!(draft&&draft.isNew)){const p=profiles.find(x=>x.id===st.me)||profiles[0];const f=document.activeElement&&$('#pf').contains(document.activeElement);if(p&&!f){st.me=p.id;draft=null;drawMe();loadForm(p)}else drawMe()}
+  if(v==='nounou'&&draft&&draft.isNew&&profiles.some(x=>x.id===draft.id)){st.me=draft.id;draft=null;drawMe();loadForm(profiles.find(x=>x.id===st.me))}
+ },err=>{clearTimeout(timer);mode('demo');db=null});
+ db.collection('demandes').onSnapshot(snap=>{
+  if(!db)return;
+  demandes=snap.docs.map(s=>({id:s.id,...(s.data()||{})}));
+  drawReqs();drawInbox();
+ },()=>{});
+})();
+}
+</script>
+</body>
+</html>
