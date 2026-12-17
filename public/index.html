@@ -118,6 +118,12 @@ button:active{transform:scale(.97)}
 .pin.hot{transform:translate(-50%,-100%) scale(1.12);z-index:5;background:var(--accb);color:#fff;border-color:#fff}
 @media (hover:hover) and (pointer:fine){.pin:hover{transform:translate(-50%,-100%) scale(1.12);z-index:5;background:var(--accb);color:#fff;border-color:#fff}}
 .pin.full{text-decoration:line-through}
+.pin.s{min-width:30px;height:30px;padding:0;border-radius:9px;display:grid;place-items:center;font-size:13px;background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.pin.s.mam{border-radius:50%}
+.pin.s.hot{background:var(--ok);color:#fff;border-color:#fff}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 8px}.sh b{font-size:17px}
+.card.sc{grid-template-columns:44px minmax(0,1fr)}.card.sc .av{width:44px;height:44px;border-radius:12px;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font-weight:800}
+.offi{display:inline-block;font-size:12px;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .home{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--acc);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 2px 10px #0004;z-index:4}
 .home svg{position:static;width:18px;height:18px}
 .tl{position:absolute;transform:translate(-50%,8px);font-size:13px;font-weight:700;color:light-dark(#3b3870,#d8d5ff);text-shadow:0 0 3px var(--land),0 0 3px var(--land);white-space:nowrap}
@@ -126,6 +132,7 @@ button:active{transform:scale(.97)}
 .mleg i{font-style:normal;font-weight:800;font-size:12px;line-height:1;padding:3px 6px;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--brand)}
 .mleg i.v{background:var(--brand);color:#fff;border-color:#fff;box-shadow:0 0 0 1px var(--brand)}
 .mleg i.full{text-decoration:line-through}
+.mleg i.st{border-radius:5px;border-color:var(--ok);background:var(--okbg);color:var(--ok)}.mleg i.st.m{border-radius:50%;margin-left:-4px}
 .mapnote{position:absolute;left:12px;bottom:10px;font-size:13px;background:var(--card);color:var(--mute);padding:4px 10px;border-radius:8px}
 .zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 2px 8px #0003}
@@ -312,7 +319,7 @@ footer .legal a{color:#fff;text-underline-offset:3px}
    <div class="ctrl">
     <div class="field addr"><label for="home">J'habite</label><div class="ac"><input id="home" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="homeL" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Votre adresse, ville ou code postal"><button type="button" class="loc" id="homeLoc" aria-label="Me localiser" title="Me localiser"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="sug" id="homeL" role="listbox" aria-label="Adresses proposées" hidden></ul></div></div>
     <div class="field rad"><label for="radR">Rayon</label><input type="range" id="radR" min="1" max="50" step="1" aria-valuetext=""><output id="radO" for="radR"></output></div>
-    <div class="field"><label for="typ">Type</label><select id="typ"><option value="">Tous</option><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option></select></div>
+    <div class="field"><label for="typ">Type</label><select id="typ"><option value="">Tous</option><option value="am">Assistante maternelle</option><option value="gd">Garde à domicile</option><option value="creche">Crèche (données officielles)</option><option value="mam">MAM (données officielles)</option></select></div>
    </div>
    <div class="chips" id="chips"></div>
   </div>
@@ -326,9 +333,9 @@ footer .legal a{color:#fff;text-underline-offset:3px}
    </svg>
    <div class="layer" id="lbl"></div>
    <div class="layer" id="pins"></div>
-   <div class="mleg" aria-hidden="true"><span><i class="v">4,20€</i>Profil vérifié</span><span><i>4,20€</i>Non vérifié</span><span><i class="full">4,20€</i>Complet</span></div>
+   <div class="mleg" aria-hidden="true"><span><i class="v">4,20€</i>Profil vérifié</span><span><i>4,20€</i>Non vérifié</span><span><i class="full">4,20€</i>Complet</span><span><i class="st">C</i><i class="st m">M</i>Crèche, MAM (officiel)</span></div>
    <div class="zoom"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button></div>
-   <div class="mapnote">Carte schématique de l'Oise · profils fictifs, chiffres de secteur officiels</div>
+   <div class="mapnote">Carte schématique · nounous fictives, crèches, MAM et chiffres officiels</div>
   </div>
   <div class="list" id="list" aria-live="polite"></div>
  </div>
@@ -529,6 +536,12 @@ const DEMO=RAW.map((r,i)=>{const [la,lo]=ALL[r[2]];return{id:'p'+String(i+1).pad
 let db=null,live=false;
 let profiles=DEMO.map(p=>structuredClone(p));
 let demandes=[];
+/* crèches et MAM réelles : registres publics (Sirene, RNA), fichier structures.json, séparées des profils */
+let STRUCT=[];
+fetch('structures.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.s)){STRUCT=j.s;if(st.pt)refresh()}}).catch(()=>{});
+const SK={creche:'Crèche',mam:'MAM'};
+const structVis=()=>!st.pt||(st.typ&&!SK[st.typ])?[]:STRUCT.filter(x=>(!st.typ||x.k===st.typ)&&hc(x)<=st.rad).sort((a,b)=>hc(a)-hc(b));
+let sMore=false;
 const st={home:'Venette',pt:null,rad:10,typ:'',f:new Set(),sort:'dist',zoom:1,sel:null,me:'p01'};
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('pn_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('pn_'+k,JSON.stringify(v))}catch(e){}}};
 Object.assign(st,LS.get('st',{}));st.f=new Set(LS.get('f',[]));
@@ -566,6 +579,7 @@ const places=p=>p.libres>0?`${p.libres} place${p.libres>1?'s':''} libre${p.libre
 const FILTERS=[['ver','Vérifiées seulement',ver],['lib','Places libres',p=>p.libres>0],['bebe','Accueille les bébés',p=>p.bebe],['tot','Avant 7h30',p=>sem(p).some(d=>d&&d[0]<=7)],['soir','Après 19h',p=>sem(p).some(d=>d&&d[1]>=19)],['mer','Le mercredi',p=>!!sem(p)[2]],['sam','Le samedi',p=>!!sem(p)[5]]];
 
 function visible(){
+ if(SK[st.typ])return[];
  return profiles.filter(p=>onMap(p)&&hc(p)<=st.rad&&(!st.typ||p.type===st.typ)&&FILTERS.every(([k,,fn])=>!st.f.has(k)||fn(p)));
 }
 
@@ -699,9 +713,10 @@ function drawLabels(){
 }
 function drawPins(vis){
  const ids=new Set(vis.map(p=>p.id));
- $('#pins').innerHTML=profiles.filter(onMap).sort((a,b)=>b.lat-a.lat).map(p=>`<button class="pin ${ver(p)?'v':''} ${ids.has(p.id)?'':'off'} ${p.libres>0?'':'full'} ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}" data-lat="${+p.lat}" data-lon="${+p.lon}" aria-label="${esc(p.prenom)}, ${eur(p.tarif)} de l'heure${ver(p)?', vérifiée':''}${p.libres>0?'':', complet'}">${eur(p.tarif).replace(' €','€')}</button>`).join('');
+ $('#pins').innerHTML=profiles.filter(onMap).sort((a,b)=>b.lat-a.lat).map(p=>`<button class="pin ${ver(p)?'v':''} ${ids.has(p.id)?'':'off'} ${p.libres>0?'':'full'} ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}" data-lat="${+p.lat}" data-lon="${+p.lon}" aria-label="${esc(p.prenom)}, ${eur(p.tarif)} de l'heure${ver(p)?', vérifiée':''}${p.libres>0?'':', complet'}">${eur(p.tarif).replace(' €','€')}</button>`).join('')+
+ structVis().map(x=>`<button class="pin s ${x.k} ${st.sel===x.id?'hot':''}" data-sid="${esc(x.id)}" data-id="${esc(x.id)}" data-lat="${+x.lat}" data-lon="${+x.lon}" aria-label="${SK[x.k]} ${esc(x.n)}, ${esc(x.c)}">${x.k==='mam'?'M':'C'}</button>`).join('');
 }
-$('#pins').addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;if(b.dataset.more&&st.zoom<6){st.c={lat:+b.dataset.lat,lon:+b.dataset.lon};st.zoom=Math.min(st.zoom*2.5,6);goView()}else openP(b.dataset.id)});
+$('#pins').addEventListener('click',e=>{const b=e.target.closest('.pin');if(!b)return;if(b.dataset.more&&st.zoom<6){st.c={lat:+b.dataset.lat,lon:+b.dataset.lon};st.zoom=Math.min(st.zoom*2.5,6);goView()}else if(b.dataset.sid)openS(b.dataset.sid);else openP(b.dataset.id)});
 
 /* ---------- list ---------- */
 function avgOf(list,type){const l=list.filter(p=>p.type===type);return l.length?l.reduce((a,p)=>a+Number(p.tarif),0)/l.length:null}
@@ -710,13 +725,37 @@ function secteur(){
  const f=n=>String(n).replace('.',',');const cmp=e[2]<OD.tx-3?'moins que':e[2]>OD.tx+3?'plus que':'comme';
  return `<div class="od"><b>Votre secteur : ${esc(e[0])}</b><p><strong>${e[1].toLocaleString('fr-FR')} places</strong> chez les assistantes maternelles, soit <strong>${e[2].toFixed(1).replace('.',',')} pour 100 enfants</strong> de moins de 3 ans (${cmp} la moyenne de l'Oise, ${f(OD.tx)}). Tarif moyen dans l'Oise : <strong>${eur(OD.y[OD.y.length-1][2])}</strong> net de l'heure par enfant.</p><span class="note">Chiffres officiels CAF 2024 et Urssaf-Pajemploi 2025</span></div>`;
 }
+const dist=x=>hc(x)<1?Math.max(100,Math.round(hc(x)*10)*100)+' m':hc(x).toFixed(1).replace('.',',')+' km';
+function structHTML(){
+ const l=structVis();if(!STRUCT.length||(st.typ&&!SK[st.typ]))return'';
+ const nC=l.filter(x=>x.k==='creche').length,nM=l.length-nC,show=sMore?l:l.slice(0,12);
+ return `<div class="sh"><b>${nC} crèche${nC>1?'s':''} et ${nM} MAM à moins de ${st.rad} km</b><span class="offi">Données officielles</span></div>
+ <p class="note" style="margin-bottom:10px">Structures réelles issues des registres publics (Sirene de l'Insee et registre des associations). Places et tarifs non connus : contactez la structure ou votre relais petite enfance.</p>`+
+ (l.length?show.map(x=>`<button class="card sc ${st.sel===x.id?'hot':''}" data-sid="${esc(x.id)}" data-id="${esc(x.id)}"><span class="av">${x.k==='mam'?'M':'C'}</span><span><span class="nm">${esc(x.n)}</span><span class="meta">${SK[x.k]}${x.t?' · '+esc(x.t):''} · ${esc(x.c)} · à ${dist(x)}${x.e?'':' (centre de la commune)'}</span></span></button>`).join('')+
+ (l.length>show.length?`<button class="btn sec" id="sMore" type="button">Voir les ${l.length-show.length} autres</button>`:'')
+ :`<div class="empty"><p>Aucune crèche ni MAM recensée dans ce rayon. Élargissez le rayon.</p></div>`);
+}
+function openS(id){
+ const x=STRUCT.find(s=>s.id===id);if(!x)return;
+ st.sel=id;lastFocus=document.activeElement;
+ for(const el of document.querySelectorAll('.pin,.card'))el.classList.toggle('hot',el.dataset.id===id);
+ drawer.innerHTML=`<div class="dh"><span class="av" style="background:var(--ok)">${x.k==='mam'?'M':'C'}</span><div><h2 id="dName" style="font-size:24px">${esc(x.n)}</h2><div class="meta">${SK[x.k]}${x.t?' · '+esc(x.t):''} · ${esc(x.c)} · ${hc(x).toFixed(1).replace('.',',')} km de chez vous</div><div style="margin-top:6px"><span class="offi" style="margin:0">Données officielles</span></div></div><button class="x" id="dx" aria-label="Fermer">×</button></div>
+ <div class="db">
+  <div><div class="sec-t">Adresse</div><p>${x.a?esc(x.a):'Adresse exacte non publiée. Commune : '+esc(x.c)+'.'}</p></div>
+  <div><div class="sec-t">Ce que l'on sait</div><p>${x.k==='mam'?'Maison d\'assistantes maternelles : 2 à 6 assistantes maternelles agréées accueillent les enfants ensemble dans un même local. Les parents emploient directement l\'une d\'elles.':'Établissement d\'accueil du jeune enfant (crèche, micro-crèche, multi-accueil ou halte-garderie).'} Les places disponibles, les horaires et les tarifs ne sont pas encore renseignés sur Petit Nid.</p></div>
+  <div><div class="sec-t">Comment les joindre</div><p>Contactez directement la structure, ou le relais petite enfance de votre commune qui tient la liste des places disponibles. Vous gérez cette structure ? Créez votre fiche sur Petit Nid pour afficher vos places.</p></div>
+  <div><div class="sec-t">Source</div><p class="note">${esc(x.src)}${x.u?` · <a href="${esc(x.u)}" target="_blank" rel="noopener">voir la fiche</a>`:''}${x.d?' · créée en '+esc(x.d):''}</p></div>
+ </div>`;
+ drawer.hidden=false;requestAnimationFrame(()=>{drawer.classList.add('on');scrim.classList.add('on')});
+ $('#dx').focus({preventScroll:true});$('#dx').onclick=closeP;
+}
 function drawList(vis){
  const s=[...vis].sort((a,b)=>st.sort==='prix'?a.tarif-b.tarif:st.sort==='places'?b.libres-a.libres:hc(a)-hc(b));
  const near=profiles.filter(p=>onMap(p)&&hc(p)<=st.rad);
  const am=avgOf(near,'am'),gd=avgOf(near,'gd'),free=near.reduce((a,p)=>a+(p.libres>0?Number(p.libres):0),0);
- $('#list').innerHTML=`<div class="lhead"><b>${s.length} profil${s.length>1?'s':''} à moins de ${st.rad} km de ${st.pt.t==='municipality'?esc(st.pt.s):'chez vous'}</b>
+ $('#list').innerHTML=(SK[st.typ]?'':`<div class="lhead"><b>${s.length} profil${s.length>1?'s':''} à moins de ${st.rad} km de ${st.pt.t==='municipality'?esc(st.pt.s):'chez vous'}</b>
  <label class="note">Trier <select id="sort"><option value="dist">par distance</option><option value="prix">par prix</option><option value="places">par places libres</option></select></label></div>
- <div class="avg"><div><strong>${am?eur(am):'–'}</strong><span>moyenne assistante maternelle</span></div><div><strong>${gd?eur(gd):'–'}</strong><span>moyenne garde à domicile</span></div><div><strong>${free}</strong><span>places libres dans le rayon</span></div></div>`+secteur()+
+ <div class="avg"><div><strong>${am?eur(am):'–'}</strong><span>moyenne assistante maternelle</span></div><div><strong>${gd?eur(gd):'–'}</strong><span>moyenne garde à domicile</span></div><div><strong>${free}</strong><span>places libres dans le rayon</span></div></div>`)+secteur()+
  (s.length?s.map(p=>`<button class="card ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}">
   <span class="av" style="background:${col(p)}">${ini(p.prenom)}</span>
   <span><span class="nm">${esc(p.prenom)} ${badge(p)}</span>
@@ -724,12 +763,14 @@ function drawList(vis){
    <span class="row2"><span>${dots(p)} ${places(p)}</span>${wk(p)}</span>
    <span class="meta" style="display:block;margin-top:6px;font-size:13px">Disponibilités mises à jour ${majT(p)}</span></span>
   <span class="price"><b>${eur(p.tarif)}</b><span>${unit(p)}</span></span></button>`).join('')
- :`<div class="empty"><p>Aucun profil ne correspond. Élargissez le rayon ou retirez un filtre.</p><button class="btn" id="clr" style="margin-top:12px">Retirer les filtres</button></div>`)+
+ :SK[st.typ]?'':`<div class="empty"><p>Aucun profil ne correspond. Élargissez le rayon ou retirez un filtre.</p><button class="btn" id="clr" style="margin-top:12px">Retirer les filtres</button></div>`)+
+ structHTML()+
  (live&&!profiles.length?`<div class="empty"><p>Aucune nounou inscrite pour l'instant.</p><button class="btn dark" id="seed" style="margin-top:12px">Charger les 24 profils de démonstration</button></div>`:'');
- $('#sort').value=st.sort;
+ if($('#sort'))$('#sort').value=st.sort;
 }
 $('#list').addEventListener('click',e=>{
- const c=e.target.closest('.card');if(c)return openP(c.dataset.id);
+ const c=e.target.closest('.card');if(c)return c.dataset.sid?openS(c.dataset.sid):openP(c.dataset.id);
+ if(e.target.id==='sMore'){sMore=true;drawList(visible());return}
  if(e.target.id==='clr'){st.f.clear();st.typ='';$('#typ').value='';save();drawChips();refresh()}
  if(e.target.id==='seed')seed();
 });
