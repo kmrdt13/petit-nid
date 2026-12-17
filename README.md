@@ -15,7 +15,9 @@ Les chiffres de secteur et de tarifs (page Tarifs, encadré « Votre secteur »)
 `public/structures.json` liste des structures réelles de l'Oise, chargées par la page à part des profils de nounous (fictifs pour l'instant). Elles s'affichent sur la carte (pastilles « C » et « M »), dans une liste « Données officielles » et dans le filtre Type. Chaque fiche cite sa source.
 
 - MAM : répertoire national des associations (RNA), associations actives de l'Oise dont l'objet est une maison d'assistants maternels. Position : centre de la commune, sauf adresse publiée.
-- Crèches : base Sirene de l'Insee, établissements actifs de l'Oise, activité 88.91A « accueil de jeunes enfants », diffusibles (à venir).
+- Crèches : base Sirene de l'Insee via l'API Recherche d'entreprises (recherche-entreprises.api.gouv.fr), établissements actifs et diffusibles de l'Oise, activité 88.91A « accueil de jeunes enfants ». Sont écartés : relais, centres sociaux, entreprises de garde à domicile, entrepreneurs individuels sans enseigne et adresses de domiciliation chez un particulier.
+- Limite : les crèches gérées directement par une mairie n'ont souvent pas de SIRET propre en 88.91A et peuvent manquer.
+- Mise à jour : `python3 data/construire_structures.py public/structures.json` (après avoir récupéré les données, voir le script).
 - Licence Ouverte 2.0. Aucune donnée de particulier : seulement des structures.
 
 ## Fichiers du site
