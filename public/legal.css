@@ -1,33 +1,38 @@
 @font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/figtree-latin.woff2) format('woff2')}
-/* Styles communs des pages légales (mentions, confidentialité, CGU, cookies) */
+/* Styles communs des pages légales (mentions, confidentialité, CGU, cookies) : palette « Sauge et terracotta » */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#13122b);--ink:light-dark(#1b1a33,#f2f1ff);--mute:light-dark(#5d5b7a,#b3b0d6);
---brand:#2a2470;--brand2:light-dark(#ecebff,#221f4d);--line:light-dark(#e3e1f2,#2e2b5c);--acc:#ff6a4d}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
-header{background:var(--brand);color:#fff;padding:12px max(5vw,16px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none}
-.logo svg{width:32px;height:32px}
-.back{color:#dcdaff;font-weight:600;font-size:15px;text-decoration:none;padding:8px 14px;border-radius:999px}
-.back:hover{background:#ffffff1a;color:#fff}
-main{max-width:780px;margin:0 auto;padding:40px max(5vw,16px) 64px}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
-h2{font-size:22px;line-height:1.2;margin:40px 0 10px;font-weight:800}
-h3{font-size:17px;margin:24px 0 6px}
+--bg:light-dark(#fbfaf6,#111613);--surface:light-dark(#ffffff,#171e1a);--soft:light-dark(#f2f4ee,#1b231f);--ink:light-dark(#1b2420,#eef2ee);--mute:light-dark(#5b6660,#a6b2aa);
+--line:light-dark(#e4e6df,#2a352f);--brand:#1f4d3a;--brand-t:light-dark(#1f4d3a,#9fd1b4);--acc:#c8553d;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-t);text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px;border-radius:6px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+header .wrap{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.logo .eg{fill:var(--brand-t)}
+.back{color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;padding:8px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.back:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
+main{max-width:760px;margin:0 auto;padding:56px max(5vw,16px) 80px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06;margin:0 0 10px;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:23px;line-height:1.2;margin:48px 0 12px;font-weight:800;letter-spacing:-.015em}
+h3{font-size:17.5px;margin:28px 0 6px;letter-spacing:-.01em}
 p,ul,ol,table{margin:0 0 14px}
 li{margin-bottom:6px}
-.maj{color:var(--mute);font-size:14px;margin-bottom:28px}
-.box{background:var(--brand2);border-radius:14px;padding:16px 18px;margin:20px 0}
+.maj{color:var(--mute);font-size:14px;margin-bottom:32px}
+.box{background:var(--soft);border-radius:16px;padding:18px 20px;margin:22px 0}
 .box p:last-child,.box ul:last-child{margin-bottom:0}
 mark.todo{background:#ffe08a;color:#3a2a00;border-radius:4px;padding:0 4px;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
-th{font-weight:700}
-.toc{border-left:3px solid var(--acc);padding-left:16px}
-footer{background:var(--brand);color:#c9c6ff;font-size:14px;padding:24px max(5vw,16px)}
-footer .wrap{max-width:1240px;margin:0 auto;display:flex;gap:8px 20px;flex-wrap:wrap}
-footer a{color:#fff}
+th,td{text-align:left;vertical-align:top;padding:11px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700;font-size:13.5px;color:var(--mute)}
+.toc{background:var(--surface);border-radius:16px;padding:18px 22px 6px;box-shadow:0 0 0 1px var(--line)}
+.toc ol{padding-left:20px}
+.toc a{color:var(--ink);text-decoration:none}
+@media (hover:hover) and (pointer:fine){.toc a:hover{color:var(--brand-t);text-decoration:underline}}
+footer{background:light-dark(#14231c,#0c120f);color:#a9b8ae;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{max-width:1240px;margin:0 auto;display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center}
+footer a{color:#a9b8ae;text-decoration:none}
+@media (hover:hover) and (pointer:fine){footer a:hover{color:#fff}}
 @media (max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:2px 0}tr{border-bottom:1px solid var(--line);padding:10px 0}td:first-child{font-weight:700}}
