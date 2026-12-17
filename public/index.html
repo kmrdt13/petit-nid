@@ -250,8 +250,8 @@ button:active,.btn:active{transform:scale(.97)}
 .stats .src{margin-top:28px;font-size:13px;color:var(--on-brand-m);opacity:.85}
 .stats a.more{color:var(--on-brand);font-weight:700;text-underline-offset:4px}
 .how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
-.how3 div{counter-increment:s;padding-top:20px;border-top:2px solid var(--line)}
-.how3 div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:800;font-size:15px;margin-bottom:16px}
+.how3>div{counter-increment:s;padding-top:20px;border-top:2px solid var(--line)}
+.how3>div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:800;font-size:15px;margin-bottom:16px}
 .how3 b{display:block;font-size:19px;letter-spacing:-.012em;margin-bottom:6px}
 .how3 p{color:var(--mute)}
 .pro{background:var(--soft)}
@@ -751,6 +751,82 @@ html.lock{overflow:hidden}
 @media (hover:hover) and (pointer:fine){.in-skip:hover{background:#ffffff2e}}
 .in-skip:active{transform:scale(.97)}
 .in-skip:focus-visible{outline:2px solid #f3f6f1;outline-offset:2px}
+/* ---------- Identité visuelle : illustrations maison, icônes sur mesure, micro-animations ---------- */
+:root{--il-bg:light-dark(#edf1e9,#1b2520);--il-map:light-dark(#e1e9de,#24332b);--il-road:light-dark(#fbfaf6,#2f4037);--il-park:light-dark(#d3e0d0,#2a3c32);--il-paper:light-dark(#fff,#1f2a24);--il-ink:light-dark(#1f4d3a,#cfe5d7);--il-line:light-dark(#e3e8e0,#33433a);--il-pin:light-dark(#1f4d3a,#9fd1b4);--il-pin2:light-dark(#8fae9a,#5f8a72);--il-ver:light-dark(#2f7a55,#3f9a6c);--il-trail:light-dark(#c8553d,#e08a72);--il-spark:light-dark(#9fb7a6,#5f8a72);--il-win:#f3c9a6;--il-branch:light-dark(#8a6a4f,#6e5643);--il-leaf:light-dark(#9fb7a6,#4f7a62);--il-moon:light-dark(#f0d9b5,#f3e2c4)}
+.vhid{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.il{display:block;width:100%;height:auto;overflow:visible}
+/* icônes */
+.ico{flex:none}
+.fo .ico{width:18px;height:18px;margin-left:-3px;color:var(--brand-t)}
+.fo[aria-pressed=true] .ico{color:currentColor}
+.fo[disabled] .ico{opacity:.7}
+.chip svg.ico{display:block;width:16px;height:16px;margin-left:-2px}
+.tags i{display:inline-flex;align-items:center;gap:5px}
+.tags i .ico{width:14px;height:14px;margin-left:-1px;color:var(--brand-t);opacity:.85}
+.step .ic svg.ico{width:24px;height:24px}
+.hl svg.ico{width:28px;height:28px}
+/* trois étapes illustrées */
+.how3>div{counter-increment:s;padding-top:0;border-top:0;display:flex;flex-direction:column;align-items:flex-start}
+.how3>div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:800;font-size:14px;margin-bottom:12px}
+.how3 .ill{order:-1;width:100%;background:var(--surface);border-radius:22px;box-shadow:var(--sh1);padding:6px 10px;margin-bottom:22px}
+/* états vides */
+.empty .ill{width:min(300px,84%);margin:-8px auto 10px}
+.empty .ill svg{width:100%;height:auto;margin:0;color:inherit}
+.empty .ill .ilb{animation:ilbob 5s ease-in-out infinite}
+@keyframes ilbob{50%{transform:translateY(-4px)}}
+/* espace nounou */
+.ph-ill{display:none}
+@media (min-width:1180px){.ph-n .wrap{position:relative;padding-right:300px}.ph-ill{display:block;position:absolute;right:-8px;bottom:calc(-1 * clamp(22px,2.6vw,30px));width:290px;pointer-events:none}}
+/* cartes : légère élévation au survol */
+.cw{position:relative;transition:transform .28s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+ .cw:hover{transform:translateY(-2px)}
+ .cw:hover .card{box-shadow:0 0 0 1px var(--line2),0 2px 4px #1b24200a,0 14px 30px -12px #1b242040}
+ .cw:hover .card.hot{box-shadow:0 0 0 2px var(--brand-t),0 14px 30px -12px #1b242040}
+ .card.sc{transition:box-shadow .2s var(--ease),transform .28s var(--ease)}.card.sc:hover{transform:translateY(-2px)}
+ .nc{transition:transform .28s var(--ease),box-shadow .2s var(--ease)}.nc:hover{transform:translateY(-2px)}
+}
+.card:active{transform:scale(.99)}
+/* favori */
+.fav{position:absolute;left:22px;top:76px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--mute);display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent;transition:color .2s var(--ease),background-color .2s var(--ease),transform .16s var(--ease)}
+.fav svg,.favb svg{width:22px;height:22px;fill:transparent;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;overflow:visible;transition:fill .2s var(--ease),stroke .2s var(--ease)}
+.fav[aria-pressed=true],.favb[aria-pressed=true]{color:var(--acc)}
+.fav[aria-pressed=true] svg,.favb[aria-pressed=true] svg{fill:var(--acc)}
+@media (hover:hover) and (pointer:fine){.fav:hover{background:var(--soft);color:var(--acc)}}
+.fav:active{transform:scale(.88)}
+.fav::before{content:"";position:absolute;inset:5px;border-radius:50%;border:2px solid var(--acc);opacity:0;pointer-events:none}
+.fav::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;opacity:0;pointer-events:none;box-shadow:0 -18px var(--acc),15.6px -9px #e8a33a,15.6px 9px var(--acc),0 18px #e8a33a,-15.6px 9px var(--acc),-15.6px -9px #e8a33a}
+.fav.pop svg,.favb.pop svg{animation:hpop .5s cubic-bezier(.2,1.5,.35,1)}
+.fav.pop::before{animation:hring .55s var(--ease)}
+.fav.pop::after{animation:hdots .6s var(--ease) .04s}
+@keyframes hpop{0%{transform:scale(.55)}100%{transform:scale(1)}}
+@keyframes hring{0%{opacity:.6;transform:scale(.45)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes hdots{0%{opacity:1;transform:scale(.45)}70%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+.favs{margin-top:44px}
+.favs h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.favs h2 span{font-size:13px;font-weight:700;background:var(--acc-soft);color:var(--acc);border-radius:999px;padding:3px 10px;letter-spacing:0}
+.favs .cw{animation:pnfade .35s var(--ease) both}
+@keyframes pnfade{from{opacity:0;transform:translateY(6px)}}
+/* onglets : pastille qui glisse d'un onglet à l'autre, pages qui arrivent dans le sens de la navigation */
+@media (min-width:761px){nav.main{position:relative}}
+nav.main a{z-index:1}
+.tabind{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--soft2);pointer-events:none;opacity:0;transition:transform .34s var(--ease),width .34s var(--ease),height .34s var(--ease),opacity .2s var(--ease)}
+nav.main.ti a:not([data-v=nounou])[aria-current=page]{background:transparent}
+.view.on{animation:pnv .34s var(--ease)}
+@keyframes pnv{from{opacity:0;transform:translate3d(var(--vdx,0px),0,0)}}
+/* apparition douce au défilement */
+html.rvjs .rv{opacity:0;transform:translateY(14px)}
+html.rvjs .rv.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.kfig strong{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .tabind{border-radius:14px;background:color-mix(in srgb,var(--brand-t) 10%,transparent)}
+ .fav{left:16px;top:64px}
+ .how3 .ill{max-width:460px}
+}
+:root{--il-edge:light-dark(#cfd8cd,transparent)}
+.how3 .ill{background:var(--il-bg);box-shadow:none;--il-bg:light-dark(#eef2ea,#19221d)}
+.how3 .ill svg path[fill="var(--il-bg)"]{fill:light-dark(#e4ebe0,#1f2a24)}
+@media(max-width:760px){.pfact .favb,.pfact #pfShare{flex:none;width:52px;padding:0}.pfact #pfShare{font-size:0;gap:0}.pfact .favb .ft{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -919,9 +995,9 @@ I.addEventListener('click',skip);addEventListener('keydown',skip,true);addEventL
   <div class="wrap">
    <div class="sec-h"><div><span class="kick">Pour les parents</span><h2 id="howT">Trois étapes pour trouver la bonne personne.</h2></div></div>
    <div class="how3">
-    <div><b>Cherchez autour de chez vous</b><p>Votre adresse et un rayon suffisent. La carte montre les nounous avec leur tarif, les crèches et les MAM du secteur.</p></div>
-    <div><b>Comparez ce qui compte</b><p>Prix à l'heure, places libres, jours et horaires d'accueil, vérifications. Tout est sur la fiche, avant le premier message.</p></div>
-    <div><b>Envoyez une demande</b><p>La nounou répond depuis son espace. Vos coordonnées ne sont partagées qu'une fois la demande acceptée.</p></div>
+    <div><div class="ill" data-ill="search"></div><b>Cherchez autour de chez vous</b><p>Votre adresse et un rayon suffisent. La carte montre les nounous avec leur tarif, les crèches et les MAM du secteur.</p></div>
+    <div><div class="ill" data-ill="compare"></div><b>Comparez ce qui compte</b><p>Prix à l'heure, places libres, jours et horaires d'accueil, vérifications. Tout est sur la fiche, avant le premier message.</p></div>
+    <div><div class="ill" data-ill="send"></div><b>Envoyez une demande</b><p>La nounou répond depuis son espace. Vos coordonnées ne sont partagées qu'une fois la demande acceptée.</p></div>
    </div>
   </div>
  </section>
@@ -1005,14 +1081,15 @@ I.addEventListener('click',skip);addEventListener('keydown',skip,true);addEventL
 
 <!-- DEMANDES -->
 <section class="view" id="v-demandes">
- <div class="ph"><div class="wrap"><h1>Mes demandes</h1><p>Les demandes envoyées depuis ce navigateur, avec la réponse de la nounou dès qu'elle arrive.</p></div></div>
+ <div class="ph"><div class="wrap"><h1>Mes demandes</h1><p>Les demandes envoyées depuis ce navigateur, la réponse de la nounou dès qu'elle arrive, et les nounous gardées en favori.</p></div></div>
  <div class="band"><div class="wrap" id="myReq" style="max-width:820px"></div></div>
 </section>
 
 <!-- NOUNOU -->
 <section class="view" id="v-nounou">
- <div class="ph">
+ <div class="ph ph-n">
   <div class="wrap">
+   <div class="ph-ill" data-ill="nounou" aria-hidden="true"></div>
    <h1>Espace nounou : vos places, vos horaires, votre tarif.</h1>
    <p>Les parents voient chaque changement tout de suite sur la carte. Votre adresse exacte n'est jamais affichée.</p>
    <div class="who"><label for="me">Je suis</label><select id="me" title="Version de test : pas encore de connexion, on choisit son profil dans la liste"></select><button class="btn" id="newMe" type="button" style="min-height:44px;padding:10px 18px">Créer un nouveau profil</button><span class="note" style="color:var(--on-brand-m)">Version de test : on choisit son profil dans la liste.</span></div>
@@ -1114,6 +1191,157 @@ const eur=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFr
 const fh=h=>{h=Number(h);return Math.floor(h)+'h'+(h%1?'30':'')};
 const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
+/* Illustrations maison Petit Nid : même trait que la cigogne du logo et de l'intro */
+const ILL=(()=>{
+let U=0;const SP='M0-6C.6-1.2 1.2-.6 6 0 1.2.6.6 1.2 0 6-.6 1.2-1.2.6-6 0-1.2-.6-.6-1.2 0-6z';
+const sp=(x,y,s,c)=>`<path d="${SP}" transform="translate(${x} ${y}) scale(${s})" fill="${c}"/>`;
+/* cigogne en vol, pointe du bec en (0,0), repère de l'intro */
+const FLY=`<g class="ilw" transform="rotate(-14 -100 -18) scale(1 .9)"><g transform="translate(14 0) scale(.92 .9)"><path d="M-120-18C-127-40-134-62-142-86l7 2 1-8 7 5 3-9 6 7 4-9 5 8 4-8 3 10C-100-60-90-38-84-18z" fill="#0d1612"/></g></g>
+<path d="M-122-5l-48 5M-118-3l-47 9" stroke="#e08a72" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M-134-14l-17 1 2 7 15 1z" fill="#eef1ec"/>
+<g fill="none" stroke="var(--il-edge)" stroke-linejoin="round"><path d="M-135-13c13-13 51-16 70-9 8 3 9 10 3 14-16 9-55 10-73 2-3-2-3-5 0-7z" stroke-width="3"/><path d="M-68-17c12-4 24-6 38-4" stroke-width="13" stroke-linecap="round"/><circle cx="-27" cy="-21" r="7.6" stroke-width="3"/></g><path d="M-135-13c13-13 51-16 70-9 8 3 9 10 3 14-16 9-55 10-73 2-3-2-3-5 0-7z" fill="#f7f8f4"/>
+<path d="M-131-6c18 6 50 6 67-3-4 6-12 9-22 10-17 1-35 0-45-7z" fill="#dfe6de"/>
+<path d="M-68-17c12-4 24-6 38-4" fill="none" stroke="#f7f8f4" stroke-width="10" stroke-linecap="round"/>
+<circle cx="-27" cy="-21" r="7.6" fill="#f7f8f4"/>
+<path d="M-22-25.5L0-1l-1.6 2.2-22.8-17.6z" fill="#c8553d"/><path d="M-23.5-17.8L-1.6 1.2-.6 0-23-19.6z" fill="#a8452f"/>
+<circle cx="-25" cy="-23" r="1.5" fill="#16201b"/>
+<g class="ilw" transform="rotate(-12 -102 -17) scale(1 .9)"><path d="M-120-18C-127-40-134-62-142-86l7 2 1-8 7 5 3-9 6 7 4-9 5 8 4-8 3 10C-100-60-90-38-84-18z" fill="#16201b"/><path d="M-106-18c-3-17-6-34-9-50 6 3 12 12 17 26 3 8 6 16 8 24z" fill="#f7f8f4"/><path d="M-122-16c3-9 32-12 39-1z" fill="#f7f8f4"/></g>`;
+const fly=(x,y,s,load="",flip)=>`<g class="ilb"><g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${FLY}${load}</g></g>`;
+/* charges suspendues au bec */
+const ENV=`<path d="M0 0v6" stroke="#c9bfae" stroke-width="1.6" stroke-linecap="round"/><g transform="rotate(8)"><rect x="-17" y="6" width="34" height="24" rx="3.5" fill="#f5eee2"/><path d="M-17 9.5 0 21l17-11.5" fill="none" stroke="#e3d5bf" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 14.6c-1.8-2.6-5.4-1.4-5.4 1.2 0 2.6 3.6 4.6 5.4 6 1.8-1.4 5.4-3.4 5.4-6 0-2.6-3.6-3.8-5.4-1.2z" fill="#c8553d"/></g>`;
+const BDL=`<g transform="translate(0 -1) scale(.62)"><path d="M0 5C-15 6-23 20-22 33c1 11 10 16 22 16s21-5 22-16C23 20 15 6 0 5z" fill="#f5eee2"/><path d="M-22 31c1 10 9 18 22 18s21-8 22-18c-5 6-13 9-22 9s-17-3-22-9z" fill="#e9dfcf"/><path d="M-20.5 38.5C-10 43 10 43 20.5 38.5" fill="none" stroke="#c8553d" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><circle cx="0" cy="24" r="11.5" fill="#e6d9c5"/><circle cx="0" cy="24.6" r="8.6" fill="#f3c9a6"/><path d="M-5 24.2q1.6 1.6 3.2 0M1.8 24.2q1.6 1.6 3.2 0" fill="none" stroke="#5b3a2e" stroke-width="1.25" stroke-linecap="round"/><circle cx="-5.2" cy="27.6" r="1.8" fill="#e58f76" opacity=".55"/><circle cx="5.2" cy="27.6" r="1.8" fill="#e58f76" opacity=".55"/><path d="M0 4C-6-3-12 0-9.5 5.5-7 7-3 6 0 4zM0 4C6-3 12 0 9.5 5.5 7 7 3 6 0 4z" fill="#c8553d"/><circle cx="0" cy="4" r="3" fill="#a8452f"/></g>`;
+/* nid tressé (repère : centre du bord en 0,0, largeur ~ 2w) */
+const nest=(x,y,w=40)=>`<g transform="translate(${x} ${y}) scale(${w/16})"><path d="M-16 0c4 9 28 9 32 0C6 3-6 3-16 0z" fill="#b84d36"/><path d="M-11 3.6c6 1.6 16 1.6 22 0M-8 6c5 .8 11 .8 16 0" fill="none" stroke="#9e3f2b" stroke-width=".7" stroke-linecap="round"/><path d="M-16 0c4 9 28 9 32 0" fill="none" stroke="#c8553d" stroke-width="4" stroke-linecap="round"/><path d="M-15-.6l-2.6-2.2M15-.6l2.8-2.4M13.6 1l3.4.4M-13 2.4l-3.6.8" stroke="#c8553d" stroke-width="1.4" stroke-linecap="round"/></g>`;
+/* cigogne posée dans le nid (tête, cou, dos) */
+const sit=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 2c-2-6 2-12 10-14 10-3 24-2 30 2 5 3 5 9 2 12z" fill="#f7f8f4"/><path d="M-32 0c-4-2-9-2-12 0 4-6 12-11 22-10z" fill="#16201b"/><path d="M-26-6c8-5 20-6 30-3-6 4-18 6-30 3z" fill="#16201b" opacity=".92"/><path d="M8-6C14-12 14-22 10-30c-3-6-1-12 5-13" fill="none" stroke="#f7f8f4" stroke-width="8" stroke-linecap="round"/><circle cx="17" cy="-43" r="6.6" fill="#f7f8f4"/><path d="M21-46.5 44-33l-1 2-23.4-10z" fill="#c8553d"/><path d="M20.4-41 43-31l.6-1.2L21-42.6z" fill="#a8452f"/><circle cx="18.6" cy="-45" r="1.3" fill="#16201b"/></g>`;
+const pin=(x,y,c='var(--il-pin)',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0c-5-6-9-9.6-9-14.6a9 9 0 0 1 18 0C9-9.6 5-6 0 0z" fill="${c}"/><circle cx="0" cy="-14.6" r="3.4" fill="var(--il-paper)"/></g>`;
+const trail=(d)=>`<path d="${d}" fill="none" stroke="var(--il-trail)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/>`;
+const blob=(cx,cy,rx,ry)=>`<path transform="translate(${cx} ${cy}) scale(${rx*.88/100} ${ry*.94/100})" d="M-6-98C40-104 88-82 98-36 108 10 88 64 42 88-4 112-64 100-92 62-118 26-104-30-74-62-56-82-34-95-6-98z" fill="var(--il-bg)"/>`;
+const mapTile=(x,y,w,h)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="var(--il-map)"/><clipPath id="mc#ID#${x}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/></clipPath><g clip-path="url(#mc#ID#${x})" fill="none" stroke="var(--il-road)" stroke-linecap="round"><path d="M${x-10} ${y+h*.72}C${x+w*.3} ${y+h*.55} ${x+w*.55} ${y+h*.95} ${x+w+10} ${y+h*.62}" stroke-width="9"/><path d="M${x+w*.34} ${y-10}C${x+w*.4} ${y+h*.4} ${x+w*.28} ${y+h*.7} ${x+w*.36} ${y+h+10}" stroke-width="6"/><path d="M${x+w*.7} ${y-10}L${x+w*.62} ${y+h+10}" stroke-width="4"/><path d="M${x-10} ${y+h*.26}L${x+w+10} ${y+h*.34}" stroke-width="3.5"/></g><g clip-path="url(#mc#ID#${x})" fill="var(--il-park)"><circle cx="${x+w*.86}" cy="${y+h*.14}" r="${h*.22}"/><circle cx="${x+w*.08}" cy="${y+h*.98}" r="${h*.2}"/></g></g>`;
+const home=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="15" fill="#c8553d"/><circle r="15" fill="none" stroke="var(--il-paper)" stroke-width="3"/><path d="M-6.4 1.6 0-3.8l6.4 5.4V7h-12.8z" fill="#fff"/></g>`;
+const price=(x,y,t)=>`<g transform="translate(${x} ${y})"><rect x="-23" y="-12" width="46" height="24" rx="12" fill="var(--il-paper)" filter="url(#ilsh#ID#)"/><text x="0" y="4.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--il-ink)" font-family="Figtree,system-ui,sans-serif">${t}</text></g>`;
+const SH='<defs><filter id="ilsh#ID#" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#1b2420" flood-opacity=".16"/></filter></defs>';
+const card=(x,y,r,av,acc)=>`<g transform="translate(${x} ${y}) rotate(${r})" filter="url(#ilsh#ID#)"><rect x="-62" y="-40" width="124" height="80" rx="14" fill="var(--il-paper)"/><circle cx="-38" cy="-14" r="12" fill="${av}"/><rect x="-20" y="-22" width="44" height="7" rx="3.5" fill="var(--il-ink)" opacity=".85"/><rect x="-20" y="-10" width="30" height="5" rx="2.5" fill="var(--il-line)"/><rect x="-50" y="8" width="60" height="5" rx="2.5" fill="var(--il-line)"/><rect x="-50" y="19" width="42" height="5" rx="2.5" fill="var(--il-line)"/><rect x="18" y="10" width="34" height="18" rx="9" fill="${acc}"/></g>`;
+const S={
+search:()=>`<svg viewBox="0 0 320 200">${SH}${blob(160,108,150,86)}${mapTile(46,38,228,144)}<circle cx="150" cy="114" r="52" fill="#c8553d" fill-opacity=".08" stroke="#c8553d" stroke-width="2" stroke-dasharray="5 6"/>${pin(112,92)}${pin(196,98)}${pin(176,154,'var(--il-pin)',.85)}${pin(238,66,'var(--il-pin2)',.75)}${home(150,114)}${price(196,64,'4,10 €')}${sp(70,30,1.1,'#c8553d')}${sp(286,166,.8,'var(--il-spark)')}</svg>`,
+compare:()=>`<svg viewBox="0 0 320 200">${SH}${blob(160,108,150,86)}${card(128,86,-7,'#9fb7a6','var(--il-line)')}${card(188,118,4,'#c8553d','var(--il-ink)')}<g transform="translate(236 70)"><circle r="17" fill="var(--il-ver)"/><path d="M-7 0l4.6 4.6L7.6-5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#e8a33a">${[0,1,2,3,4].map(i=>`<path d="M${150+i*13} 150l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>`).join('')}</g>${sp(64,48,1,'var(--il-spark)')}${sp(272,168,.9,'#c8553d')}</svg>`,
+send:()=>`<svg viewBox="0 0 320 200">${SH}${blob(160,108,150,86)}${trail('M18 150C60 140 80 112 104 104')}<g transform="translate(234 168)"><path d="M-34 0v-34l34-24 34 24V0z" fill="var(--il-paper)" filter="url(#ilsh#ID#)"/><path d="M-40-30 0-60l40 30" fill="none" stroke="#c8553d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="-9" y="-22" width="18" height="22" rx="3" fill="var(--il-pin)"/><rect x="12" y="-30" width="12" height="11" rx="2" fill="var(--il-win)"/></g>${fly(214,86,.84,ENV)}${sp(286,36,1.1,'#c8553d')}${sp(48,56,.8,'var(--il-spark)')}</svg>`,
+nounou:()=>`<svg viewBox="0 0 320 200"><g transform="translate(180 186)"><path d="M-70 0v-70l70-46 70 46V0z" fill="#f7f8f4"/><path d="M-82-62 0-122l82 60" fill="none" stroke="#c8553d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="32" y="-124" width="20" height="40" fill="#e9dfcf"/><rect x="-16" y="-44" width="32" height="44" rx="5" fill="#2a6b51"/><circle cx="9" cy="-22" r="2.2" fill="#f3c9a6"/><rect x="-54" y="-58" width="26" height="22" rx="4" fill="#f3c9a6"/><rect x="28" y="-58" width="26" height="22" rx="4" fill="#f3c9a6"/><path d="M-41-58v22M-54-47h26M41-58v22M28-47h26" stroke="#f7f8f4" stroke-width="2.4"/></g>${nest(222,62,26)}${sit(214,62,.62)}<g transform="translate(70 128)"><rect x="-44" y="-36" width="88" height="72" rx="12" fill="#f7f8f4"/><rect x="-44" y="-36" width="88" height="18" rx="12" fill="#c8553d"/><rect x="-44" y="-26" width="88" height="8" fill="#c8553d"/><g fill="#1f4d3a">${[0,1,2,3].map(i=>`<circle cx="${-24+i*16}" cy="2" r="5.5" ${i>1?'fill="none" stroke="#9fb7a6" stroke-width="2"':''}/>`).join('')}</g><rect x="-30" y="16" width="44" height="6" rx="3" fill="#cfd8cf"/></g>${sp(110,34,1.2,'#f0a58f')}${sp(300,120,.9,'#f3f6f1')}${sp(40,60,.7,'#f3f6f1')}</svg>`,
+empty:()=>`<svg viewBox="0 0 320 200">${SH}${blob(160,112,150,84)}${mapTile(58,58,204,124)}<circle cx="160" cy="120" r="34" fill="#c8553d" fill-opacity=".07" stroke="#c8553d" stroke-width="2" stroke-dasharray="5 6"/><g fill="none" stroke="#c8553d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".7"><path d="M202 120h22M218 114l6 6-6 6M118 120H96M102 114l-6 6 6 6"/></g>${home(160,120)}${pin(240,170,'var(--il-pin2)',.7)}${pin(84,92,'var(--il-pin2)',.7)}${fly(184,70,.52,'',false)}${sp(286,52,1,'#c8553d')}${sp(44,168,.8,'var(--il-spark)')}</svg>`,
+mail:()=>`<svg viewBox="0 0 320 200">${blob(160,112,150,84)}<path d="M30 172c40-10 96-13 150-7" fill="none" stroke="var(--il-branch)" stroke-width="7" stroke-linecap="round"/><path d="M62 168c-6-10-18-14-28-12 6 8 16 12 28 12zM150 166c4-12 14-18 26-18-4 10-14 16-26 18z" fill="var(--il-leaf)"/>${nest(108,154,48)}${trail('M160 108C150 120 142 130 134 138')}${fly(172,80,.68,ENV,true)}${sp(58,62,1.1,'#c8553d')}${sp(292,160,.8,'var(--il-spark)')}${sp(120,96,.6,'var(--il-spark)')}</svg>`,
+lost:(dark)=>`<svg viewBox="0 0 320 200">${dark?'':blob(160,112,150,84)}<path d="M262 26a24 24 0 1 0 22 34 19 19 0 1 1-22-34z" fill="${dark?'#f3e9d6':'var(--il-moon)'}"/><path d="M-4 182C60 168 140 160 230 170" fill="none" stroke="${dark?'#163a2b':'var(--il-branch)'}" stroke-width="9" stroke-linecap="round"/><path d="M196 166c8-12 22-16 34-12-8 10-20 14-34 12zM60 172c-8-10-22-12-32-8 8 8 20 10 32 8z" fill="${dark?'#2f6b52':'var(--il-leaf)'}"/>${nest(126,158,56)}<g class="ilf"><g transform="translate(184 120) rotate(-28)"><path d="M0-14C6-8 6 6 0 14-6 6-6-8 0-14z" fill="#f7f8f4"/><path d="M0-12V16" stroke="#dfe6de" stroke-width="1.2"/></g></g>${trail('M136 138C122 118 130 96 148 82')}${fly(84,62,.42,'',true)}${sp(40,36,1,'#f0a58f')}${sp(300,128,.8,dark?'#f3f6f1':'var(--il-spark)')}${sp(180,40,.6,dark?'#f3f6f1':'var(--il-spark)')}</svg>`
+};
+return(k,a)=>{const u='i'+(++U);return S[k](a).replace(/#ID#/g,u).replace('<svg ','<svg class="il" aria-hidden="true" focusable="false" ')};
+})();
+/* Icônes sur mesure Petit Nid : grille 24, trait 1,8 arrondi, aplat doux en ton sur ton */
+const ICO=(()=>{
+const D='fill="currentColor" fill-opacity=".16" stroke="none"';
+const L='fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+const I={
+ver:`<path ${D} d="M12 3.2l7 2.8v5.2c0 4.3-2.9 7.9-7 9.6-4.1-1.7-7-5.3-7-9.6V6z"/><path ${L} d="M12 3.2l7 2.8v5.2c0 4.3-2.9 7.9-7 9.6-4.1-1.7-7-5.3-7-9.6V6zM9 12l2.1 2.1L15.2 10"/>`,
+door:`<path ${D} d="M6 20.5V4.5l8-1.5v19z"/><path ${L} d="M4 20.5h16M14 3v19l-8-1.5v-16zM14 4.5h4v16M11.2 12.4v.2"/>`,
+cal:`<rect ${D} x="4" y="5.5" width="16" height="15" rx="3"/><path ${L} d="M7 3.5v3M17 3.5v3M4 10h16"/><rect ${L} x="4" y="5.5" width="16" height="15" rx="3"/><path ${L} d="M9.4 15.4l1.8 1.8 3.6-3.6"/>`,
+bottle:`<path ${D} d="M8 10.5c0-1.4.8-2.3 1.6-2.6h4.8c.8.3 1.6 1.2 1.6 2.6V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path ${L} d="M8 10.5c0-1.4.8-2.3 1.6-2.6h4.8c.8.3 1.6 1.2 1.6 2.6V19a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM9.6 7.9V6.4h4.8v1.5M10.6 6.4c0-2 .5-3.4 1.4-3.4s1.4 1.4 1.4 3.4M8 13h3M8 16h3"/>`,
+blocks:`<rect ${D} x="3.5" y="12" width="8" height="8" rx="1.6"/><path ${L} d="M3.5 13.6c0-.9.7-1.6 1.6-1.6h4.8c.9 0 1.6.7 1.6 1.6v4.8c0 .9-.7 1.6-1.6 1.6H5.1c-.9 0-1.6-.7-1.6-1.6zM12.5 13.6c0-.9.7-1.6 1.6-1.6h4.8c.9 0 1.6.7 1.6 1.6v4.8c0 .9-.7 1.6-1.6 1.6h-4.8c-.9 0-1.6-.7-1.6-1.6zM12 3.4l4.4 4.4-4.4 4.4-4.4-4.4z"/>`,
+bag:`<path ${D} d="M6 9.5a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path ${L} d="M6 9.5a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM9.5 5.6V4.5a2.5 2.5 0 0 1 5 0v1.1M9 14h6v3.5H9zM6 12.5h12"/>`,
+sunrise:`<path ${D} d="M6.5 17a5.5 5.5 0 0 1 11 0z"/><path ${L} d="M6.5 17a5.5 5.5 0 0 1 11 0M3 17h18M6 20.5h12M12 3.5v3M4.6 8.6l1.9 1.9M19.4 8.6l-1.9 1.9"/>`,
+moon:`<path ${D} d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.3 6.3 0 0 0 10.1 10.1z"/><path ${L} d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.3 6.3 0 0 0 10.1 10.1z"/><path fill="currentColor" d="M16.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>`,
+sat:`<rect ${L} x="4" y="5.5" width="16" height="15" rx="3"/><path ${L} d="M7 3.5v3M17 3.5v3M4 10h16"/><rect fill="currentColor" x="12.6" y="13" width="3.4" height="3.4" rx=".9"/><path fill="currentColor" fill-opacity=".3" d="M7.4 13.9h2.6v1.6H7.4z"/>`,
+sun:`<rect ${L} x="4" y="5.5" width="16" height="15" rx="3"/><path ${L} d="M7 3.5v3M17 3.5v3M4 10h16"/><path fill="currentColor" fill-opacity=".3" d="M7.4 13.9h2.6v1.6H7.4zM12 13.9h2.6v1.6H12z"/><circle fill="currentColor" cx="17.6" cy="16.6" r="1.6"/>`,
+wed:`<rect ${L} x="4" y="5.5" width="16" height="15" rx="3"/><path ${L} d="M7 3.5v3M17 3.5v3M4 10h16"/><rect fill="currentColor" x="10.3" y="13" width="3.4" height="3.4" rx=".9"/>`,
+school:`<path ${D} d="M5 10.5h14V20H5z"/><path ${L} d="M3 20.5h18M5 20.5v-10M19 20.5v-10M3.5 11 12 5.5l8.5 5.5M10 20.5v-4.2a2 2 0 0 1 4 0v4.2M12 5.5V2.8h3"/>`,
+meal:`<path ${D} d="M3.5 12h17a8.5 8.5 0 0 1-17 0z"/><path ${L} d="M3.5 12h17a8.5 8.5 0 0 1-17 0zM9 8.5c-.8-1 .8-2 0-3.4M12.5 8.5c-.8-1 .8-2 0-3.4M16 8.5c-.8-1 .8-2 0-3.4"/>`,
+box:`<path ${D} d="M4 10h16v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18z"/><path ${L} d="M4 10h16v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18zM3 10h18M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10M10.5 14h3"/>`,
+house:`<path ${D} d="M5 10.5 12 4.6l7 5.9V20H5z"/><path ${L} d="M3 12l9-7.6 9 7.6M5 10.4V20h14v-9.6M10 20v-5h4v5M16 6.6V4.5h2v3.8"/>`,
+flat:`<path ${D} d="M5 3.5h9v17H5z"/><path ${L} d="M5 20.5v-17h9v17M14 9.5h5v11M3 20.5h18M8 7h3M8 10.5h3M8 14h3M16.5 13h0M16.5 16.5h0"/>`,
+tree:`<path ${D} d="M12 3a6 6 0 0 1 5.6 8.2A4.5 4.5 0 0 1 15 19H9a4.5 4.5 0 0 1-2.6-7.8A6 6 0 0 1 12 3z"/><path ${L} d="M12 3a6 6 0 0 1 5.6 8.2A4.5 4.5 0 0 1 15 19H9a4.5 4.5 0 0 1-2.6-7.8A6 6 0 0 1 12 3zM12 21v-8.5M12 15.5l-2.6-2.4M12 13.5l2.4-2.2"/>`,
+nopaw:`<path ${D} d="M8 17c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.8-1.4 2.8-4 2.8s-4-1-4-2.8z"/><g fill="currentColor"><ellipse cx="6.3" cy="10.6" rx="1.6" ry="2"/><ellipse cx="9.6" cy="6.6" rx="1.6" ry="2.1"/><ellipse cx="14.4" cy="6.6" rx="1.6" ry="2.1"/><ellipse cx="17.7" cy="10.6" rx="1.6" ry="2"/></g><path ${L} d="M8 17c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.8-1.4 2.8-4 2.8s-4-1-4-2.8zM3.5 3.5l17 17"/>`,
+nosmoke:`<rect ${D} x="3" y="13" width="15" height="4" rx="1"/><path ${L} d="M3.5 13h14.5v4H3.5zM20.5 13v4M17.5 9.5c0-1.6-1.6-1.6-1.6-3.2s1.2-1.8 1.2-2.8M3.5 3.5l17 17"/>`,
+medal:`<circle ${D} cx="12" cy="14.5" r="5.5"/><path ${L} d="M8.4 10.3 5.5 3.5h4.2L12 8.6l2.3-5.1h4.2l-2.9 6.8"/><circle ${L} cx="12" cy="14.5" r="5.5"/><path fill="currentColor" d="M12 11.9l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.3z"/>`,
+lang:`<path ${D} d="M4 5.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 15.3V12.5A2 2 0 0 1 4 10.5z"/><path ${L} d="M4 5.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 15.3V12.5A2 2 0 0 1 4 10.5zM16.5 9H18a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2.8L14.5 18H12a2 2 0 0 1-2-2v-1"/><path ${L} d="M7.5 7h5M7.5 9.4h3"/>`,
+clock:`<circle ${D} cx="12" cy="12" r="8.5"/><circle ${L} cx="12" cy="12" r="8.5"/><path ${L} d="M12 7.5V12l3 2"/>`,
+pin:`<path ${D} d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><path ${L} d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle ${L} cx="12" cy="9.5" r="2.5"/>`,
+star:`<path ${D} d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/><path ${L} d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>`,
+paw:`<path ${D} d="M8 17c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.8-1.4 2.8-4 2.8s-4-1-4-2.8z"/><g fill="currentColor"><ellipse cx="6.3" cy="10.6" rx="1.6" ry="2"/><ellipse cx="9.6" cy="6.6" rx="1.6" ry="2.1"/><ellipse cx="14.4" cy="6.6" rx="1.6" ry="2.1"/><ellipse cx="17.7" cy="10.6" rx="1.6" ry="2"/></g><path ${L} d="M8 17c0-2.8 1.8-5 4-5s4 2.2 4 5c0 1.8-1.4 2.8-4 2.8s-4-1-4-2.8z"/>`,
+idcard:`<rect ${D} x="3" y="5" width="18" height="14" rx="3"/><rect ${L} x="3" y="5" width="18" height="14" rx="3"/><circle ${L} cx="8.8" cy="10.6" r="1.9"/><path ${L} d="M5.9 15.6c.6-1.5 1.7-2.2 2.9-2.2s2.3.7 2.9 2.2M14.5 10h3.5M14.5 13.5h2.5"/>`,
+doc:`<path ${D} d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path ${L} d="M14 3.5H6.5a.5.5 0 0 0-.5.5v16a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V7.5zM14 3.5v4h4M9 14l2 2 4-4.2"/>`,
+euro:`<circle ${D} cx="12" cy="12" r="8.5"/><circle ${L} cx="12" cy="12" r="8.5"/><path ${L} d="M15 8.6a4 4 0 1 0 0 6.8M7.5 11h5M7.5 13.2h5"/>`,
+heart:`<path ${D} d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path ${L} d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>`
+};
+return k=>I[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`:'';
+})();
+/* ---------- identité visuelle : favoris, compteurs, onglets, apparitions ---------- */
+const FK={ver:'ver',lib:'door',libd:'cal',a0:'bottle',a1:'blocks',a3:'bag',tot:'sunrise',soir:'moon',sam:'sat',dim:'sun',peri:'school',mer:'wed',repas:'meal',repasp:'box',maison:'house',appart:'flat',jardin:'tree',sansani:'nopaw',nonfum:'nosmoke'};
+const fIco=k=>FK[k]?ICO(FK[k]):'';
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>';
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('pn_fav')||'[]').filter(x=>typeof x==='string')}catch(e){}
+const isFav=id=>FAV.includes(id);
+const favLbl=(n,on)=>on?`Retirer ${n} de mes favoris`:`Ajouter ${n} à mes favoris`;
+const favBtn=p=>`<button type="button" class="fav" data-fav="${esc(p.id)}" data-n="${esc(p.prenom)}" aria-pressed="${isFav(p.id)}" aria-label="${favLbl(esc(p.prenom),isFav(p.id))}" title="${isFav(p.id)?'Retirer des favoris':'Ajouter aux favoris'}">${HEART}</button>`;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-fav]');if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ const id=b.dataset.fav,on=!isFav(id),n=b.dataset.n||'';
+ FAV=on?[...FAV,id]:FAV.filter(x=>x!==id);
+ try{localStorage.setItem('pn_fav',JSON.stringify(FAV))}catch(e){}
+ for(const x of document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`)){
+  x.setAttribute('aria-pressed',on);x.setAttribute('aria-label',favLbl(x.dataset.n||n,on));x.title=on?'Retirer des favoris':'Ajouter aux favoris';
+  const t=x.querySelector('.ft');if(t)t.textContent=on?'Enregistrée':'Enregistrer';
+  x.classList.remove('pop');if(on){void x.offsetWidth;x.classList.add('pop')}
+ }
+ toast(on?`${n} est dans vos favoris. Retrouvez-la dans Mes demandes.`:`${n} a été retirée de vos favoris.`);
+ if(document.getElementById('v-demandes').classList.contains('on'))drawReqs();
+},true);
+document.addEventListener('animationend',e=>{if(e.target.classList&&e.target.classList.contains('pop')&&e.animationName==='hdots')e.target.classList.remove('pop')});
+/* chiffres qui défilent jusqu'à leur valeur */
+function numParts(t){const m=String(t).match(/-?\d[\d\s\u202f\u00a0]*(?:,\d+)?/);if(!m)return null;const r=m[0].replace(/[\s\u202f\u00a0]+$/,'');return{v:parseFloat(r.replace(/[\s\u202f\u00a0]/g,'').replace(',','.')),d:(r.split(',')[1]||'').length,pre:t.slice(0,m.index),suf:t.slice(m.index+r.length)}}
+const fmtN=(v,d)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function tweenNum(el,from,to,dur){
+ const P=numParts(to),F=from==null?{v:0}:numParts(from);
+ if(!P||!F||RM.matches||F.v===P.v){el.textContent=to;return}
+ cancelAnimationFrame(el._tw);const t0=performance.now(),ease=x=>1-Math.pow(1-x,4);
+ const step=t=>{const k=Math.min(1,(t-t0)/dur);el.textContent=k<1?P.pre+fmtN(F.v+(P.v-F.v)*ease(k),P.d)+P.suf:to;if(k<1)el._tw=requestAnimationFrame(step)};
+ el._tw=requestAnimationFrame(step);
+}
+let avgPrev=[];
+function tweenAvg(){const els=[...document.querySelectorAll('#list .avg strong')];els.forEach((el,i)=>{const t=el.textContent,f=avgPrev[i];if(f&&f!==t)tweenNum(el,f,t,520)});avgPrev=els.map(el=>el.textContent)}
+/* onglets : pastille glissante et sens d'arrivée des pages */
+const VORD={trouver:0,profil:.5,tarifs:1,demandes:2,nounou:3};let vPrev=null;
+function viewDir(v){const d=vPrev==null?0:Math.sign(VORD[v]-VORD[vPrev]);document.documentElement.style.setProperty('--vdx',d*18+'px');vPrev=v}
+const navM=document.querySelector('nav.main'),tabInd=document.createElement('span');
+tabInd.className='tabind';tabInd.setAttribute('aria-hidden','true');navM.prepend(tabInd);navM.classList.add('ti');
+let indOn=false;
+function moveInd(instant){
+ const a=navM.querySelector('a[aria-current=page]'),mob=matchMedia('(max-width:760px)').matches;
+ if(!a||(!mob&&a.dataset.v==='nounou')){tabInd.style.opacity=0;indOn=false;return}
+ const r=a.getBoundingClientRect(),n=navM.getBoundingClientRect();
+ const snap=instant||!indOn||RM.matches;
+ if(snap)tabInd.style.transition='none';
+ tabInd.style.width=r.width+'px';tabInd.style.height=r.height+'px';tabInd.style.transform=`translate(${r.left-n.left}px,${r.top-n.top}px)`;tabInd.style.opacity=1;
+ if(snap){void tabInd.offsetWidth;tabInd.style.transition=''}
+ indOn=true;
+}
+addEventListener('resize',()=>moveInd(true));
+document.fonts&&document.fonts.ready.then(()=>moveInd(true));
+/* décor posé une fois le contenu en place */
+function pnDecor(){
+ for(const el of document.querySelectorAll('[data-ill]'))el.innerHTML=ILL(el.dataset.ill);
+ const io=window.IntersectionObserver&&!RM.matches;
+ /* chiffres clés : défilent quand la section entre à l'écran */
+ const ks=[...document.querySelectorAll('#kfig strong')];
+ for(const el of ks){const t=el.textContent;el.dataset.to=t;el.setAttribute('aria-hidden','true');el.insertAdjacentHTML('afterend',`<span class="vhid">${esc(t)}</span>`);const P=numParts(t);if(io&&P)el.textContent=P.pre+fmtN(0,P.d)+P.suf}
+ if(io){
+  const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ob.unobserve(e.target);const i=ks.indexOf(e.target);setTimeout(()=>tweenNum(e.target,null,e.target.dataset.to,1500),i*90)}},{threshold:.5});
+  ks.forEach(el=>ob.observe(el));
+  /* apparition douce des blocs de l'accueil */
+  document.documentElement.classList.add('rvjs');
+  const rv=[...document.querySelectorAll('.how3>div,#steps .step')];
+  rv.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*.08+'s')});
+  const ob2=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){ob2.unobserve(e.target);e.target.classList.add('in')}},{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(el=>ob2.observe(el));
+ }
+}
+
 
 const TOWNS={'Beauvais':[49.430,2.081],'Allonne':[49.400,2.115],'Goincourt':[49.428,2.040],'Compiègne':[49.418,2.826],'Margny-lès-Compiègne':[49.428,2.815],'Venette':[49.4207,2.7839],'Jaux':[49.3948,2.7703],'Clairoix':[49.4411,2.8438],'Choisy-au-Bac':[49.4422,2.8956],'Le Meux':[49.3661,2.7452],'Jonquières':[49.3997,2.7332],'Lacroix-Saint-Ouen':[49.355,2.790],'Creil':[49.260,2.474],'Nogent-sur-Oise':[49.272,2.468],'Montataire':[49.258,2.438],'Senlis':[49.207,2.586],'Chamant':[49.222,2.615],'Chantilly':[49.194,2.471],'Clermont':[49.379,2.413],'Noyon':[49.581,3.000],'Méru':[49.236,2.134],'Crépy-en-Valois':[49.234,2.889]};
 /* Données ouvertes : CAF (places 2024, data.caf.fr), Urssaf-Pajemploi (2018-2025, open.urssaf.fr), communes geo.api.gouv.fr */
@@ -1457,7 +1685,7 @@ function drawChips(){
  for(const k of act)ex.push([k,fLbl(k)]);
  $('#chips').innerHTML=`<button type="button" class="chip fbtn" id="fOpen" aria-haspopup="dialog">${FICO}Filtres${n?`<b>${n}</b>`:''}</button>`+
  ex.map(([k,l])=>`<button type="button" class="chip on" data-x="${k}" aria-label="Retirer le filtre ${esc(l)}">${esc(l)}${XS}</button>`).join('')+
- QUICK.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.f.has(k)}">${TICK}${FCAT[k][0]}</button>`).join('');
+ QUICK.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.f.has(k)}">${fIco(k)}${FCAT[k][0]}</button>`).join('');
 }
 function clearX(k){if(k==='need')st.need=null;else if(k==='trj')st.tmax=0;else if(k.startsWith('p_')){st.pm={...st.pm};delete st.pm[k.slice(2)]}else st.f.delete(k)}
 function clearAll(){st.f.clear();st.need=null;st.tmax=0;st.pm={}}
@@ -1485,7 +1713,7 @@ function prHTML(t){
 }
 function optB(k){
  const on=st.f.has(k),n=on?null:cnt(()=>toggleF(k));
- return `<button type="button" class="fo" data-k="${k}" aria-pressed="${on}"${!on&&!n?' disabled':''}>${FCAT[k][0]}${on?'':`<small>${n}</small>`}</button>`;
+ return `<button type="button" class="fo" data-k="${k}" aria-pressed="${on}"${!on&&!n?' disabled':''}>${fIco(k)}${FCAT[k][0]}${on?'':`<small>${n}</small>`}</button>`;
 }
 function drawFP(){
  const body=fp.querySelector('.fpb'),top=body?body.scrollTop:0;
@@ -1724,7 +1952,7 @@ function tags(p){
  if(has(p,'peri'))t.push(['peri','Sorties d\'école']);
  if(has(p,'repas'))t.push(['repas','Repas fournis']);
  if(sem(p)[6])t.push(['dim','Ouvert le dimanche']);
- return t.slice(0,3).map(([k,l])=>`<i class="${[...st.f].some(f=>f===k||(k==='lang'&&f.startsWith('l_')))?'hit':''}">${esc(l)}</i>`).join('');
+ return t.slice(0,3).map(([k,l])=>`<i class="${[...st.f].some(f=>f===k||(k==='lang'&&f.startsWith('l_')))?'hit':''}">${ICO(k==='lang'?'lang':FK[k])}${esc(l)}</i>`).join('');
 }
 function fitHTML(p,s){
  if(!s)return'';
@@ -1734,14 +1962,14 @@ function fitHTML(p,s){
 }
 function cardHTML(p,s){
  const t=tags(p);
- return`<button class="card ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}">
+ return`<div class="cw"><button class="card ${st.sel===p.id?'hot':''}" data-id="${esc(p.id)}">
   <span class="av" style="background:${col(p)}">${ini(p.prenom)}</span>
   <span><span class="nm">${esc(p.prenom)} ${badge(p)}</span>
    <span class="meta">${tlabel(p)} · ${esc(p.commune)} · à ${dist(p)}, ${trjT(p)}</span>
    <span class="row2">${rateS(p)}<span>${dots(p)} ${places(p)}</span>${wk(p)}</span>
    ${fitHTML(p,s)}${t?`<span class="tags">${t}</span>`:''}
    <span class="upd">Disponibilités mises à jour ${majT(p)}</span></span>
-  <span class="price"><b>${eur(p.tarif)}</b><span>${unit(p)}</span></span></button>`;
+  <span class="price"><b>${eur(p.tarif)}</b><span>${unit(p)}</span></span></button>${favBtn(p)}</div>`;
 }
 function drawList(vis){
  const s=[...vis].sort((a,b)=>st.sort==='prix'?a.tarif-b.tarif:st.sort==='places'?b.libres-a.libres:st.sort==='note'?revs(b).avg-revs(a).avg||revs(b).n-revs(a).n:hc(a)-hc(b));
@@ -1753,7 +1981,7 @@ function drawList(vis){
  ${need?`<div class="needbar">${CLK}<span><b>${esc(needSum())}</b>Seules les nounous disponibles sur tous ces créneaux sont affichées.</span><button type="button" class="lnk" id="needEd">Modifier</button></div>`:''}
  <div class="avg"><div><strong>${am?eur(am):'–'}</strong><span>moyenne assistante maternelle</span></div><div><strong>${gd?eur(gd):'–'}</strong><span>moyenne garde à domicile</span></div><div><strong>${free}</strong><span>place${free>1?'s':''} libre${free>1?'s':''} dans le rayon</span></div></div>`)+secteur()+
  (s.length?s.map(p=>cardHTML(p,need?needScore(p):null)).join('')
- :SK[st.typ]?'':`<div class="empty">${NEST}<b>Aucun profil ne correspond</b><p>${part.length?'Certaines nounous sont disponibles sur une partie de vos créneaux, juste en dessous.':'Élargissez le rayon ou retirez un filtre.'}</p><button class="btn" id="clr" style="margin-top:16px">Retirer les filtres</button></div>`)+
+ :SK[st.typ]?'':`<div class="empty"><div class="ill">${ILL('empty')}</div><b>Aucun profil ne correspond</b><p>${part.length?'Certaines nounous sont disponibles sur une partie de vos créneaux, juste en dessous.':'Élargissez le rayon ou retirez un filtre.'}</p><button class="btn" id="clr" style="margin-top:16px">Retirer les filtres</button></div>`)+
  (part.length?`<div class="sh"><b>Disponibles une partie de vos créneaux</b><span class="note">${part.length} profil${part.length>1?'s':''}</span></div>${part.slice(0,8).map(([p,sc])=>cardHTML(p,sc)).join('')}`:'')+
  structHTML()+
  (live&&!profiles.length?`<div class="empty"><p>Aucune nounou inscrite pour l'instant.</p><button class="btn dark" id="seed" style="margin-top:12px">Charger les profils de démonstration</button></div>`:'');
@@ -1780,7 +2008,7 @@ const IC={id:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" widt
 agr:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 13l2 2 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
 cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 eur:'<svg viewBox="0 0 24 24"><path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'};
-$('#steps').innerHTML=[['id','Identité contrôlée','Pièce d\'identité vérifiée par l\'équipe, pas seulement déclarée.'],['agr','Agrément ou casier','Agrément PMI du Conseil départemental pour les assistantes maternelles, extrait de casier judiciaire pour la garde à domicile.'],['cal','Places tenues à jour','La nounou met à jour ses places libres et ses horaires. La date de mise à jour est affichée.'],['eur','Prix affiché','Tarif horaire visible avant tout contact, et moyenne par commune pour comparer.']].map(([i,t,d])=>`<div class="step"><span class="ic">${IC[i]}</span><b>${t}</b><p>${d}</p></div>`).join('');
+$('#steps').innerHTML=[['id','Identité contrôlée','Pièce d\'identité vérifiée par l\'équipe, pas seulement déclarée.'],['agr','Agrément ou casier','Agrément PMI du Conseil départemental pour les assistantes maternelles, extrait de casier judiciaire pour la garde à domicile.'],['cal','Places tenues à jour','La nounou met à jour ses places libres et ses horaires. La date de mise à jour est affichée.'],['eur','Prix affiché','Tarif horaire visible avant tout contact, et moyenne par commune pour comparer.']].map(([i,t,d])=>`<div class="step"><span class="ic">${ICO({id:'idcard',agr:'doc',cal:'cal',eur:'euro'}[i])}</span><b>${t}</b><p>${d}</p></div>`).join('');
 
 /* ---------- drawer ---------- */
 const drawer=$('#drawer'),scrim=$('#scrim');let lastFocus=null;
@@ -1898,14 +2126,15 @@ const reqForm=p=>`<form class="f" id="rf">
  <p class="note lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Vos coordonnées ne sont partagées qu'après acceptation par la nounou.</p>
 </form>`;
 const FI={home:'<path d="M4 11l8-6.5 8 6.5V20H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2"/>',tree:'<circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 14.5V21M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',paw:'<circle cx="7" cy="10" r="1.8" fill="currentColor"/><circle cx="10.5" cy="6.5" r="1.8" fill="currentColor"/><circle cx="14.5" cy="6.5" r="1.8" fill="currentColor"/><circle cx="17.5" cy="10" r="1.8" fill="currentColor"/><path d="M8.5 16.5c0-2.5 1.6-4.5 3.5-4.5s3.5 2 3.5 4.5c0 1.6-1.2 2.5-3.5 2.5s-3.5-.9-3.5-2.5z" fill="currentColor"/>',smoke:'<path d="M3 14h14v4H3zM19 14v4M21 14v4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',meal:'<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',baby:'<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 21c1-4 3.8-6 7-6s6 2 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',school:'<path d="M3 9l9-5 9 5-9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5" fill="none" stroke="currentColor" stroke-width="2"/>',lang:'<path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5.5 7M11 5c-.8 3.5-3.4 6.4-7 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 21l4-9 4 9M13.5 18h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>'};
-const fi=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${FI[k]}</svg>`;
+const FIM={home:'house',tree:'tree',paw:'paw',nopaw:'nopaw',smoke:'nosmoke',meal:'meal',baby:'bottle',school:'school',lang:'lang',star:'star',shield:'ver',moon:'moon',pin:'pin'};
+const fi=k=>FIM[k]?ICO(FIM[k]):`<svg viewBox="0 0 24 24" aria-hidden="true">${FI[k]}</svg>`;
 const ageTxt=p=>({0:'Dès la naissance',12:'Dès 1 an',36:'Dès 3 ans'}[age0(p)]||'Dès 1 an')+(ageMax(p)>6?', jusqu\'à 11 ans':', jusqu\'à 6 ans');
 function feats(p){
  const f=[['baby','Âge accueilli',ageTxt(p)]];
  if(p.type==='am'){
   f.push(['home','Logement',p.lieu==='appart'?'Appartement':p.lieu==='maison'?'Maison':'Non précisé']);
   f.push(['tree','Extérieur',has(p,'jardin')?'Jardin ou espace extérieur':'Pas de jardin, sorties au parc']);
-  f.push(['paw','Animaux',(p.ani||[]).length?p.ani.map(a=>a[0].toUpperCase()+a.slice(1)).join(' et ')+' à la maison':'Aucun animal']);
+  f.push([(p.ani||[]).length?'paw':'nopaw','Animaux',(p.ani||[]).length?p.ani.map(a=>a[0].toUpperCase()+a.slice(1)).join(' et ')+' à la maison':'Aucun animal']);
   f.push(['smoke','Tabac',has(p,'nonfum')?'Foyer non-fumeur':'Non précisé']);
   f.push(['meal','Repas',has(p,'repas')?'Fournis par l\'assistante maternelle':'Apportés par les parents']);
  }else f.push(['home','Lieu de garde','À votre domicile']);
@@ -1942,7 +2171,7 @@ function profHTML(p){
  <nav class="crumb" aria-label="Fil d'Ariane"><a href="#trouver">Trouver une nounou</a><span aria-hidden="true">/</span><span>${esc(p.commune)}</span><span aria-hidden="true">/</span><span aria-current="page">${esc(p.prenom)}</span></nav>
  <div class="pfh"><div><h1>${esc(p.prenom)}, ${tlabel(p).toLowerCase()} à ${esc(p.commune)}</h1>
   <div class="pfmeta">${r.n?`<a href="#avis" class="rate" data-sc="avis">${STAR}<b>${note(r.avg)}</b><span>· ${r.n} avis</span></a>`:'<span class="rate new">Nouveau sur Petit Nid</span>'}<span>${badge(p)}</span><span>Disponibilités mises à jour ${majT(p)}</span></div></div>
-  <div class="pfact"><button type="button" class="btn ghost" id="pfShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Partager</button><button type="button" class="btn ghost" id="pfMap">${fi('pin')}Voir sur la carte</button></div></div>
+  <div class="pfact"><button type="button" class="btn ghost favb" data-fav="${esc(p.id)}" data-n="${esc(p.prenom)}" aria-pressed="${isFav(p.id)}" aria-label="${favLbl(esc(p.prenom),isFav(p.id))}">${HEART}<span class="ft">${isFav(p.id)?'Enregistrée':'Enregistrer'}</span></button><button type="button" class="btn ghost" id="pfShare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Partager</button><button type="button" class="btn ghost" id="pfMap">${fi('pin')}Voir sur la carte</button></div></div>
  <div class="gal" data-n="${ph.length}">${ph.slice(0,5).map((k,j)=>`<button type="button" class="ph${j?'':' big'}" data-ph="${j}" aria-label="Agrandir : ${SCN.CAP[k]}">${SCN.svg(k,p.id)}</button>`).join('')}<button type="button" class="galall" data-ph="0">Voir les ${ph.length} photos</button><span class="galnote">Illustrations générées pour la démo</span></div>
  <div class="pfg"><div class="pfm">
   <div class="host"><span class="av" style="background:${col(p)}">${ini(p.prenom)}</span><div><b>${tlabel(p)} · ${p.exp} an${p.exp>1?'s':''} d'expérience</b><span>${p.type==='am'?p.places+' place'+(p.places>1?'s':'')+' agréée'+(p.places>1?'s':''):'Jusqu\'à '+p.places+' enfant'+(p.places>1?'s':'')+' en même temps'} · ${esc(p.commune)}</span></div></div>
@@ -1978,7 +2207,7 @@ function bio2(p){
 let curP=null;
 function openProfile(id){
  const p=profiles.find(x=>x.id===id),v=$('#v-profil');
- if(!p){v.innerHTML=`<div class="pfw"><div class="empty">${NEST}<b>Ce profil n'existe plus</b><p>Il a peut-être été retiré par la nounou.</p><a class="btn" href="#trouver" style="margin-top:16px">Revenir à la recherche</a></div></div>`;return}
+ if(!p){v.innerHTML=`<div class="pfw"><div class="empty"><div class="ill">${ILL('lost')}</div><b>Ce profil n'existe plus</b><p>Il a peut-être été retiré par la nounou.</p><a class="btn" href="#trouver" style="margin-top:16px">Revenir à la recherche</a></div></div>`;return}
  curP=p;drawer.innerHTML='';v.innerHTML=profHTML(p);
  document.title=`${p.prenom}, ${tlabel(p).toLowerCase()} à ${p.commune} · Petit Nid`;
  $('#rf').onsubmit=e=>{e.preventDefault();sendReq(p)};
@@ -2017,8 +2246,11 @@ const mfmt=m=>{if(!m)return'';const[y,mo]=m.split('-');return new Date(+y,+mo-1,
 function drawReqs(){
  const mine=demandes.filter(d=>myReq.includes(d.id)).sort((a,b)=>b.cree-a.cree);
  $('#myReq').innerHTML=mine.length?mine.map(d=>`<div class="req"><div class="top"><b>Demande à ${esc(d.toName)}</b>${stat(d.statut)}</div><div class="meta">Envoyée le ${new Date(d.cree).toLocaleDateString('fr-FR')} · enfant : ${esc(d.age)} · début ${esc(mfmt(d.debut))}${d.jours?' · '+esc(d.jours):''}</div>${d.reponse?`<p><b>Réponse :</b> ${esc(d.reponse)}</p>`:''}${d.statut==='ok'?'<p class="note">Prototype : ici s\'afficheraient les coordonnées de la nounou et la prise de rendez-vous.</p>':''}</div>`).join('')
- :`<div class="empty" style="padding:56px 20px">${NEST}<b>Aucune demande pour l'instant</b><p>Choisissez une nounou sur la carte et envoyez-lui une demande : sa réponse s'affichera ici.</p><a class="btn" href="#trouver" style="margin-top:18px">Trouver une nounou</a></div>`;
+ :`<div class="empty" style="padding:48px 20px"><div class="ill">${ILL('mail')}</div><b>Aucune demande pour l'instant</b><p>Choisissez une nounou sur la carte et envoyez-lui une demande : sa réponse s'affichera ici.</p><a class="btn" href="#trouver" style="margin-top:18px">Trouver une nounou</a></div>`;
+ const fv=FAV.map(id=>profiles.find(p=>p.id===id)).filter(Boolean);
+ if(fv.length)$('#myReq').insertAdjacentHTML('beforeend',`<section class="favs" aria-labelledby="favT"><h2 id="favT">Mes nounous favorites <span>${fv.length}</span></h2>${fv.map(p=>cardHTML(p,null)).join('')}</section>`);
 }
+$('#myReq').addEventListener('click',e=>{const c=e.target.closest('.card[data-id]');if(c)location.hash='#profil/'+c.dataset.id});
 
 /* ---------- nounou space ---------- */
 const HOURS=[];for(let h=6;h<=21;h+=.5)HOURS.push(h);
@@ -2152,7 +2384,6 @@ function sim(g){
 $('#simf').addEventListener('input',()=>sim());
 
 /* ---------- accueil : chiffres clés et questions fréquentes ---------- */
-const NEST='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 36c6 15 42 15 48 0" fill="none" stroke="#c8553d" stroke-width="5" stroke-linecap="round"/><path d="M14 36c8-5 28-5 36 0" fill="none" stroke="#c8553d" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="27" r="8" fill="currentColor"/><circle cx="40" cy="25" r="9.5" fill="currentColor" opacity=".55"/></svg>';
 {
  const y0=OD.y[0],y1=OD.y[OD.y.length-1],pct=(a,b)=>Math.round((b/a-1)*100);
  $('#kfig').innerHTML=[
@@ -2212,8 +2443,10 @@ function route(){
  const h=location.hash.slice(1);if(h==='demande'||h==='avis')return;
  const m=h.match(/^profil\/([\w-]+)$/);
  const v=m?'profil':['trouver','tarifs','demandes','nounou'].includes(h)?h:'trouver',nv=v==='profil'?'trouver':v;
+ viewDir(v);
  for(const s of document.querySelectorAll('.view'))s.classList.toggle('on',s.id==='v-'+v);
  for(const a of document.querySelectorAll('nav a'))a.toggleAttribute('aria-current',a.dataset.v===nv),a.dataset.v===nv&&a.setAttribute('aria-current','page');
+ moveInd();
  if(drawer.classList.contains('on'))closeP();
  if(fp.classList.contains('on'))closeFP();
  if(!lb.hidden)closeLB();
@@ -2237,6 +2470,8 @@ const norm=s=>{const d=s.data()||{};const p={id:s.id,...d};p.prenom=String(p.pre
 
 {const v=new URLSearchParams(location.search).get('ville');if(v&&ALL[v]){st.pt=ptOf(v);st.home=v;homeBox.set(st.pt.l);save();history.replaceState(null,'',location.pathname+location.hash)}}
 mode('demo');
+pnDecor();
+{const _dl=drawList;drawList=function(v){_dl(v);tweenAvg()}}
 route();refresh(true);
 
 (async()=>{
