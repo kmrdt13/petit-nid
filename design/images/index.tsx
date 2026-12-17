@@ -5,11 +5,11 @@ import {registerRoot, Still, staticFile} from 'remotion';
 const BRAND='#1f4d3a', ACC='#c8553d', INK='#1b2420', SOFT='#eef1ea', VER='#2f7a55', CREAM='#fbfaf6';
 const font=`@font-face{font-family:Figtree;font-weight:300 900;src:url(${staticFile('figtree-latin.woff2')}) format('woff2')}`;
 
-const Logo:React.FC<{size:number;egg?:string}>=({size,egg='#f3f6f1'})=>(
+/* Logo : la cigogne qui apporte le bébé (même dessin que public/favicon.svg) */
+const Logo:React.FC<{size:number;tile?:boolean;bg?:string}>=({size,tile=true,bg=BRAND})=>(
   <svg viewBox="0 0 40 40" width={size} height={size}>
-    <path d="M4 22c4 9 28 9 32 0" fill="none" stroke={ACC} strokeWidth="4" strokeLinecap="round"/>
-    <path d="M8 22c5-3 19-3 24 0" fill="none" stroke={ACC} strokeOpacity=".45" strokeWidth="3" strokeLinecap="round"/>
-    <circle cx="15" cy="17" r="5" fill={egg}/><circle cx="25" cy="16" r="6" fill={egg}/>
+    {tile?<rect width="40" height="40" rx="10" fill={bg}/>:null}
+    <g transform="translate(1.4 5) scale(.86)"><path d="M11.5 23.4 4.6 26M11.8 24.2 5.4 27.6" stroke="#e08a72" strokeWidth="1.3" strokeLinecap="round"/><path d="M12.4 21.2 8.4 21.4l.6 2 3.6.4z" fill="#e7ece6"/><path d="M14.6 21.4C13.4 16.8 11 12 7.6 8.2l2.1.1-.1-2.1 2 1.2.5-2.1 1.8 1.7.8-1.9 1.5 2.1c2.6 3.6 4.8 8.4 6.2 14.2z" fill="#f7f8f4"/><path d="M7.6 8.2l2.1.1-.1-2.1 2 1.2.5-2.1 1.8 1.7.8-1.9 1.5 2.1c.8 1.1 1.5 2.3 2.2 3.5-3.2.9-6.4.9-8.6-.2-.7-.9-1.4-1.6-2.2-2.3z" fill="#10241b"/><path d="M11.6 22.2c3.4-3.4 10.4-4 14.4-2 1.6.8 1.6 2.4 0 3.1-4 1.8-10.2 1.8-14 .5-.8-.4-.9-1.1-.4-1.6z" fill="#f7f8f4"/><path d="M24.2 20.8c2-1.4 4.2-2 6.2-1.7" fill="none" stroke="#f7f8f4" strokeWidth="2.8" strokeLinecap="round"/><circle cx="30.6" cy="19.2" r="2.2" fill="#f7f8f4"/><path d="M31.8 18.3l4.4 4.6-.7.6-4.5-3.3z" fill="#e0694f"/><circle cx="35.4" cy="27.6" r="3.6" fill="#f5eee2"/><circle cx="35.4" cy="28" r="1.6" fill="#f3c9a6"/><circle cx="35.6" cy="24.2" r="1.1" fill="#e0694f"/></g>
   </svg>
 );
 const Check:React.FC<{c:string}>=({c})=>(
@@ -25,7 +25,7 @@ const OG:React.FC=()=>(
   <div style={{width:1200,height:630,background:BRAND,fontFamily:'Figtree',color:'#f3f6f1',position:'relative',overflow:'hidden',display:'flex'}}>
     <style>{font}</style>
     <div style={{padding:'64px 0 64px 72px',width:640,display:'flex',flexDirection:'column'}}>
-      <div style={{display:'flex',alignItems:'center',gap:14,fontWeight:800,fontSize:38,letterSpacing:'-0.02em'}}><Logo size={60}/>Petit Nid</div>
+      <div style={{display:'flex',alignItems:'center',gap:14,fontWeight:800,fontSize:38,letterSpacing:'-0.02em'}}><Logo size={64} bg="#2b644c"/>Petit Nid</div>
       <div style={{fontWeight:800,fontSize:64,lineHeight:1.04,letterSpacing:'-0.025em',marginTop:54}}>Une nounou vérifiée près de chez vous, au prix affiché.</div>
       <div style={{fontSize:27,color:'#c3d3c8',marginTop:26,lineHeight:1.35}}>Tarifs, places libres et horaires à jour. Assistantes maternelles de l'Oise.</div>
     </div>
@@ -50,7 +50,7 @@ const OG:React.FC=()=>(
 );
 
 const Icon:React.FC=()=>(
-  <div style={{width:180,height:180,background:CREAM,display:'grid',placeItems:'center'}}><Logo size={140} egg={BRAND}/></div>
+  <div style={{width:180,height:180,background:BRAND,display:'grid',placeItems:'center'}}><Logo size={180} tile={false}/></div>
 );
 
 const Root:React.FC=()=>(<>
