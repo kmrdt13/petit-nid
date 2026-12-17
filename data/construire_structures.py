@@ -24,7 +24,7 @@ for s,x in d.items():
         elif 'multi' in nf: t='Multi-accueil'
         elif 'familial' in nf: t='Crèche familiale'
         if u['nature_juridique'][:2] in('72','73','74'): t=(t+' · ' if t else '')+'publique'
-    if re.search(r'\bchez\b|\bapp?t?\b|\bappartement\b|\betage\b|\bbat\b',' '.join(fold(e['adresse']))): skip.append(('home',nom));continue
+    if re.search(r'\bchez\b|\bmme\b|\bmadame\b|\bmonsieur\b|\bmr\b|\bapp?t?\b|\bappartement\b|\betage\b|\bbat\b',' '.join(fold(e['adresse']))): skip.append(('home',nom));continue
     if re.search(r'sitter|sitting|event|anniversaire',nf): skip.append(('gad',nom));continue
     c=cominsee.get(e['commune'],title(e['libelle_commune']))
     a=e['adresse'];m=re.match(r'^(.*?)\s*(\d{5})\s+(.*)$',a)
